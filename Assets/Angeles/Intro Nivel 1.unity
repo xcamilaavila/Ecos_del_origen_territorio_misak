@@ -1529,7 +1529,7 @@ MonoBehaviour:
   - {fileID: 1809475442}
   - {fileID: 89656382}
   velocidadLetra: 0.03
-  esperaAntesDeAvanzar: 1.5
+  esperaAntesDeAvanzar: 3.3
   nombreBotonSaltar: saltar
 --- !u!4 &190033801
 Transform:
