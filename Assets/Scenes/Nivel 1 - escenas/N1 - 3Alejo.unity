@@ -3840,7 +3840,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SeedBagButton
   seedType: 2
   gameManager: {fileID: 157412703}
-  selectedIndicator: {fileID: 0}
+  selectedIndicator: {fileID: 2022434138}
 --- !u!1 &1150035534
 GameObject:
   m_ObjectHideFlags: 0
@@ -6542,7 +6542,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SeedBagButton
   seedType: 0
   gameManager: {fileID: 157412703}
-  selectedIndicator: {fileID: 0}
+  selectedIndicator: {fileID: 768709313}
 --- !u!1 &1913888430
 GameObject:
   m_ObjectHideFlags: 0
@@ -6757,7 +6757,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 794, y: -114}
+  m_AnchoredPosition: {x: 788, y: -114}
   m_SizeDelta: {x: 300.034, y: 300.0417}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1953614279
@@ -7369,7 +7369,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SeedBagButton
   seedType: 1
   gameManager: {fileID: 157412703}
-  selectedIndicator: {fileID: 0}
+  selectedIndicator: {fileID: 1953614277}
 --- !u!1 &2112977196
 GameObject:
   m_ObjectHideFlags: 0
