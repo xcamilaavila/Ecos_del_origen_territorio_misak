@@ -178,8 +178,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: New Text
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 9580ee5219d5d7b40bb14d4c62eca422, type: 2}
+  m_sharedMaterial: {fileID: -1063187847607286675, guid: 9580ee5219d5d7b40bb14d4c62eca422, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -209,7 +209,7 @@ MonoBehaviour:
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
-  m_fontStyle: 0
+  m_fontStyle: 1
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 256
   m_textAlignment: 65535
@@ -609,9 +609,9 @@ MonoBehaviour:
   calendulaGlow: {fileID: -186245388852879549, guid: 16b66696171087049927b09a43a09674, type: 3}
   mentaGlow: {fileID: 7356448192991443503, guid: 98cd97559b563454d9cd6d755c5f88d4, type: 3}
   siemprevivaGlow: {fileID: -5991110340409257890, guid: 934272538630deb4fb0f2eb64dc756b4, type: 3}
-  calendulaPlanted: {fileID: -7190391460322932642, guid: 9bf7a66c5c954e84888621453e0e9d9a, type: 3}
-  mentaPlanted: {fileID: -7190391460322932642, guid: 9bf7a66c5c954e84888621453e0e9d9a, type: 3}
-  siemprevivaPlanted: {fileID: -7190391460322932642, guid: 9bf7a66c5c954e84888621453e0e9d9a, type: 3}
+  calendulaPlanted: {fileID: 21300000, guid: 9bf7a66c5c954e84888621453e0e9d9a, type: 3}
+  mentaPlanted: {fileID: 21300000, guid: 9bf7a66c5c954e84888621453e0e9d9a, type: 3}
+  siemprevivaPlanted: {fileID: 21300000, guid: 9bf7a66c5c954e84888621453e0e9d9a, type: 3}
 --- !u!114 &167407253
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -712,7 +712,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &171611372
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1133,9 +1133,9 @@ MonoBehaviour:
   calendulaGlow: {fileID: -186245388852879549, guid: 16b66696171087049927b09a43a09674, type: 3}
   mentaGlow: {fileID: 7356448192991443503, guid: 98cd97559b563454d9cd6d755c5f88d4, type: 3}
   siemprevivaGlow: {fileID: -5991110340409257890, guid: 934272538630deb4fb0f2eb64dc756b4, type: 3}
-  calendulaPlanted: {fileID: -7190391460322932642, guid: 9bf7a66c5c954e84888621453e0e9d9a, type: 3}
-  mentaPlanted: {fileID: -7190391460322932642, guid: 9bf7a66c5c954e84888621453e0e9d9a, type: 3}
-  siemprevivaPlanted: {fileID: -7190391460322932642, guid: 9bf7a66c5c954e84888621453e0e9d9a, type: 3}
+  calendulaPlanted: {fileID: 21300000, guid: 9bf7a66c5c954e84888621453e0e9d9a, type: 3}
+  mentaPlanted: {fileID: 21300000, guid: 9bf7a66c5c954e84888621453e0e9d9a, type: 3}
+  siemprevivaPlanted: {fileID: 21300000, guid: 9bf7a66c5c954e84888621453e0e9d9a, type: 3}
 --- !u!114 &347875653
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1355,9 +1355,9 @@ MonoBehaviour:
   calendulaGlow: {fileID: -186245388852879549, guid: 16b66696171087049927b09a43a09674, type: 3}
   mentaGlow: {fileID: 7356448192991443503, guid: 98cd97559b563454d9cd6d755c5f88d4, type: 3}
   siemprevivaGlow: {fileID: -5991110340409257890, guid: 934272538630deb4fb0f2eb64dc756b4, type: 3}
-  calendulaPlanted: {fileID: -7190391460322932642, guid: 9bf7a66c5c954e84888621453e0e9d9a, type: 3}
-  mentaPlanted: {fileID: -7190391460322932642, guid: 9bf7a66c5c954e84888621453e0e9d9a, type: 3}
-  siemprevivaPlanted: {fileID: -7190391460322932642, guid: 9bf7a66c5c954e84888621453e0e9d9a, type: 3}
+  calendulaPlanted: {fileID: 21300000, guid: 9bf7a66c5c954e84888621453e0e9d9a, type: 3}
+  mentaPlanted: {fileID: 21300000, guid: 9bf7a66c5c954e84888621453e0e9d9a, type: 3}
+  siemprevivaPlanted: {fileID: 21300000, guid: 9bf7a66c5c954e84888621453e0e9d9a, type: 3}
 --- !u!114 &437414655
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2045,8 +2045,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\xA1kat\u0268ken, kat\u0268ken!\n\xA1(INT\xC9NTALO NUEVAMENTE)!"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 9580ee5219d5d7b40bb14d4c62eca422, type: 2}
+  m_sharedMaterial: {fileID: -1063187847607286675, guid: 9580ee5219d5d7b40bb14d4c62eca422, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -2112,7 +2112,7 @@ MonoBehaviour:
   m_margin: {x: 0, y: 0, z: 0, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
-  m_hasFontAssetChanged: 0
+  m_hasFontAssetChanged: 1
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
 --- !u!222 &657652341
@@ -2632,9 +2632,9 @@ MonoBehaviour:
   calendulaGlow: {fileID: -186245388852879549, guid: 16b66696171087049927b09a43a09674, type: 3}
   mentaGlow: {fileID: 7356448192991443503, guid: 98cd97559b563454d9cd6d755c5f88d4, type: 3}
   siemprevivaGlow: {fileID: -5991110340409257890, guid: 934272538630deb4fb0f2eb64dc756b4, type: 3}
-  calendulaPlanted: {fileID: -7190391460322932642, guid: 9bf7a66c5c954e84888621453e0e9d9a, type: 3}
-  mentaPlanted: {fileID: -7190391460322932642, guid: 9bf7a66c5c954e84888621453e0e9d9a, type: 3}
-  siemprevivaPlanted: {fileID: -7190391460322932642, guid: 9bf7a66c5c954e84888621453e0e9d9a, type: 3}
+  calendulaPlanted: {fileID: 21300000, guid: 9bf7a66c5c954e84888621453e0e9d9a, type: 3}
+  mentaPlanted: {fileID: 21300000, guid: 9bf7a66c5c954e84888621453e0e9d9a, type: 3}
+  siemprevivaPlanted: {fileID: 21300000, guid: 9bf7a66c5c954e84888621453e0e9d9a, type: 3}
 --- !u!114 &799537002
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2857,9 +2857,9 @@ MonoBehaviour:
   calendulaGlow: {fileID: -186245388852879549, guid: 16b66696171087049927b09a43a09674, type: 3}
   mentaGlow: {fileID: 7356448192991443503, guid: 98cd97559b563454d9cd6d755c5f88d4, type: 3}
   siemprevivaGlow: {fileID: -5991110340409257890, guid: 934272538630deb4fb0f2eb64dc756b4, type: 3}
-  calendulaPlanted: {fileID: -7190391460322932642, guid: 9bf7a66c5c954e84888621453e0e9d9a, type: 3}
-  mentaPlanted: {fileID: -7190391460322932642, guid: 9bf7a66c5c954e84888621453e0e9d9a, type: 3}
-  siemprevivaPlanted: {fileID: -7190391460322932642, guid: 9bf7a66c5c954e84888621453e0e9d9a, type: 3}
+  calendulaPlanted: {fileID: 21300000, guid: 9bf7a66c5c954e84888621453e0e9d9a, type: 3}
+  mentaPlanted: {fileID: 21300000, guid: 9bf7a66c5c954e84888621453e0e9d9a, type: 3}
+  siemprevivaPlanted: {fileID: 21300000, guid: 9bf7a66c5c954e84888621453e0e9d9a, type: 3}
 --- !u!1 &803678403
 GameObject:
   m_ObjectHideFlags: 0
@@ -3386,9 +3386,9 @@ MonoBehaviour:
   calendulaGlow: {fileID: -186245388852879549, guid: 16b66696171087049927b09a43a09674, type: 3}
   mentaGlow: {fileID: 7356448192991443503, guid: 98cd97559b563454d9cd6d755c5f88d4, type: 3}
   siemprevivaGlow: {fileID: -5991110340409257890, guid: 934272538630deb4fb0f2eb64dc756b4, type: 3}
-  calendulaPlanted: {fileID: -7190391460322932642, guid: 9bf7a66c5c954e84888621453e0e9d9a, type: 3}
-  mentaPlanted: {fileID: -7190391460322932642, guid: 9bf7a66c5c954e84888621453e0e9d9a, type: 3}
-  siemprevivaPlanted: {fileID: -7190391460322932642, guid: 9bf7a66c5c954e84888621453e0e9d9a, type: 3}
+  calendulaPlanted: {fileID: 21300000, guid: 9bf7a66c5c954e84888621453e0e9d9a, type: 3}
+  mentaPlanted: {fileID: 21300000, guid: 9bf7a66c5c954e84888621453e0e9d9a, type: 3}
+  siemprevivaPlanted: {fileID: 21300000, guid: 9bf7a66c5c954e84888621453e0e9d9a, type: 3}
 --- !u!114 &940458864
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3604,9 +3604,9 @@ MonoBehaviour:
   calendulaGlow: {fileID: -186245388852879549, guid: 16b66696171087049927b09a43a09674, type: 3}
   mentaGlow: {fileID: 7356448192991443503, guid: 98cd97559b563454d9cd6d755c5f88d4, type: 3}
   siemprevivaGlow: {fileID: -5991110340409257890, guid: 934272538630deb4fb0f2eb64dc756b4, type: 3}
-  calendulaPlanted: {fileID: -7190391460322932642, guid: 9bf7a66c5c954e84888621453e0e9d9a, type: 3}
-  mentaPlanted: {fileID: -7190391460322932642, guid: 9bf7a66c5c954e84888621453e0e9d9a, type: 3}
-  siemprevivaPlanted: {fileID: -7190391460322932642, guid: 9bf7a66c5c954e84888621453e0e9d9a, type: 3}
+  calendulaPlanted: {fileID: 21300000, guid: 9bf7a66c5c954e84888621453e0e9d9a, type: 3}
+  mentaPlanted: {fileID: 21300000, guid: 9bf7a66c5c954e84888621453e0e9d9a, type: 3}
+  siemprevivaPlanted: {fileID: 21300000, guid: 9bf7a66c5c954e84888621453e0e9d9a, type: 3}
 --- !u!114 &1013600686
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3822,9 +3822,9 @@ MonoBehaviour:
   calendulaGlow: {fileID: -186245388852879549, guid: 16b66696171087049927b09a43a09674, type: 3}
   mentaGlow: {fileID: 7356448192991443503, guid: 98cd97559b563454d9cd6d755c5f88d4, type: 3}
   siemprevivaGlow: {fileID: -5991110340409257890, guid: 934272538630deb4fb0f2eb64dc756b4, type: 3}
-  calendulaPlanted: {fileID: -7190391460322932642, guid: 9bf7a66c5c954e84888621453e0e9d9a, type: 3}
-  mentaPlanted: {fileID: -7190391460322932642, guid: 9bf7a66c5c954e84888621453e0e9d9a, type: 3}
-  siemprevivaPlanted: {fileID: -7190391460322932642, guid: 9bf7a66c5c954e84888621453e0e9d9a, type: 3}
+  calendulaPlanted: {fileID: 21300000, guid: 9bf7a66c5c954e84888621453e0e9d9a, type: 3}
+  mentaPlanted: {fileID: 21300000, guid: 9bf7a66c5c954e84888621453e0e9d9a, type: 3}
+  siemprevivaPlanted: {fileID: 21300000, guid: 9bf7a66c5c954e84888621453e0e9d9a, type: 3}
 --- !u!114 &1073954556
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3965,9 +3965,9 @@ MonoBehaviour:
   calendulaGlow: {fileID: -186245388852879549, guid: 16b66696171087049927b09a43a09674, type: 3}
   mentaGlow: {fileID: 7356448192991443503, guid: 98cd97559b563454d9cd6d755c5f88d4, type: 3}
   siemprevivaGlow: {fileID: -5991110340409257890, guid: 934272538630deb4fb0f2eb64dc756b4, type: 3}
-  calendulaPlanted: {fileID: -7190391460322932642, guid: 9bf7a66c5c954e84888621453e0e9d9a, type: 3}
-  mentaPlanted: {fileID: -7190391460322932642, guid: 9bf7a66c5c954e84888621453e0e9d9a, type: 3}
-  siemprevivaPlanted: {fileID: -7190391460322932642, guid: 9bf7a66c5c954e84888621453e0e9d9a, type: 3}
+  calendulaPlanted: {fileID: 21300000, guid: 9bf7a66c5c954e84888621453e0e9d9a, type: 3}
+  mentaPlanted: {fileID: 21300000, guid: 9bf7a66c5c954e84888621453e0e9d9a, type: 3}
+  siemprevivaPlanted: {fileID: 21300000, guid: 9bf7a66c5c954e84888621453e0e9d9a, type: 3}
 --- !u!114 &1090730279
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4108,9 +4108,9 @@ MonoBehaviour:
   calendulaGlow: {fileID: -186245388852879549, guid: 16b66696171087049927b09a43a09674, type: 3}
   mentaGlow: {fileID: 7356448192991443503, guid: 98cd97559b563454d9cd6d755c5f88d4, type: 3}
   siemprevivaGlow: {fileID: -5991110340409257890, guid: 934272538630deb4fb0f2eb64dc756b4, type: 3}
-  calendulaPlanted: {fileID: -7190391460322932642, guid: 9bf7a66c5c954e84888621453e0e9d9a, type: 3}
-  mentaPlanted: {fileID: -7190391460322932642, guid: 9bf7a66c5c954e84888621453e0e9d9a, type: 3}
-  siemprevivaPlanted: {fileID: -7190391460322932642, guid: 9bf7a66c5c954e84888621453e0e9d9a, type: 3}
+  calendulaPlanted: {fileID: 21300000, guid: 9bf7a66c5c954e84888621453e0e9d9a, type: 3}
+  mentaPlanted: {fileID: 21300000, guid: 9bf7a66c5c954e84888621453e0e9d9a, type: 3}
+  siemprevivaPlanted: {fileID: 21300000, guid: 9bf7a66c5c954e84888621453e0e9d9a, type: 3}
 --- !u!114 &1106238933
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4613,8 +4613,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\xA1tapik kor!\n(\xA1BIEN HECHO!)"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 9580ee5219d5d7b40bb14d4c62eca422, type: 2}
+  m_sharedMaterial: {fileID: -1063187847607286675, guid: 9580ee5219d5d7b40bb14d4c62eca422, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -4824,9 +4824,9 @@ MonoBehaviour:
   calendulaGlow: {fileID: -186245388852879549, guid: 16b66696171087049927b09a43a09674, type: 3}
   mentaGlow: {fileID: 7356448192991443503, guid: 98cd97559b563454d9cd6d755c5f88d4, type: 3}
   siemprevivaGlow: {fileID: -5991110340409257890, guid: 934272538630deb4fb0f2eb64dc756b4, type: 3}
-  calendulaPlanted: {fileID: -7190391460322932642, guid: 9bf7a66c5c954e84888621453e0e9d9a, type: 3}
-  mentaPlanted: {fileID: -7190391460322932642, guid: 9bf7a66c5c954e84888621453e0e9d9a, type: 3}
-  siemprevivaPlanted: {fileID: -7190391460322932642, guid: 9bf7a66c5c954e84888621453e0e9d9a, type: 3}
+  calendulaPlanted: {fileID: 21300000, guid: 9bf7a66c5c954e84888621453e0e9d9a, type: 3}
+  mentaPlanted: {fileID: 21300000, guid: 9bf7a66c5c954e84888621453e0e9d9a, type: 3}
+  siemprevivaPlanted: {fileID: 21300000, guid: 9bf7a66c5c954e84888621453e0e9d9a, type: 3}
 --- !u!114 &1270194621
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5306,8 +5306,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: New Text
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 9580ee5219d5d7b40bb14d4c62eca422, type: 2}
+  m_sharedMaterial: {fileID: -1063187847607286675, guid: 9580ee5219d5d7b40bb14d4c62eca422, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -5337,7 +5337,7 @@ MonoBehaviour:
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
-  m_fontStyle: 0
+  m_fontStyle: 1
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
   m_textAlignment: 65535
@@ -5570,9 +5570,9 @@ MonoBehaviour:
   calendulaGlow: {fileID: -186245388852879549, guid: 16b66696171087049927b09a43a09674, type: 3}
   mentaGlow: {fileID: 7356448192991443503, guid: 98cd97559b563454d9cd6d755c5f88d4, type: 3}
   siemprevivaGlow: {fileID: -5991110340409257890, guid: 934272538630deb4fb0f2eb64dc756b4, type: 3}
-  calendulaPlanted: {fileID: -7190391460322932642, guid: 9bf7a66c5c954e84888621453e0e9d9a, type: 3}
-  mentaPlanted: {fileID: -7190391460322932642, guid: 9bf7a66c5c954e84888621453e0e9d9a, type: 3}
-  siemprevivaPlanted: {fileID: -7190391460322932642, guid: 9bf7a66c5c954e84888621453e0e9d9a, type: 3}
+  calendulaPlanted: {fileID: 21300000, guid: 9bf7a66c5c954e84888621453e0e9d9a, type: 3}
+  mentaPlanted: {fileID: 21300000, guid: 9bf7a66c5c954e84888621453e0e9d9a, type: 3}
+  siemprevivaPlanted: {fileID: 21300000, guid: 9bf7a66c5c954e84888621453e0e9d9a, type: 3}
 --- !u!114 &1406811600
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5970,7 +5970,7 @@ MonoBehaviour:
   m_enableAutoSizing: 1
   m_fontSizeMin: 18
   m_fontSizeMax: 72
-  m_fontStyle: 0
+  m_fontStyle: 1
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
   m_textAlignment: 65535
@@ -6300,9 +6300,9 @@ MonoBehaviour:
   calendulaGlow: {fileID: -186245388852879549, guid: 16b66696171087049927b09a43a09674, type: 3}
   mentaGlow: {fileID: 7356448192991443503, guid: 98cd97559b563454d9cd6d755c5f88d4, type: 3}
   siemprevivaGlow: {fileID: -5991110340409257890, guid: 934272538630deb4fb0f2eb64dc756b4, type: 3}
-  calendulaPlanted: {fileID: -7190391460322932642, guid: 9bf7a66c5c954e84888621453e0e9d9a, type: 3}
-  mentaPlanted: {fileID: -7190391460322932642, guid: 9bf7a66c5c954e84888621453e0e9d9a, type: 3}
-  siemprevivaPlanted: {fileID: -7190391460322932642, guid: 9bf7a66c5c954e84888621453e0e9d9a, type: 3}
+  calendulaPlanted: {fileID: 21300000, guid: 9bf7a66c5c954e84888621453e0e9d9a, type: 3}
+  mentaPlanted: {fileID: 21300000, guid: 9bf7a66c5c954e84888621453e0e9d9a, type: 3}
+  siemprevivaPlanted: {fileID: 21300000, guid: 9bf7a66c5c954e84888621453e0e9d9a, type: 3}
 --- !u!114 &1536153234
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6443,9 +6443,9 @@ MonoBehaviour:
   calendulaGlow: {fileID: -186245388852879549, guid: 16b66696171087049927b09a43a09674, type: 3}
   mentaGlow: {fileID: 7356448192991443503, guid: 98cd97559b563454d9cd6d755c5f88d4, type: 3}
   siemprevivaGlow: {fileID: -5991110340409257890, guid: 934272538630deb4fb0f2eb64dc756b4, type: 3}
-  calendulaPlanted: {fileID: -7190391460322932642, guid: 9bf7a66c5c954e84888621453e0e9d9a, type: 3}
-  mentaPlanted: {fileID: -7190391460322932642, guid: 9bf7a66c5c954e84888621453e0e9d9a, type: 3}
-  siemprevivaPlanted: {fileID: -7190391460322932642, guid: 9bf7a66c5c954e84888621453e0e9d9a, type: 3}
+  calendulaPlanted: {fileID: 21300000, guid: 9bf7a66c5c954e84888621453e0e9d9a, type: 3}
+  mentaPlanted: {fileID: 21300000, guid: 9bf7a66c5c954e84888621453e0e9d9a, type: 3}
+  siemprevivaPlanted: {fileID: 21300000, guid: 9bf7a66c5c954e84888621453e0e9d9a, type: 3}
 --- !u!114 &1570733501
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6586,9 +6586,9 @@ MonoBehaviour:
   calendulaGlow: {fileID: -186245388852879549, guid: 16b66696171087049927b09a43a09674, type: 3}
   mentaGlow: {fileID: 7356448192991443503, guid: 98cd97559b563454d9cd6d755c5f88d4, type: 3}
   siemprevivaGlow: {fileID: -5991110340409257890, guid: 934272538630deb4fb0f2eb64dc756b4, type: 3}
-  calendulaPlanted: {fileID: -7190391460322932642, guid: 9bf7a66c5c954e84888621453e0e9d9a, type: 3}
-  mentaPlanted: {fileID: -7190391460322932642, guid: 9bf7a66c5c954e84888621453e0e9d9a, type: 3}
-  siemprevivaPlanted: {fileID: -7190391460322932642, guid: 9bf7a66c5c954e84888621453e0e9d9a, type: 3}
+  calendulaPlanted: {fileID: 21300000, guid: 9bf7a66c5c954e84888621453e0e9d9a, type: 3}
+  mentaPlanted: {fileID: 21300000, guid: 9bf7a66c5c954e84888621453e0e9d9a, type: 3}
+  siemprevivaPlanted: {fileID: 21300000, guid: 9bf7a66c5c954e84888621453e0e9d9a, type: 3}
 --- !u!114 &1701728046
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6804,9 +6804,9 @@ MonoBehaviour:
   calendulaGlow: {fileID: -186245388852879549, guid: 16b66696171087049927b09a43a09674, type: 3}
   mentaGlow: {fileID: 7356448192991443503, guid: 98cd97559b563454d9cd6d755c5f88d4, type: 3}
   siemprevivaGlow: {fileID: -5991110340409257890, guid: 934272538630deb4fb0f2eb64dc756b4, type: 3}
-  calendulaPlanted: {fileID: -7190391460322932642, guid: 9bf7a66c5c954e84888621453e0e9d9a, type: 3}
-  mentaPlanted: {fileID: -7190391460322932642, guid: 9bf7a66c5c954e84888621453e0e9d9a, type: 3}
-  siemprevivaPlanted: {fileID: -7190391460322932642, guid: 9bf7a66c5c954e84888621453e0e9d9a, type: 3}
+  calendulaPlanted: {fileID: 21300000, guid: 9bf7a66c5c954e84888621453e0e9d9a, type: 3}
+  mentaPlanted: {fileID: 21300000, guid: 9bf7a66c5c954e84888621453e0e9d9a, type: 3}
+  siemprevivaPlanted: {fileID: 21300000, guid: 9bf7a66c5c954e84888621453e0e9d9a, type: 3}
 --- !u!114 &1723718043
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7091,8 +7091,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\xA1Vamos!"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 9580ee5219d5d7b40bb14d4c62eca422, type: 2}
+  m_sharedMaterial: {fileID: -1063187847607286675, guid: 9580ee5219d5d7b40bb14d4c62eca422, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -7768,9 +7768,9 @@ MonoBehaviour:
   calendulaGlow: {fileID: -186245388852879549, guid: 16b66696171087049927b09a43a09674, type: 3}
   mentaGlow: {fileID: 7356448192991443503, guid: 98cd97559b563454d9cd6d755c5f88d4, type: 3}
   siemprevivaGlow: {fileID: -5991110340409257890, guid: 934272538630deb4fb0f2eb64dc756b4, type: 3}
-  calendulaPlanted: {fileID: -7190391460322932642, guid: 9bf7a66c5c954e84888621453e0e9d9a, type: 3}
-  mentaPlanted: {fileID: -7190391460322932642, guid: 9bf7a66c5c954e84888621453e0e9d9a, type: 3}
-  siemprevivaPlanted: {fileID: -7190391460322932642, guid: 9bf7a66c5c954e84888621453e0e9d9a, type: 3}
+  calendulaPlanted: {fileID: 21300000, guid: 9bf7a66c5c954e84888621453e0e9d9a, type: 3}
+  mentaPlanted: {fileID: 21300000, guid: 9bf7a66c5c954e84888621453e0e9d9a, type: 3}
+  siemprevivaPlanted: {fileID: 21300000, guid: 9bf7a66c5c954e84888621453e0e9d9a, type: 3}
 --- !u!114 &1984235438
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8061,9 +8061,9 @@ MonoBehaviour:
   calendulaGlow: {fileID: -186245388852879549, guid: 16b66696171087049927b09a43a09674, type: 3}
   mentaGlow: {fileID: 7356448192991443503, guid: 98cd97559b563454d9cd6d755c5f88d4, type: 3}
   siemprevivaGlow: {fileID: -5991110340409257890, guid: 934272538630deb4fb0f2eb64dc756b4, type: 3}
-  calendulaPlanted: {fileID: -7190391460322932642, guid: 9bf7a66c5c954e84888621453e0e9d9a, type: 3}
-  mentaPlanted: {fileID: -7190391460322932642, guid: 9bf7a66c5c954e84888621453e0e9d9a, type: 3}
-  siemprevivaPlanted: {fileID: -7190391460322932642, guid: 9bf7a66c5c954e84888621453e0e9d9a, type: 3}
+  calendulaPlanted: {fileID: 21300000, guid: 9bf7a66c5c954e84888621453e0e9d9a, type: 3}
+  mentaPlanted: {fileID: 21300000, guid: 9bf7a66c5c954e84888621453e0e9d9a, type: 3}
+  siemprevivaPlanted: {fileID: 21300000, guid: 9bf7a66c5c954e84888621453e0e9d9a, type: 3}
 --- !u!114 &2065938479
 MonoBehaviour:
   m_ObjectHideFlags: 0
