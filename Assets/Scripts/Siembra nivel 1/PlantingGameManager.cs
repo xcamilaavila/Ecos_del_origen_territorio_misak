@@ -7,9 +7,11 @@ public class PlantingGameManager : MonoBehaviour
     [SerializeField]
     private Transform plantingSpotsContainer;
 
+
     [Header("Mochilas")]
     [SerializeField]
     private SeedBagButton[] seedBags;
+
 
     [Header("Luna")]
     [SerializeField]
@@ -24,12 +26,11 @@ public class PlantingGameManager : MonoBehaviour
     [SerializeField]
     private float roundDuration = 60f;
 
-    [Header("Pantallas")]
-    [SerializeField]
-    private GameObject winPanel;
 
+    [Header("Interfaz de victoria y derrota")]
     [SerializeField]
-    private GameObject losePanel;
+    private EndGameUIController endGameUI;
+
 
     private PlantingSpot[] plantingSpots;
 
@@ -41,6 +42,7 @@ public class PlantingGameManager : MonoBehaviour
 
     private Coroutine moonCoroutine;
 
+
     private void Awake()
     {
         if (plantingSpotsContainer != null)
@@ -49,17 +51,26 @@ public class PlantingGameManager : MonoBehaviour
         }
     }
 
+
     private void Start()
     {
         StartRound();
     }
+
+
+    // ======================================================
+    // INICIAR PARTIDA
+    // ======================================================
 
     public void StartRound()
     {
         if (moonCoroutine != null)
         {
             StopCoroutine(moonCoroutine);
+
+            moonCoroutine = null;
         }
+
 
         gameActive = true;
 
@@ -67,13 +78,15 @@ public class PlantingGameManager : MonoBehaviour
 
         selectedSeed = null;
 
-        if (winPanel != null)
-            winPanel.SetActive(false);
 
-        if (losePanel != null)
-            losePanel.SetActive(false);
+        // Ocultar victoria / derrota
+        if (endGameUI != null)
+        {
+            endGameUI.HideAll();
+        }
 
-        // Deseleccionar mochilas
+
+        // Reactivar mochilas
         foreach (SeedBagButton bag in seedBags)
         {
             if (bag == null)
@@ -84,8 +97,9 @@ public class PlantingGameManager : MonoBehaviour
             bag.SetInteractable(true);
         }
 
-        // Asignar un color aleatorio
-        // a cada punto de siembra
+
+        // Asignar aleatoriamente
+        // un tipo de semilla a cada punto
         foreach (PlantingSpot spot in plantingSpots)
         {
             int randomValue = Random.Range(0, 3);
@@ -95,64 +109,90 @@ public class PlantingGameManager : MonoBehaviour
             spot.Initialize(this, randomSeed);
         }
 
-        // Colocar la luna al inicio
+
+        // Luna al punto inicial
         if (moon != null && moonPointA != null)
         {
             moon.position = moonPointA.position;
         }
 
+
+        // Iniciar movimiento
         moonCoroutine = StartCoroutine(MoveMoon());
     }
+
+
+    // ======================================================
+    // SELECCIONAR SEMILLA
+    // ======================================================
 
     public void SelectSeed(SeedType seed)
     {
         if (!gameActive)
             return;
 
+
         selectedSeed = seed;
+
 
         foreach (SeedBagButton bag in seedBags)
         {
             if (bag == null)
                 continue;
 
-            bool isSelected = bag.Type == seed;
 
-            bag.SetSelected(isSelected);
+            bool selected = bag.Type == seed;
+
+
+            bag.SetSelected(selected);
         }
-
-        Debug.Log("Semilla seleccionada: " + seed);
     }
+
+
+    // ======================================================
+    // INTENTAR PLANTAR
+    // ======================================================
 
     public void TryPlant(PlantingSpot spot)
     {
         if (!gameActive)
             return;
 
+
         if (spot == null)
             return;
+
 
         if (spot.IsPlanted)
             return;
 
-        // Si no ha seleccionado mochila, no hacemos nada
+
+        // No seleccionó mochila
         if (!selectedSeed.HasValue)
         {
-            Debug.Log("Primero selecciona una mochila.");
+            Debug.Log("Primero debes seleccionar una mochila.");
 
             return;
         }
 
-        // Comprobar si coincide
+
+        // Correcto
         if (selectedSeed.Value == spot.RequiredSeed)
         {
             CorrectPlant(spot);
         }
+
+        // Incorrecto
         else
         {
-            WrongPlant();
+            LoseGame(DefeatReason.WrongSeed);
         }
     }
+
+
+    // ======================================================
+    // SEMILLA CORRECTA
+    // ======================================================
 
     private void CorrectPlant(PlantingSpot spot)
     {
@@ -160,83 +200,119 @@ public class PlantingGameManager : MonoBehaviour
 
         plantedCount++;
 
-        Debug.Log("Semilla correcta. " + plantedCount + "/" + plantingSpots.Length);
 
-        // ¿Ya están plantadas todas?
+        Debug.Log(plantedCount + "/" + plantingSpots.Length);
+
+
+        // Ya plantó todas
         if (plantedCount >= plantingSpots.Length)
         {
             WinGame();
         }
     }
 
-    private void WrongPlant()
-    {
-        Debug.Log("Semilla incorrecta. Perdiste.");
 
-        LoseGame();
-    }
+    // ======================================================
+    // MOVIMIENTO DE LA LUNA
+    // ======================================================
 
     private IEnumerator MoveMoon()
     {
         float elapsedTime = 0f;
 
+
         Vector3 startPosition = moonPointA.position;
+
 
         Vector3 endPosition = moonPointB.position;
 
+
         moon.position = startPosition;
+
 
         while (elapsedTime < roundDuration && gameActive)
         {
             elapsedTime += Time.deltaTime;
 
+
             float progress = Mathf.Clamp01(elapsedTime / roundDuration);
 
-            // Movimiento constante A a B
+
             moon.position = Vector3.Lerp(startPosition, endPosition, progress);
+
 
             yield return null;
         }
 
+
+        // Si todavía seguía jugando
+        // cuando terminó el tiempo, entonces
         if (gameActive)
         {
             moon.position = endPosition;
 
-            Debug.Log("La luna llegó al final.");
 
-            LoseGame();
+            LoseGame(DefeatReason.TimeExpired);
         }
     }
+
+
+    // ======================================================
+    // GANAR
+    // ======================================================
 
     private void WinGame()
     {
         if (!gameActive)
             return;
 
+
         gameActive = false;
 
-        Debug.Log("¡Ganaste! Plantaste todas " + "las semillas a tiempo.");
 
         LockGame();
 
-        if (winPanel != null)
-            winPanel.SetActive(true);
+
+        if (endGameUI != null)
+        {
+            endGameUI.ShowVictory();
+        }
+
+
+        Debug.Log("¡Victoria!");
     }
 
-    private void LoseGame()
+
+    // ======================================================
+    // PERDER
+    // ======================================================
+
+    private void LoseGame(
+        DefeatReason reason)
     {
         if (!gameActive)
             return;
 
+
         gameActive = false;
 
-        Debug.Log("Perdiste la mecánica.");
 
         LockGame();
 
-        if (losePanel != null)
-            losePanel.SetActive(true);
+
+        if (endGameUI != null)
+        {
+            endGameUI.ShowDefeat(reason);
+        }
+
+
+        Debug.Log("Derrota: " + reason);
     }
+
+
+    // ======================================================
+    // BLOQUEAR JUEGO
+    // ======================================================
 
     private void LockGame()
     {
@@ -245,12 +321,20 @@ public class PlantingGameManager : MonoBehaviour
             spot.LockSpot();
         }
 
+
         foreach (SeedBagButton bag in seedBags)
         {
             if (bag != null)
+            {
                 bag.SetInteractable(false);
+            }
         }
     }
+
+
+    // ======================================================
+    // REINTENTAR
+    // ======================================================
 
     public void RetryRound()
     {
