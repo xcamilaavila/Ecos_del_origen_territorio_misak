@@ -77,12 +77,14 @@ namespace EcosDelOrigen.Remedios
             if (tomada && evento.pointerId == puntero) Cancelar();
         }
 
-        public void Entregar(RemediosCalendulaController destino, int pointerId)
+        // La llama el vaso donde se solto la flor, indicando su numero.
+        public void Entregar(RemediosCalendulaController destino, int pointerId, int indiceVaso)
         {
             if (!tomada || !arrastrando || puntero != pointerId || controlador != destino) return;
+
             // Limpia antes de cambiar de panel: desactivarlo ejecuta OnDisable.
             Restaurar();
-            controlador.ColocarPlanta();
+            controlador.ColocarPlanta(indiceVaso);
         }
 
         private void Restaurar()
