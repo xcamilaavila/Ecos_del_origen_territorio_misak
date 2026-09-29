@@ -48,6 +48,9 @@ public class EndGameUIController : MonoBehaviour
 
     [SerializeField] private float delayBetweenVictoryDialogues = 3f;
 
+    [Header("AUDIO")]
+    [SerializeField] private PlantingAudioManager audioManager;
+
 
     [Header("SIGUIENTE ESCENA")]
     [SerializeField] private string nextSceneName;
@@ -268,13 +271,29 @@ public class EndGameUIController : MonoBehaviour
 
     public void GoToNextScene()
     {
-        if (string.IsNullOrWhiteSpace(nextSceneName))
-        {
-            Debug.LogError("No has configurado el nombre de la siguiente escena.");
+        StartCoroutine(
+        GoToNextSceneSequence());
+    }
 
-            return;
+    private IEnumerator GoToNextSceneSequence()
+    {
+        float waitTime = 0f;
+
+        if (audioManager != null)
+        {
+            waitTime = audioManager.PlayVamosButtonSound();
         }
 
+        if (waitTime > 0f)
+        {
+            yield return new WaitForSecondsRealtime(waitTime);
+        }
+
+        if (string.IsNullOrWhiteSpace(nextSceneName))
+        {
+            Debug.LogError("No has configurado la siguiente escena.");
+            yield break;
+        }
 
         SceneManager.LoadScene(nextSceneName);
     }
