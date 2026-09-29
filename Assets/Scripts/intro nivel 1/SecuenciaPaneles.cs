@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.SceneManagement;
 using TMPro;
 using System.Collections;
 
@@ -14,6 +15,16 @@ public class SecuenciaPaneles : MonoBehaviour
 
     [Header("Nombre del botón de saltar dentro del panel (debe llamarse igual en el Hierarchy)")]
     public string nombreBotonSaltar = "BotonSaltar";
+
+    [Header("Sonido al presionar el botón de saltar")]
+    public AudioSource audioSourceClicBoton;
+    public AudioClip sonidoClicBoton;
+
+    [Header("Música de ambiente (se detiene al cambiar de escena)")]
+    public AudioSource audioSourceMusica;
+
+    [Header("Escena siguiente al terminar la secuencia")]
+    public string nombreEscenaSiguiente = "NombreDeLaEscenaDeTuCompañero";
 
     private int panelActualIndex = 0;
     private bool escribiendoTexto = false;
@@ -102,6 +113,9 @@ public class SecuenciaPaneles : MonoBehaviour
     // llamado cuando el jugador porime el boton 
     void OnClicSaltar()
     {
+        if (audioSourceClicBoton != null && sonidoClicBoton != null)
+            audioSourceClicBoton.PlayOneShot(sonidoClicBoton);
+
         TextMeshProUGUI texto = paneles[panelActualIndex].GetComponentInChildren<TextMeshProUGUI>();
 
         if (escribiendoTexto && texto != null)
@@ -113,7 +127,7 @@ public class SecuenciaPaneles : MonoBehaviour
         }
         else
         {
-            
+
             if (coroutineActual != null) StopCoroutine(coroutineActual);
             SiguientePanel();
         }
@@ -127,6 +141,11 @@ public class SecuenciaPaneles : MonoBehaviour
         if (panelActualIndex < paneles.Length)
             MostrarPanel(panelActualIndex);
         else
-            Debug.Log("¡Secuencia completa! Aquí puedes cargar el siguiente nivel o escena.");
+        {
+            if (audioSourceMusica != null)
+                audioSourceMusica.Stop();
+
+            SceneManager.LoadScene(nombreEscenaSiguiente);
+        }
     }
 }
