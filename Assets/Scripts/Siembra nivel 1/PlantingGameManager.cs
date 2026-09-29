@@ -3,17 +3,17 @@ using UnityEngine;
 
 public class PlantingGameManager : MonoBehaviour
 {
-    [Header("Puntos de siembra")]
+    [Header("PUNTOS DE SIEMBRA")]
     [SerializeField]
     private Transform plantingSpotsContainer;
 
 
-    [Header("Mochilas")]
+    [Header("MOCHILAS")]
     [SerializeField]
     private SeedBagButton[] seedBags;
 
 
-    [Header("Luna")]
+    [Header("LUNA")]
     [SerializeField]
     private RectTransform moon;
 
@@ -27,9 +27,23 @@ public class PlantingGameManager : MonoBehaviour
     private float roundDuration = 60f;
 
 
-    [Header("Interfaz de victoria y derrota")]
+    [Header("PANEL DE INICIO")]
+    [SerializeField]
+    private GameObject startPanel;
+
+    [SerializeField]
+    [Min(0f)]
+    private float startPanelDuration = 2f;
+
+
+    [Header("VICTORIA Y DERROTA")]
     [SerializeField]
     private EndGameUIController endGameUI;
+
+
+    [Header("AUDIO")]
+    [SerializeField]
+    private PlantingAudioManager audioManager;
 
 
     private PlantingSpot[] plantingSpots;
@@ -42,6 +56,12 @@ public class PlantingGameManager : MonoBehaviour
 
     private Coroutine moonCoroutine;
 
+    private Coroutine startRoundCoroutine;
+
+
+    // ======================================================
+    // AWAKE
+    // ======================================================
 
     private void Awake()
     {
@@ -52,6 +72,10 @@ public class PlantingGameManager : MonoBehaviour
     }
 
 
+    // ======================================================
+    // START
+    // ======================================================
+
     private void Start()
     {
         StartRound();
@@ -59,11 +83,21 @@ public class PlantingGameManager : MonoBehaviour
 
 
     // ======================================================
-    // INICIAR PARTIDA
+    // PREPARAR NUEVA PARTIDA
     // ======================================================
 
     public void StartRound()
     {
+        // Detener corrutina de inicio anterior
+        if (startRoundCoroutine != null)
+        {
+            StopCoroutine(startRoundCoroutine);
+
+            startRoundCoroutine = null;
+        }
+
+
+        // Detener luna anterior
         if (moonCoroutine != null)
         {
             StopCoroutine(moonCoroutine);
@@ -72,25 +106,138 @@ public class PlantingGameManager : MonoBehaviour
         }
 
 
-        gameActive = true;
+        // Todavía NO ha comenzado la partida
+        gameActive = false;
 
         plantedCount = 0;
 
         selectedSeed = null;
 
 
-        // Ocultar victoria / derrota
+        // -----------------------------------------
+        // DETENER AUDIO ANTERIOR
+        // -----------------------------------------
+
+        if (audioManager != null)
+        {
+            audioManager.StopMusic();
+
+            audioManager.StopSFX();
+        }
+
+
+        // -----------------------------------------
+        // OCULTAR VICTORIA / DERROTA
+        // -----------------------------------------
+
         if (endGameUI != null)
         {
             endGameUI.HideAll();
         }
 
 
-        // Reactivar mochilas
+        // -----------------------------------------
+        // BLOQUEAR LOS PUNTOS
+        // -----------------------------------------
+
+        if (plantingSpots != null)
+        {
+            foreach (PlantingSpot spot in plantingSpots)
+            {
+                if (spot != null)
+                {
+                    spot.LockSpot();
+                }
+            }
+        }
+
+
+        // -----------------------------------------
+        // BLOQUEAR MOCHILAS
+        // -----------------------------------------
+
         foreach (SeedBagButton bag in seedBags)
         {
             if (bag == null)
                 continue;
+
+
+            bag.SetSelected(false);
+
+            bag.SetInteractable(false);
+        }
+
+
+        // -----------------------------------------
+        // REINICIAR LUNA
+        // -----------------------------------------
+
+        if (moon != null && moonPointA != null)
+        {
+            moon.position = moonPointA.position;
+        }
+
+
+        // -----------------------------------------
+        // MOSTRAR PANEL COMIENZA
+        // -----------------------------------------
+
+        if (startPanel != null)
+        {
+            startPanel.SetActive(true);
+        }
+
+
+        // Iniciar cuenta previa
+        startRoundCoroutine = StartCoroutine(StartRoundSequence());
+    }
+
+
+    // ======================================================
+    // PANEL "COMIENZA"
+    // ======================================================
+
+    private IEnumerator StartRoundSequence()
+    {
+        // Esperar tiempo configurado
+        if (startPanelDuration > 0f)
+        {
+            yield return new WaitForSecondsRealtime(startPanelDuration);
+        }
+
+
+        // Ocultar panel
+        if (startPanel != null)
+        {
+            startPanel.SetActive(false);
+        }
+
+
+        // -----------------------------------------
+        // GENERAR LOS 18 PUNTOS ALEATORIOS
+        // -----------------------------------------
+
+        foreach (PlantingSpot spot in plantingSpots)
+        {
+            int randomValue = Random.Range(0, 3);
+
+
+            SeedType randomSeed = (SeedType)randomValue;
+
+
+            spot.Initialize(this, randomSeed);
+        }
+
+
+        // -----------------------------------------
+        // ACTIVAR MOCHILAS
+        // -----------------------------------------
+
+        foreach (SeedBagButton bag in seedBags)
+        {
+            if (bag == null)
+                continue;
+
 
             bag.SetSelected(false);
 
@@ -98,38 +245,43 @@ public class PlantingGameManager : MonoBehaviour
         }
 
 
-        // Asignar aleatoriamente
-        // un tipo de semilla a cada punto
-        foreach (PlantingSpot spot in plantingSpots)
+        // -----------------------------------------
+        // AHORA SI COMIENZA LA MECANICA
+        // -----------------------------------------
+
+        gameActive = true;
+
+
+        // Iniciar música
+        if (audioManager != null)
         {
-            int randomValue = Random.Range(0, 3);
-
-            SeedType randomSeed = (SeedType)randomValue;
-
-            spot.Initialize(this, randomSeed);
+            audioManager.PlayMusic();
         }
 
 
-        // Luna al punto inicial
-        if (moon != null && moonPointA != null)
-        {
-            moon.position = moonPointA.position;
-        }
-
-
-        // Iniciar movimiento
+        // Iniciar luna
         moonCoroutine = StartCoroutine(MoveMoon());
+
+
+        startRoundCoroutine = null;
     }
 
 
     // ======================================================
-    // SELECCIONAR SEMILLA
+    // SELECCIONAR MOCHILA
     // ======================================================
 
     public void SelectSeed(SeedType seed)
     {
         if (!gameActive)
             return;
+
+
+        // Sonido de selección
+        if (audioManager != null)
+        {
+            audioManager.PlayBagSelectSound();
+        }
 
 
         selectedSeed = seed;
@@ -176,13 +328,19 @@ public class PlantingGameManager : MonoBehaviour
         }
 
 
-        // Correcto
+        // -----------------------------------------
+        // CORRECTO
+        // -----------------------------------------
+
         if (selectedSeed.Value == spot.RequiredSeed)
         {
             CorrectPlant(spot);
         }
 
-        // Incorrecto
+        // -----------------------------------------
+        // INCORRECTO
+        // -----------------------------------------
+
         else
         {
             LoseGame(DefeatReason.WrongSeed);
@@ -191,12 +349,20 @@ public class PlantingGameManager : MonoBehaviour
 
 
     // ======================================================
-    // SEMILLA CORRECTA
+    // PLANTAR CORRECTAMENTE
     // ======================================================
 
     private void CorrectPlant(PlantingSpot spot)
     {
         spot.Plant();
+
+
+        // Sonido de plantar
+        if (audioManager != null)
+        {
+            audioManager.PlayPlantSound();
+        }
+
 
         plantedCount++;
 
@@ -204,7 +370,7 @@ public class PlantingGameManager : MonoBehaviour
         Debug.Log(plantedCount + "/" + plantingSpots.Length);
 
 
-        // Ya plantó todas
+        // ¿Ya terminó?
         if (plantedCount >= plantingSpots.Length)
         {
             WinGame();
@@ -213,13 +379,20 @@ public class PlantingGameManager : MonoBehaviour
 
 
     // ======================================================
-    // MOVIMIENTO DE LA LUNA
+    // MOVIMIENTO LUNA
     // ======================================================
 
     private IEnumerator MoveMoon()
     {
-        float elapsedTime = 0f;
+        if (moon == null || moonPointA == null || moonPointB == null)
+        {
+            Debug.LogError("Faltan referencias de la luna.");
 
+            yield break;
+        }
+
+
+        float elapsedTime = 0f;
 
         Vector3 startPosition = moonPointA.position;
 
@@ -233,20 +406,19 @@ public class PlantingGameManager : MonoBehaviour
         while (elapsedTime < roundDuration && gameActive)
         {
             elapsedTime += Time.deltaTime;
-
-
+            
             float progress = Mathf.Clamp01(elapsedTime / roundDuration);
-
 
             moon.position = Vector3.Lerp(startPosition, endPosition, progress);
 
-
             yield return null;
         }
+        
+        // La propia corrutina terminó
+        moonCoroutine = null;
 
-
-        // Si todavía seguía jugando
-        // cuando terminó el tiempo, entonces
+        // Si seguía jugando,
+        // perdió por tiempo
         if (gameActive)
         {
             moon.position = endPosition;
@@ -270,16 +442,33 @@ public class PlantingGameManager : MonoBehaviour
         gameActive = false;
 
 
+        // Detener Luna inmediatamente
+        StopMoon();
+
+
+        // Bloquear interacción
         LockGame();
 
 
+        // Detener música + sonido victoria
+        if (audioManager != null)
+        {
+            audioManager.StopMusic();
+
+            audioManager.PlayVictorySound();
+        }
+
+
+        // Mostrar UI victoria
         if (endGameUI != null)
         {
             endGameUI.ShowVictory();
         }
 
 
-        Debug.Log("¡Victoria!");
+        Debug.Log(
+            "¡Victoria!"
+        );
     }
 
 
@@ -287,19 +476,29 @@ public class PlantingGameManager : MonoBehaviour
     // PERDER
     // ======================================================
 
-    private void LoseGame(
-        DefeatReason reason)
+    private void LoseGame(DefeatReason reason)
     {
         if (!gameActive)
             return;
 
-
         gameActive = false;
 
+        // Detener Luna
+        StopMoon();
 
+        // Bloquear interacción
         LockGame();
 
+        // Detener música + sonido derrota
+        if (audioManager != null)
+        {
+            audioManager.StopMusic();
 
+            audioManager.PlayDefeatSound();
+        }
+
+
+        // Mostrar panel correspondiente
         if (endGameUI != null)
         {
             endGameUI.ShowDefeat(reason);
@@ -311,14 +510,35 @@ public class PlantingGameManager : MonoBehaviour
 
 
     // ======================================================
-    // BLOQUEAR JUEGO
+    // DETENER LUNA
+    // ======================================================
+
+    private void StopMoon()
+    {
+        if (moonCoroutine != null)
+        {
+            StopCoroutine(moonCoroutine);
+
+            moonCoroutine = null;
+        }
+    }
+
+
+    // ======================================================
+    // BLOQUEAR MECANICA
     // ======================================================
 
     private void LockGame()
     {
-        foreach (PlantingSpot spot in plantingSpots)
+        if (plantingSpots != null)
         {
-            spot.LockSpot();
+            foreach (PlantingSpot spot in plantingSpots)
+            {
+                if (spot != null)
+                {
+                    spot.LockSpot();
+                }
+            }
         }
 
 
@@ -338,6 +558,23 @@ public class PlantingGameManager : MonoBehaviour
 
     public void RetryRound()
     {
+        StartCoroutine(RetryRoundSequence());
+    }
+
+    private IEnumerator RetryRoundSequence()
+    {
+        float waitTime = 0f;
+
+        if (audioManager != null)
+        {
+            waitTime = audioManager.PlayRetryButtonSound();
+        }
+
+        if (waitTime > 0f)
+        {
+            yield return new WaitForSecondsRealtime(waitTime);
+        }
+
         StartRound();
     }
 }
