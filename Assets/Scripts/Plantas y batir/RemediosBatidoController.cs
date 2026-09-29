@@ -66,16 +66,13 @@ namespace EcosDelOrigen.Remedios
 
         [Header("Dialogos editables")]
         [TextArea(2, 6)]
-        [SerializeField]
-        private string instruccion =
+        [SerializeField] private string instruccion =
             "¡Sacude tu dispositivo de lado a lado para revolver el vaso y llenar la barra antes de que se acabe el tiempo!";
         [TextArea(2, 6)]
-        [SerializeField]
-        private string textoPerdiste =
+        [SerializeField] private string textoPerdiste =
             "Vaya, no completaste la misión antes de que se acabara el tiempo. ¡Vuelve a intentarlo!";
         [TextArea(2, 6)]
-        [SerializeField]
-        private string textoGanaste =
+        [SerializeField] private string textoGanaste =
             "¡Muy bien! Revolviste el vaso a tiempo.";
 
         [Header("Modo de prueba")]
@@ -474,6 +471,14 @@ namespace EcosDelOrigen.Remedios
                 Color c = plantaActual.color;
                 c.a = 1f - progreso;
                 plantaActual.color = c;
+            }
+            // El vaso sin batir (agua normal) tambien se desvanece, para que al final
+            // solo quede el vaso con el agua de color. Sus hijos (flor, agua) no se afectan.
+            if (vasoActual != null)
+            {
+                Color v = vasoActual.color;
+                v.a = 1f - progreso;
+                vasoActual.color = v;
             }
         }
 
