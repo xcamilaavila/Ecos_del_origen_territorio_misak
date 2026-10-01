@@ -88,6 +88,16 @@ namespace EcosDelOrigen.Remedios
         [SerializeField] private AudioClip sonidoGanar;
         [SerializeField] private AudioClip sonidoPerder;
 
+        [Header("Fragmento del sonido de batido")]
+        [Tooltip("Segundo del clip Sonido Sacudida donde empieza el fragmento.")]
+        [SerializeField, Min(0f)] private float inicioSonidoBatido = 0f;
+        [Tooltip("Segundos que se escuchan por sacudida. No se acumulan sonidos si ya hay un fragmento sonando.")]
+        [SerializeField, Min(0.01f)] private float duracionSonidoBatido = 0.2f;
+
+        // Fuente exclusiva: cortar el batido no interrumpe musica, botones ni victoria.
+        private AudioSource fuenteBatido;
+        private Coroutine corteSonidoBatido;
+
         [Header("Al ganar (opcional, ademas del aviso por codigo)")]
         [SerializeField] private UnityEvent alGanar = new UnityEvent();
 
@@ -291,7 +301,7 @@ namespace EcosDelOrigen.Remedios
         private void ContarSacudida()
         {
             sacudidas++;
-            Sonar(sonidoSacudida);
+            ReproducirFragmentoBatido();
         }
 
         // Devuelve -1 (izquierda), 1 (derecha) o 0 (quieto).
@@ -402,6 +412,7 @@ namespace EcosDelOrigen.Remedios
 
         private void Ganar()
         {
+            DetenerSonidoBatido();
             estado = Estado.Terminado;
             barraProgreso.value = 1f;
             MostrarAgua(1f);
@@ -432,6 +443,7 @@ namespace EcosDelOrigen.Remedios
 
         private void Perder()
         {
+            DetenerSonidoBatido();
             estado = Estado.Terminado;
             barraTiempo.value = 0f;
             textoGuia.text = textoPerdiste;
@@ -545,6 +557,53 @@ namespace EcosDelOrigen.Remedios
             bannerComienza.SetActive(false);
             bannerGanaste.SetActive(false);
             bannerPerdiste.SetActive(false);
+        }
+
+        private void ReproducirFragmentoBatido()
+        {
+            if (fuenteAudio == null || sonidoSacudida == null || sonidoSacudida.length <= 0f) return;
+            // Las sacudidas siguen contando, pero nunca encolamos ni superponemos audio.
+            if (corteSonidoBatido != null) return;
+
+            if (fuenteBatido == null)
+            {
+                var objeto = new GameObject("AudioFragmentoBatido");
+                objeto.transform.SetParent(transform, false);
+                fuenteBatido = objeto.AddComponent<AudioSource>();
+                fuenteBatido.playOnAwake = false;
+                fuenteBatido.loop = false;
+                fuenteBatido.spatialBlend = 0f;
+            }
+
+            fuenteBatido.outputAudioMixerGroup = fuenteAudio.outputAudioMixerGroup;
+            fuenteBatido.volume = fuenteAudio.volume;
+            fuenteBatido.mute = fuenteAudio.mute;
+            fuenteBatido.clip = sonidoSacudida;
+            float inicio = Mathf.Clamp(inicioSonidoBatido, 0f, Mathf.Max(0f, sonidoSacudida.length - 0.01f));
+            float duracion = Mathf.Min(Mathf.Max(0.01f, duracionSonidoBatido), sonidoSacudida.length - inicio);
+            fuenteBatido.time = inicio;
+            fuenteBatido.Play();
+            corteSonidoBatido = StartCoroutine(CortarFragmento(duracion));
+        }
+
+        private IEnumerator CortarFragmento(float duracion)
+        {
+            // Tiempo real, igual que el cronometro del minijuego.
+            yield return new WaitForSecondsRealtime(duracion);
+            if (fuenteBatido != null) fuenteBatido.Stop();
+            corteSonidoBatido = null;
+        }
+
+        private void DetenerSonidoBatido()
+        {
+            if (corteSonidoBatido != null) StopCoroutine(corteSonidoBatido);
+            corteSonidoBatido = null;
+            if (fuenteBatido != null) fuenteBatido.Stop();
+        }
+
+        private void OnDisable()
+        {
+            DetenerSonidoBatido();
         }
 
         private void Sonar(AudioClip clip)

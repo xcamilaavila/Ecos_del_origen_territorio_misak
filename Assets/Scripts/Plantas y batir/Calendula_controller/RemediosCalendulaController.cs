@@ -86,6 +86,13 @@ namespace EcosDelOrigen.Remedios
         [Tooltip("Si esta vacio, cada planta pasa directo a la siguiente sin minijuego.")]
         [SerializeField] private RemediosBatidoController batido;
 
+        [Header("Paneles posteriores a las tres plantas (opcional)")]
+        [SerializeField] private RemediosCierreController cierre;
+
+        [Header("Sonido al colocar una planta (opcional)")]
+        [SerializeField] private AudioSource fuenteAudio;
+        [SerializeField] private AudioClip sonidoColocarPlanta;
+
         [Header("Dialogos generales")]
         [TextArea(2, 6)]
         [SerializeField]
@@ -320,6 +327,9 @@ namespace EcosDelOrigen.Remedios
 
             vasoElegido = indice;
             estado = Estado.Resultado;
+            // Solo suena al aceptar la planta en un vaso libre, una vez por entrega.
+            if (fuenteAudio != null && sonidoColocarPlanta != null)
+                fuenteAudio.PlayOneShot(sonidoColocarPlanta);
             plantaSeleccionada.gameObject.SetActive(false);
             panelSeleccion.SetActive(false);
             panelResultado.SetActive(true);
@@ -395,6 +405,16 @@ namespace EcosDelOrigen.Remedios
             estado = Estado.Final;
             if (batido != null) batido.Ocultar();
             panelSeleccion.SetActive(false);
+            // Entrega el boton compartido al cierre solo si esta configurado.
+            if (cierre != null && cierre.Iniciar())
+            {
+                StopAllCoroutines();
+                botonSaltar.onClick.RemoveListener(Saltar);
+                panelAgua.SetActive(false);
+                panelResultado.SetActive(false);
+                alTerminarTodo.Invoke();
+                return;
+            }
             panelResultado.SetActive(true);
             MostrarVasosListos();
             foreach (Image planta in plantasSobreVaso) planta.gameObject.SetActive(false);
