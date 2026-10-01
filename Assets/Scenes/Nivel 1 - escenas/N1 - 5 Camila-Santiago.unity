@@ -134,7 +134,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &27540985
 RectTransform:
   m_ObjectHideFlags: 0
@@ -2213,7 +2213,7 @@ MonoBehaviour:
   botonContinuar: {fileID: 1501639424}
   fuenteAudio: {fileID: 588019531}
   sonidoCelebracion: {fileID: 8300000, guid: 3a63583b9aa4342429e6acd737796d2a, type: 3}
-  siguienteEscena: 
+  siguienteEscena: N1- 6Juanfe (desbloqueo trofeo)
   segundosPorLetra: 0.03
   retrasoBotonSaltar: 1
   alTerminarCierre:

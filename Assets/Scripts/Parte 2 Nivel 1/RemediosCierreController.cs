@@ -22,12 +22,13 @@ namespace EcosDelOrigen.Remedios
         [Header("Paneles del cierre, en orden")]
         [SerializeField] private Momento[] momentos = new Momento[2];
         [SerializeField] private Button botonSaltar;
-        [Header("Trofeo al terminar los dialogos (opcional)")]
+        [Header("Panel antiguo (se mantiene oculto)")]
         [SerializeField] private GameObject panelTrofeo;
-        [SerializeField] private Button botonContinuar;
-        [SerializeField] private AudioSource fuenteAudio;
-        [SerializeField] private AudioClip sonidoCelebracion;
+
+
+
         [Tooltip("Nombre exacto o ruta de la escena incluida en la lista de escenas del build. Puede quedar vacio hasta elegir el destino.")]
+        [Header("Escena del trofeo al terminar el momento siete")]
         [SerializeField] private string siguienteEscena;
         [Header("Ritmo del dialogo")]
         [SerializeField, Min(0f)] private float segundosPorLetra = 0.03f;
@@ -48,12 +49,12 @@ namespace EcosDelOrigen.Remedios
             preparado = Validar();
             if (!preparado)
             {
-                Debug.LogError("Remedios cierre: asigna paneles hermanos distintos, el texto hijo de cada panel y Saltar. El controlador y Saltar deben estar fuera de esos paneles. Si asignas Trofeo, debe ser otro panel hermano con su boton Continuar dentro.", this);
+                Debug.LogError("Remedios cierre: asigna paneles hermanos distintos, el texto hijo de cada panel y Saltar. El controlador y Saltar deben estar fuera de esos paneles.", this);
                 return;
             }
             foreach (Momento momento in momentos) momento.panel.SetActive(false);
             if (panelTrofeo != null) panelTrofeo.SetActive(false);
-            if (botonContinuar != null) botonContinuar.onClick.AddListener(Continuar);
+
             // Todavia no tocamos Saltar: lo usan la introduccion y las plantas.
         }
 
@@ -122,47 +123,27 @@ namespace EcosDelOrigen.Remedios
                 MostrarMomento();
                 return;
             }
-            // Entrega la pantalla al trofeo una sola vez, tras el ultimo dialogo.
+            // Solo carga la escena despues de leer el ultimo dialogo y pulsar Saltar.
+            string destino = siguienteEscena == null ? "" : siguienteEscena.Trim();
+            if (cargandoEscena) return;
+            if (string.IsNullOrEmpty(destino) || !Application.CanStreamedLevelBeLoaded(destino))
+            {
+                Debug.LogError("Remedios cierre: asigna Siguiente Escena y agregala a la lista de escenas del build. Saltar permanece disponible para reintentar.", this);
+                return;
+            }
+            cargandoEscena = true;
             terminado = true;
-            // Cancela cualquier aparicion pendiente del boton antes de mostrar el trofeo.
             StopAllCoroutines();
             escritura = null;
             botonSaltar.onClick.RemoveListener(Saltar);
             botonSaltar.interactable = false;
             botonSaltar.gameObject.SetActive(false);
-            if (panelTrofeo != null)
-            {
-                foreach (Momento momento in momentos) momento.panel.SetActive(false);
-                panelTrofeo.SetActive(true);
-                botonContinuar.interactable = true;
-                if (fuenteAudio != null && sonidoCelebracion != null)
-                    fuenteAudio.PlayOneShot(sonidoCelebracion);
-            }
+            SceneManager.LoadSceneAsync(destino);
             alTerminarCierre.Invoke();
         }
-
-        private void Continuar()
-        {
-            if (!terminado || cargandoEscena || panelTrofeo == null || !panelTrofeo.activeInHierarchy) return;
-            // El destino puede configurarse despues sin impedir probar el trofeo.
-            string destino = siguienteEscena == null ? "" : siguienteEscena.Trim();
-            if (string.IsNullOrEmpty(destino) || !Application.CanStreamedLevelBeLoaded(destino))
-            {
-                Debug.LogWarning("Remedios cierre: asigna Siguiente Escena y agregala a la lista de escenas del build para continuar.", this);
-                return;
-            }
-            cargandoEscena = true;
-            botonContinuar.interactable = false;
-            SceneManager.LoadSceneAsync(destino);
-        }
-
         private bool Validar()
         {
             if (botonSaltar == null || momentos == null || momentos.Length == 0) return false;
-            if (panelTrofeo != null && (botonContinuar == null ||
-                !botonContinuar.transform.IsChildOf(panelTrofeo.transform) ||
-                transform.IsChildOf(panelTrofeo.transform) ||
-                botonSaltar.transform.IsChildOf(panelTrofeo.transform))) return false;
             Transform padre = null;
             for (int i = 0; i < momentos.Length; i++)
             {
@@ -182,7 +163,7 @@ namespace EcosDelOrigen.Remedios
         private void OnDestroy()
         {
             if (botonSaltar != null) botonSaltar.onClick.RemoveListener(Saltar);
-            if (botonContinuar != null) botonContinuar.onClick.RemoveListener(Continuar);
+
         }
     }
 }
