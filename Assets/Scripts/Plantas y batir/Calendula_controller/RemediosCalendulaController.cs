@@ -282,6 +282,13 @@ namespace EcosDelOrigen.Remedios
                 return;
             }
             // 2do clic mientras el guia espera que leas: pasa al siguiente dialogo.
+            if (estado == Estado.Final)
+            {
+                // Permite reintentar la conexion sin ocultar el unico boton disponible.
+                if (!IniciarCierre())
+                    Debug.LogError("Remedios: no se pudo abrir el cierre. Asigna Cierre en ControladorCalendula y revisa las referencias y el estado activo de ControladorCierre.", this);
+                return;
+            }
             if (esperandoLectura)
             {
                 saltoPedido = true;
@@ -406,12 +413,8 @@ namespace EcosDelOrigen.Remedios
             if (batido != null) batido.Ocultar();
             panelSeleccion.SetActive(false);
             // Entrega el boton compartido al cierre solo si esta configurado.
-            if (cierre != null && cierre.Iniciar())
+            if (IniciarCierre())
             {
-                StopAllCoroutines();
-                botonSaltar.onClick.RemoveListener(Saltar);
-                panelAgua.SetActive(false);
-                panelResultado.SetActive(false);
                 alTerminarTodo.Invoke();
                 return;
             }
@@ -420,6 +423,16 @@ namespace EcosDelOrigen.Remedios
             foreach (Image planta in plantasSobreVaso) planta.gameObject.SetActive(false);
             MostrarDialogo(textoResultado, mensajeFinal);
             alTerminarTodo.Invoke();
+        }
+
+        private bool IniciarCierre()
+        {
+            if (cierre == null || !cierre.Iniciar()) return false;
+            StopAllCoroutines();
+            botonSaltar.onClick.RemoveListener(Saltar);
+            panelAgua.SetActive(false);
+            panelResultado.SetActive(false);
+            return true;
         }
 
         // En Momento3 y Momento4, los vasos ya preparados muestran su agua de color.
