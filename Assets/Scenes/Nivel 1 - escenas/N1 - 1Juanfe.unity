@@ -235,6 +235,8 @@ GameObject:
   - component: {fileID: 294479932}
   - component: {fileID: 294479934}
   - component: {fileID: 294479933}
+  - component: {fileID: 294479936}
+  - component: {fileID: 294479935}
   m_Layer: 5
   m_Name: BurbujaGuia
   m_TagString: Untagged
@@ -260,7 +262,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: -212, y: 323}
-  m_SizeDelta: {x: 102.6986, y: 48.7246}
+  m_SizeDelta: {x: 102.69861, y: 48.72461}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &294479933
 MonoBehaviour:
@@ -300,6 +302,46 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 294479931}
   m_CullTransparentMesh: 1
+--- !u!114 &294479935
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 294479931}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3245ec927659c4140ac4f8d17403cc18, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.ContentSizeFitter
+  m_HorizontalFit: 0
+  m_VerticalFit: 0
+--- !u!114 &294479936
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 294479931}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 30649d3a9faa99c48a7b1166b86bf2a0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.HorizontalLayoutGroup
+  m_Padding:
+    m_Left: 0
+    m_Right: 0
+    m_Top: 0
+    m_Bottom: 0
+  m_ChildAlignment: 4
+  m_Spacing: 0
+  m_ChildForceExpandWidth: 1
+  m_ChildForceExpandHeight: 1
+  m_ChildControlWidth: 0
+  m_ChildControlHeight: 0
+  m_ChildScaleWidth: 0
+  m_ChildScaleHeight: 0
+  m_ReverseArrangement: 0
 --- !u!1 &322660512
 GameObject:
   m_ObjectHideFlags: 0
@@ -826,40 +868,41 @@ MonoBehaviour:
   imagenGuia: {fileID: 1699526631}
   dialogos:
   - speaker: 0
-    text: Omg donde estoy?
+    text: "\xBFD\xF3nde estoy...? \xBFQu\xE9 es este lugar?"
     guiaSprite: {fileID: 0}
     fondoEscena: {fileID: 0}
   - speaker: 0
-    text: Omg que es estooo
+    text: "Todo est\xE1 gris, apagado... como si aqu\xED ya no quedara vida.\n"
     guiaSprite: {fileID: 0}
     fondoEscena: {fileID: 0}
   - speaker: 1
-    text: K onda amigo k bueno verte aqui
-    guiaSprite: {fileID: 21300000, guid: 37d8d9ea527a4404db966fe401211eb7, type: 3}
+    text: "Hubo un tiempo en que mi pueblo era m\xE1s reconocido."
+    guiaSprite: {fileID: 21300000, guid: 8743d93c4b875344f9fae459987a7f1f, type: 3}
     fondoEscena: {fileID: 0}
   - speaker: 1
-    text: No me lo vas a creer donde estas
-    guiaSprite: {fileID: 21300000, guid: 2dfb7a2ecc9d1b242ad58edf4fac573a, type: 3}
-    fondoEscena: {fileID: 0}
-  - speaker: 1
-    text: Yo tampoco se lol
+    text: "Sus costumbres, sus saberes y su forma de ver el mundo despertaban inter\xE9s...
+      pero con el paso del tiempo, muchas de esas cosas comenzaron a ser ignoradas."
     guiaSprite: {fileID: 21300000, guid: 8743d93c4b875344f9fae459987a7f1f, type: 3}
     fondoEscena: {fileID: 0}
   - speaker: 0
-    text: Ok si entiendo bye
-    guiaSprite: {fileID: 0}
-    fondoEscena: {fileID: 0}
-  - speaker: 1
-    text: Mentira vente pa aca te llevare a un lugar
-    guiaSprite: {fileID: 21300000, guid: b343c5cc6a427ce4d80949dcc73deedd, type: 3}
+    text: "\xBFQui\xE9n est\xE1 hablando?\n"
+    guiaSprite: {fileID: 21300000, guid: 8743d93c4b875344f9fae459987a7f1f, type: 3}
     fondoEscena: {fileID: 0}
   - speaker: 0
-    text: Omg ahora estamos en silvia
-    guiaSprite: {fileID: 0}
-    fondoEscena: {fileID: 7961773350661853329, guid: 3e27c3e126548ba49bd3e8d66c1554ca, type: 3}
+    text: "\xBFDe d\xF3nde viene esa voz?\n"
+    guiaSprite: {fileID: 21300000, guid: 8743d93c4b875344f9fae459987a7f1f, type: 3}
+    fondoEscena: {fileID: 0}
   - speaker: 1
-    text: si bienvenido a silvia lol
-    guiaSprite: {fileID: 21300000, guid: b343c5cc6a427ce4d80949dcc73deedd, type: 3}
+    text: "No te preocupes. Pronto sabr\xE1s qui\xE9n soy.\n"
+    guiaSprite: {fileID: 21300000, guid: e4332e9e8adcbee4f9e7aaee1cf2317f, type: 3}
+    fondoEscena: {fileID: 0}
+  - speaker: 1
+    text: "Por ahora, observa esta sala con atenci\xF3n.\n"
+    guiaSprite: {fileID: 21300000, guid: 37d8d9ea527a4404db966fe401211eb7, type: 3}
+    fondoEscena: {fileID: 0}
+  - speaker: 1
+    text: "Por ahora, observa esta sala con atenci\xF3n.\n"
+    guiaSprite: {fileID: 21300000, guid: 37d8d9ea527a4404db966fe401211eb7, type: 3}
     fondoEscena: {fileID: 0}
   nombreEscenaJuego: N1 - 2Angeles
   duracionFadeFondo: 0.1
@@ -1372,9 +1415,9 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 294479932}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 2.7949982}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 51.349304, y: -24.362305}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1506088143
@@ -1478,7 +1521,7 @@ MonoBehaviour:
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
-  m_fontStyle: 0
+  m_fontStyle: 8
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 256
   m_textAlignment: 65535
