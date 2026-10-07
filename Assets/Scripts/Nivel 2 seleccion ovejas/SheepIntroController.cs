@@ -1,0 +1,364 @@
+using System.Collections;
+using TMPro;
+using UnityEngine;
+
+public class SheepIntroController : MonoBehaviour
+{
+    [Header("INTERFAZ INTRO")]
+    [SerializeField]
+    private GameObject introGroup;
+
+    [SerializeField]
+    private TMP_Text dialogueText;
+
+
+    [Header("MANO")]
+    [SerializeField]
+    private GameObject handObject;
+
+    [SerializeField]
+    private RectTransform handRect;
+
+    [SerializeField]
+    private float handPulseAmount = 0.12f;
+
+    [SerializeField]
+    private float handPulseSpeed = 1.2f;
+
+
+    [Header("MESA Y MOCHILA")]
+    [SerializeField]
+    private GameObject tableAndBag;
+
+
+    [Header("DEMOSTRACION")]
+    [SerializeField]
+    private SheepController demoSheep;
+
+    [SerializeField]
+    private RectTransform demoTarget;
+
+    [SerializeField]
+    private float demoMoveDuration = 1.5f;
+
+    [SerializeField]
+    private float demoFadeDuration = 0.5f;
+
+
+    [Header("DIALOGOS")]
+    [SerializeField]
+    private float secondsPerCharacter = 0.035f;
+
+    [Tooltip(
+        "Tiempo que el diálogo permanece " +
+        "en pantalla después de escribirse."
+    )]
+    [SerializeField]
+    private float dialogueHoldDuration = 2.5f;
+
+
+    private Coroutine handPulseCoroutine;
+
+
+    private const string Dialogue1 =
+        "Selecciona las opis'a (ovejas) necesarias que están moviéndose por el escenario antes de que se acabe el tiempo";
+
+
+    private const string Dialogue2 =
+        "Después de seleccionar la opis'a (ovejas), lleva la oveja seleccionada a la bolsa, para subir el contador";
+
+
+    public IEnumerator PlayIntro()
+    {
+        if (introGroup != null)
+            introGroup.SetActive(true);
+
+
+        if (tableAndBag != null)
+            tableAndBag.SetActive(false);
+
+
+        // =================================================
+        // PRIMER DIALOGO
+        // =================================================
+
+        if (handObject != null)
+            handObject.SetActive(true);
+
+
+        if (handRect != null)
+        {
+            handPulseCoroutine =
+                StartCoroutine(
+                    PulseHand()
+                );
+        }
+
+
+        dialogueText.text = "";
+
+
+        yield return StartCoroutine(
+            TypeText(
+                Dialogue1
+            )
+        );
+
+
+        yield return
+            new WaitForSecondsRealtime(
+                dialogueHoldDuration
+            );
+
+
+        // Detener mano
+        if (handPulseCoroutine != null)
+        {
+            StopCoroutine(
+                handPulseCoroutine
+            );
+
+            handPulseCoroutine = null;
+        }
+
+
+        if (handObject != null)
+            handObject.SetActive(false);
+
+
+        // =================================================
+        // SEGUNDO DIALOGO
+        // =================================================
+
+        if (tableAndBag != null)
+            tableAndBag.SetActive(true);
+
+
+        dialogueText.text = "";
+
+
+        Coroutine demoCoroutine = null;
+
+
+        if (demoSheep != null &&
+            demoTarget != null)
+        {
+            demoCoroutine =
+                StartCoroutine(
+                    DemoSheepMovement()
+                );
+        }
+
+
+        yield return StartCoroutine(
+            TypeText(
+                Dialogue2
+            )
+        );
+
+
+        // Si la demostración todavía
+        // no ha terminado, esperamos.
+        if (demoCoroutine != null)
+        {
+            yield return demoCoroutine;
+        }
+
+
+        yield return
+            new WaitForSecondsRealtime(
+                dialogueHoldDuration
+            );
+    }
+
+
+    public void HideIntro()
+    {
+        if (introGroup != null)
+            introGroup.SetActive(false);
+
+
+        if (handObject != null)
+            handObject.SetActive(false);
+    }
+
+
+    // =====================================================
+    // TEXTO PROGRESIVO
+    // =====================================================
+
+    private IEnumerator TypeText(
+        string completeText)
+    {
+        dialogueText.text =
+            completeText;
+
+
+        dialogueText
+            .maxVisibleCharacters = 0;
+
+
+        dialogueText.ForceMeshUpdate();
+
+
+        int characters =
+            dialogueText
+            .textInfo
+            .characterCount;
+
+
+        for (int i = 0;
+             i <= characters;
+             i++)
+        {
+            dialogueText
+                .maxVisibleCharacters = i;
+
+
+            yield return
+                new WaitForSecondsRealtime(
+                    secondsPerCharacter
+                );
+        }
+
+
+        dialogueText
+            .maxVisibleCharacters =
+            int.MaxValue;
+    }
+
+
+    // =====================================================
+    // PULSO MANO
+    // =====================================================
+
+    private IEnumerator PulseHand()
+    {
+        Vector3 initialScale =
+            handRect.localScale;
+
+
+        while (true)
+        {
+            float wave =
+                (
+                    Mathf.Sin(
+                        Time.unscaledTime *
+                        handPulseSpeed *
+                        Mathf.PI * 2f
+                    )
+                    + 1f
+                )
+                * 0.5f;
+
+
+            float multiplier =
+                Mathf.Lerp(
+                    1f,
+                    1f + handPulseAmount,
+                    wave
+                );
+
+
+            handRect.localScale =
+                initialScale *
+                multiplier;
+
+
+            yield return null;
+        }
+    }
+
+
+    // =====================================================
+    // DEMOSTRACION DE OVEJA
+    // =====================================================
+
+    private IEnumerator DemoSheepMovement()
+    {
+        demoSheep.SetGameplayEnabled(
+            false
+        );
+
+        demoSheep.SetIdleSprite();
+
+
+        RectTransform sheepRect =
+            demoSheep.RectTransform;
+
+
+        Vector3 start =
+            sheepRect.position;
+
+
+        Vector3 end =
+            demoTarget.position;
+
+
+        float elapsed = 0f;
+
+
+        while (elapsed <
+               demoMoveDuration)
+        {
+            elapsed +=
+                Time.unscaledDeltaTime;
+
+
+            float progress =
+                Mathf.Clamp01(
+                    elapsed /
+                    demoMoveDuration
+                );
+
+
+            sheepRect.position =
+                Vector3.Lerp(
+                    start,
+                    end,
+                    progress
+                );
+
+
+            yield return null;
+        }
+
+
+        sheepRect.position =
+            end;
+
+
+        // Desvanecer
+        elapsed = 0f;
+
+
+        while (elapsed <
+               demoFadeDuration)
+        {
+            elapsed +=
+                Time.unscaledDeltaTime;
+
+
+            float progress =
+                Mathf.Clamp01(
+                    elapsed /
+                    demoFadeDuration
+                );
+
+
+            demoSheep.SetAlpha(
+                Mathf.Lerp(
+                    1f,
+                    0f,
+                    progress
+                )
+            );
+
+
+            yield return null;
+        }
+
+
+        demoSheep.SetAlpha(0f);
+    }
+}
