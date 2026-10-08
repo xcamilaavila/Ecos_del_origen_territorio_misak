@@ -64,6 +64,9 @@ public class SheepController : MonoBehaviour,
     private bool isReturning;
     private bool collected;
 
+    private bool facingRight = false;
+    private Vector3 initialScale;
+
     private float animationTimer;
     private bool useSecondWalkSprite;
 
@@ -85,6 +88,8 @@ public class SheepController : MonoBehaviour,
 
         canvasGroup =
             GetComponent<CanvasGroup>();
+
+        initialScale = rectTransform.localScale;
 
         initialPosition =
             rectTransform.anchoredPosition;
@@ -120,6 +125,10 @@ public class SheepController : MonoBehaviour,
 
         rectTransform.anchoredPosition =
             initialPosition;
+
+        facingRight = false;
+
+        rectTransform.localScale = initialScale;
 
         sheepImage.sprite =
             idleSprite;
@@ -222,6 +231,8 @@ public class SheepController : MonoBehaviour,
             finalDirection.Normalize();
         }
 
+        //Orientar visualmente la oveja
+        UpdateFacingDirection(finalDirection);
 
         Vector2 proposedPosition =
             current +
@@ -662,9 +673,42 @@ public class SheepController : MonoBehaviour,
             yield return null;
         }
 
-
         canvasGroup.alpha = 0f;
 
         gameObject.SetActive(false);
+    }
+
+    private void UpdateFacingDirection(Vector2 direction)
+    {
+        // Si prácticamente no hay movimiento horizontal,
+        // mantenemos la orientación actual.
+        if (Mathf.Abs(direction.x) < 0.01f)
+            return;
+
+        // ==================================================
+        // MOVIMIENTO HACIA LA DERECHA
+        // ==================================================
+
+        if (direction.x > 0f)
+        {
+            if (!facingRight)
+            {
+                facingRight = true;
+                rectTransform.localScale = new Vector3(-Mathf.Abs(initialScale.x), initialScale.y, initialScale.z);
+            }
+        }
+
+        // ==================================================
+        // MOVIMIENTO HACIA LA IZQUIERDA
+        // ==================================================
+
+        else
+        {
+            if (facingRight)
+            {
+                facingRight = false;
+                rectTransform.localScale = new Vector3(Mathf.Abs(initialScale.x), initialScale.y, initialScale.z);
+            }
+        }
     }
 }
