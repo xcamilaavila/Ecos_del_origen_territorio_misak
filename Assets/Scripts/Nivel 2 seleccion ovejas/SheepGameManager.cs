@@ -93,11 +93,7 @@ public class SheepGameManager : MonoBehaviour
         if (movementArea != null)
         {
             sheep =
-                movementArea
-                .GetComponentsInChildren
-                <SheepController>(
-                    true
-                );
+                movementArea.GetComponentsInChildren<SheepController>(true);
         }
 
 
@@ -105,14 +101,9 @@ public class SheepGameManager : MonoBehaviour
             return;
 
 
-        foreach (SheepController s
-                 in sheep)
+        foreach (SheepController s in sheep)
         {
-            s.Configure(
-                this,
-                movementArea,
-                bagDropZone
-            );
+            s.Configure(this, movementArea, bagDropZone);
         }
     }
 
@@ -126,9 +117,7 @@ public class SheepGameManager : MonoBehaviour
         PrepareScene();
 
 
-        StartCoroutine(
-            InitialSequence()
-        );
+        StartCoroutine(InitialSequence());
     }
 
 
@@ -152,9 +141,7 @@ public class SheepGameManager : MonoBehaviour
         if (endUI != null)
             endUI.HideAll();
 
-
         ResetAllSheep();
-
 
         DisableAllSheepInteraction();
     }
@@ -168,20 +155,13 @@ public class SheepGameManager : MonoBehaviour
     {
         if (introController != null)
         {
-            yield return StartCoroutine(
-                introController
-                    .PlayIntro()
-            );
+            yield return StartCoroutine(introController.PlayIntro());
 
-
-            introController
-                .HideIntro();
+            introController.HideIntro();
         }
 
 
-        yield return StartCoroutine(
-            StartPanelSequence()
-        );
+        yield return StartCoroutine(StartPanelSequence());
     }
 
 
@@ -197,6 +177,7 @@ public class SheepGameManager : MonoBehaviour
         if (audioManager != null)
         {
             audioManager.StopMusic();
+            audioManager.StopSheepSounds();
         }
 
 
@@ -205,21 +186,17 @@ public class SheepGameManager : MonoBehaviour
             endUI.HideAll();
         }
 
-
         if (counterPanel != null)
             counterPanel.SetActive(false);
 
-
         if (timerPanel != null)
             timerPanel.SetActive(false);
-
 
         // Restaurar todas las ovejas
         // detrás del panel.
         ResetAllSheep();
 
         DisableAllSheepInteraction();
-
 
         if (startPanel != null)
         {
@@ -229,10 +206,7 @@ public class SheepGameManager : MonoBehaviour
 
         if (startPanelDuration > 0f)
         {
-            yield return
-                new WaitForSecondsRealtime(
-                    startPanelDuration
-                );
+            yield return new WaitForSecondsRealtime(startPanelDuration);
         }
 
 
@@ -240,7 +214,6 @@ public class SheepGameManager : MonoBehaviour
         {
             startPanel.SetActive(false);
         }
-
 
         BeginGameplay();
     }
@@ -255,47 +228,33 @@ public class SheepGameManager : MonoBehaviour
         collectedWhite = 0;
         collectedBrown = 0;
 
-
         UpdateCounterUI();
-
 
         if (counterPanel != null)
             counterPanel.SetActive(true);
 
-
         if (timerPanel != null)
             timerPanel.SetActive(true);
 
-
-        remainingTime =
-            roundDuration;
-
+        remainingTime = roundDuration;
 
         UpdateTimerUI();
 
-
         gameActive = true;
 
-
-        foreach (SheepController s
-                 in sheep)
+        foreach (SheepController s in sheep)
         {
-            s.SetGameplayEnabled(
-                true
-            );
+            s.SetGameplayEnabled(true);
         }
 
 
         if (audioManager != null)
         {
             audioManager.PlayMusic();
+            audioManager.StartSheepSounds();
         }
 
-
-        timerCoroutine =
-            StartCoroutine(
-                TimerRoutine()
-            );
+        timerCoroutine = StartCoroutine(TimerRoutine());
     }
 
 
@@ -303,20 +262,19 @@ public class SheepGameManager : MonoBehaviour
     // RECOLECTAR OVEJA
     // =====================================================
 
-    public void TryCollectSheep(
-        SheepController selectedSheep)
+    public void TryCollectSheep(SheepController selectedSheep)
     {
-        if (!gameActive ||
-            selectedSheep == null ||
-            selectedSheep.IsCollected)
+        if (!gameActive || selectedSheep == null || selectedSheep.IsCollected)
             return;
-
 
         selectedSheep.Collect();
 
+        if (audioManager != null)
+        {
+            audioManager.PlayBagStoreSound();
+        }
 
-        if (selectedSheep.Type ==
-            SheepType.Blanca)
+        if (selectedSheep.Type == SheepType.Blanca)
         {
             collectedWhite++;
         }
@@ -325,17 +283,9 @@ public class SheepGameManager : MonoBehaviour
             collectedBrown++;
         }
 
-
         UpdateCounterUI();
 
-
-        bool collectedEverything =
-            collectedWhite >=
-            requiredWhiteSheep
-            &&
-            collectedBrown >=
-            requiredBrownSheep;
-
+        bool collectedEverything = collectedWhite >= requiredWhiteSheep && collectedBrown >= requiredBrownSheep;
 
         if (collectedEverything)
         {
@@ -352,24 +302,14 @@ public class SheepGameManager : MonoBehaviour
     {
         if (whiteCounterText != null)
         {
-            whiteCounterText.text =
-                "BLANCAS: " +
-                collectedWhite +
-                "/" +
-                requiredWhiteSheep;
+            whiteCounterText.text = "BLANCAS: " + collectedWhite + "/" + requiredWhiteSheep;
         }
-
 
         if (brownCounterText != null)
         {
-            brownCounterText.text =
-                "CAFÉS: " +
-                collectedBrown +
-                "/" +
-                requiredBrownSheep;
+            brownCounterText.text = "CAFÉS: " + collectedBrown + "/" + requiredBrownSheep;
         }
     }
-
 
     // =====================================================
     // TEMPORIZADOR
@@ -377,33 +317,22 @@ public class SheepGameManager : MonoBehaviour
 
     private IEnumerator TimerRoutine()
     {
-        remainingTime =
-            roundDuration;
+        remainingTime = roundDuration;
 
 
-        while (remainingTime > 0f &&
-               gameActive)
+        while (remainingTime > 0f && gameActive)
         {
-            remainingTime -=
-                Time.deltaTime;
+            remainingTime -= Time.deltaTime;
 
 
-            remainingTime =
-                Mathf.Max(
-                    0f,
-                    remainingTime
-                );
-
+            remainingTime = Mathf.Max(0f, remainingTime);
 
             UpdateTimerUI();
-
 
             yield return null;
         }
 
-
         timerCoroutine = null;
-
 
         if (gameActive)
         {
@@ -411,38 +340,23 @@ public class SheepGameManager : MonoBehaviour
         }
     }
 
-
     private void UpdateTimerUI()
     {
         if (timerFillImage != null)
         {
-            float progress =
-                roundDuration > 0f
-                ? remainingTime /
-                  roundDuration
-                : 0f;
+            float progress = roundDuration > 0f ? remainingTime / roundDuration : 0f;
 
 
-            timerFillImage.fillAmount =
-                Mathf.Clamp01(
-                    progress
-                );
+            timerFillImage.fillAmount = Mathf.Clamp01(progress);
         }
-
 
         if (timerText != null)
         {
-            int seconds =
-                Mathf.CeilToInt(
-                    remainingTime
-                );
+            int seconds = Mathf.CeilToInt(remainingTime);
 
-
-            timerText.text =
-                seconds + " SEC";
+            timerText.text = seconds + " SEC";
         }
     }
-
 
     // =====================================================
     // VICTORIA
@@ -453,37 +367,30 @@ public class SheepGameManager : MonoBehaviour
         if (!gameActive)
             return;
 
-
         gameActive = false;
-
 
         StopTimer();
 
         DisableAllSheepInteraction();
 
-
         if (audioManager != null)
         {
             audioManager.StopMusic();
-
+            audioManager.StopSheepSounds();
             audioManager.PlayVictory();
         }
-
 
         if (counterPanel != null)
             counterPanel.SetActive(false);
 
-
         if (timerPanel != null)
             timerPanel.SetActive(false);
-
 
         if (endUI != null)
         {
             endUI.ShowVictory();
         }
     }
-
 
     // =====================================================
     // DERROTA
@@ -506,18 +413,15 @@ public class SheepGameManager : MonoBehaviour
         if (audioManager != null)
         {
             audioManager.StopMusic();
-
+            audioManager.StopSheepSounds();
             audioManager.PlayDefeat();
         }
-
 
         if (counterPanel != null)
             counterPanel.SetActive(false);
 
-
         if (timerPanel != null)
             timerPanel.SetActive(false);
-
 
         if (endUI != null)
         {
@@ -525,27 +429,18 @@ public class SheepGameManager : MonoBehaviour
         }
     }
 
-
     // =====================================================
     // REINTENTAR
     // =====================================================
-
-    public void RetryFromDefeat()
+        public void RetryFromDefeat()
     {
         if (startSequenceCoroutine != null)
         {
-            StopCoroutine(
-                startSequenceCoroutine
-            );
+            StopCoroutine(startSequenceCoroutine);
         }
 
-
-        startSequenceCoroutine =
-            StartCoroutine(
-                RetrySequence()
-            );
+        startSequenceCoroutine = StartCoroutine(RetrySequence());
     }
-
 
     private IEnumerator RetrySequence()
     {
@@ -554,18 +449,12 @@ public class SheepGameManager : MonoBehaviour
             endUI.HideAll();
         }
 
-
         ResetAllSheep();
 
-
-        yield return StartCoroutine(
-            StartPanelSequence()
-        );
-
+        yield return StartCoroutine(StartPanelSequence());
 
         startSequenceCoroutine = null;
     }
-
 
     // =====================================================
     // RESET OVEJAS
@@ -576,25 +465,19 @@ public class SheepGameManager : MonoBehaviour
         if (sheep == null)
             return;
 
-
-        foreach (SheepController s
-                 in sheep)
+        foreach (SheepController s in sheep)
         {
             if (s == null)
                 continue;
 
-
             if (!s.gameObject.activeSelf)
             {
-                s.gameObject
-                    .SetActive(true);
+                s.gameObject.SetActive(true);
             }
-
 
             s.ResetSheep();
         }
     }
-
 
     private void DisableAllSheepInteraction()
     {
@@ -602,138 +485,81 @@ public class SheepGameManager : MonoBehaviour
             return;
 
 
-        foreach (SheepController s
-                 in sheep)
+        foreach (SheepController s in sheep)
         {
             if (s != null)
             {
-                s.SetGameplayEnabled(
-                    false
-                );
+                s.SetGameplayEnabled(false);
             }
         }
     }
-
 
     private void StopTimer()
     {
         if (timerCoroutine != null)
         {
-            StopCoroutine(
-                timerCoroutine
-            );
-
+            StopCoroutine(timerCoroutine);
 
             timerCoroutine = null;
         }
     }
 
-
     // =====================================================
     // EVITAR SUPERPOSICION
     // =====================================================
 
-    public bool IsPositionFree(
-        Vector2 candidate,
-        SheepController requester,
-        float minimumDistance)
+    public bool IsPositionFree(Vector2 candidate, SheepController requester, float minimumDistance)
     {
         if (sheep == null)
             return true;
 
-
-        foreach (SheepController other
-                 in sheep)
+        foreach (SheepController other in sheep)
         {
-            if (other == null ||
-                other == requester ||
-                other.IsCollected ||
-                !other.gameObject.activeInHierarchy)
+            if (other == null || other == requester || other.IsCollected || !other.gameObject.activeInHierarchy)
             {
                 continue;
             }
 
+            float distance = Vector2.Distance(candidate, other.RectTransform.anchoredPosition);
 
-            float distance =
-                Vector2.Distance(
-                    candidate,
-                    other
-                        .RectTransform
-                        .anchoredPosition
-                );
-
-
-            if (distance <
-                minimumDistance)
+            if (distance < minimumDistance)
             {
                 return false;
             }
         }
 
-
         return true;
     }
 
-
-    public Vector2 GetSeparationVector(
-        SheepController requester,
-        float separationRadius)
+    public Vector2 GetSeparationVector(SheepController requester, float separationRadius)
     {
-        Vector2 separation =
-            Vector2.zero;
+        Vector2 separation = Vector2.zero;
 
 
         if (sheep == null)
             return separation;
 
 
-        Vector2 ownPosition =
-            requester
-                .RectTransform
-                .anchoredPosition;
+        Vector2 ownPosition = requester.RectTransform.anchoredPosition;
 
-
-        foreach (SheepController other
-                 in sheep)
+        foreach (SheepController other in sheep)
         {
-            if (other == null ||
-                other == requester ||
-                other.IsCollected ||
-                !other.gameObject.activeInHierarchy)
+            if (other == null || other == requester || other.IsCollected || !other.gameObject.activeInHierarchy)
             {
                 continue;
             }
 
+            Vector2 difference = ownPosition - other.RectTransform.anchoredPosition;
 
-            Vector2 difference =
-                ownPosition -
-                other
-                    .RectTransform
-                    .anchoredPosition;
+            float distance = difference.magnitude;
 
-
-            float distance =
-                difference.magnitude;
-
-
-            if (distance > 0f &&
-                distance <
-                separationRadius)
+            if (distance > 0f && distance < separationRadius)
             {
-                float strength =
-                    1f -
-                    (
-                        distance /
-                        separationRadius
-                    );
+                float strength = 1f - (distance / separationRadius);
 
-
-                separation +=
-                    difference.normalized *
-                    strength;
+                separation += difference.normalized *strength;
             }
         }
-
 
         return separation;
     }
