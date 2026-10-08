@@ -1,25 +1,10 @@
 fileFormatVersion: 2
-guid: 16d786cac5603bf4f8347aebd7667ba2
+guid: 1539bb027a3047343ab22b3232272566
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -6029545526604998245
-    second: LINEA4_0
-  - first:
-      213: 4802328399126596635
-    second: LINEA4_1
-  - first:
-      213: -5672092735072171146
-    second: LINEA4_2
-  - first:
-      213: -2341492566141186052
-    second: LINEA4_3
-  - first:
-      213: 7591773929802641959
-    second: LINEA4_4
-  - first:
-      213: 1476219302542388442
-    second: LINEA4_5
+      213: -8251439320401408225
+    second: TijerasCerradas_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -128,13 +113,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: LINEA4_0
+      name: TijerasCerradas_0
       rect:
         serializedVersion: 2
-        x: 38
-        y: 175
-        width: 30
-        height: 55
+        x: 505
+        y: 27
+        width: 891
+        height: 990
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -143,118 +128,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: b99d9a91a40c25ca0800000000000000
-      internalID: -6029545526604998245
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: LINEA4_1
-      rect:
-        serializedVersion: 2
-        x: 55
-        y: 117
-        width: 39
-        height: 52
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: b1c06b43c3c45a240800000000000000
-      internalID: 4802328399126596635
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: LINEA4_2
-      rect:
-        serializedVersion: 2
-        x: 92
-        y: 77
-        width: 51
-        height: 41
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 67b03f0a5bda841b0800000000000000
-      internalID: -5672092735072171146
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: LINEA4_3
-      rect:
-        serializedVersion: 2
-        x: 149
-        y: 59
-        width: 55
-        height: 30
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: cffcfe6bae8518fd0800000000000000
-      internalID: -2341492566141186052
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: LINEA4_4
-      rect:
-        serializedVersion: 2
-        x: 212
-        y: 58
-        width: 56
-        height: 24
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 72235fc8a266b5960800000000000000
-      internalID: 7591773929802641959
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: LINEA4_5
-      rect:
-        serializedVersion: 2
-        x: 276
-        y: 63
-        width: 30
-        height: 24
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: adc2d9262a59c7410800000000000000
-      internalID: 1476219302542388442
+      spriteID: f1f88c5f7affc7d80800000000000000
+      internalID: -8251439320401408225
       vertices: []
       indices: 
       edges: []
@@ -273,12 +148,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      LINEA4_0: -6029545526604998245
-      LINEA4_1: 4802328399126596635
-      LINEA4_2: -5672092735072171146
-      LINEA4_3: -2341492566141186052
-      LINEA4_4: 7591773929802641959
-      LINEA4_5: 1476219302542388442
+      TijerasCerradas_0: -8251439320401408225
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
