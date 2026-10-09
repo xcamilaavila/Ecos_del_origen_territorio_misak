@@ -8,6 +8,7 @@ namespace EcosDelOrigen.Santiago.Hilado
 {
     public class HiladoGameManager : MonoBehaviour
     {
+        [SerializeField] private HiladoAudioController audioNivel;
         [Header("Conexion y UI")]
         [SerializeField] private HiladoTutorialManager tutorial;
         [SerializeField] private RectTransform areaBotones;
@@ -18,6 +19,21 @@ namespace EcosDelOrigen.Santiago.Hilado
         [SerializeField] private TMP_Text textoComienza;
         [SerializeField] private GameObject[] ocultarDurantePartida;
         [SerializeField] private GameObject lanaSeleccionada;
+
+        [Header("Cartel de victoria")]
+        [SerializeField] private GameObject panelGanaste;
+        [SerializeField] private TMP_Text textoGanaste;
+        [SerializeField, Min(0f)] private float duracionGanaste = 2f;
+        [SerializeField] private string mensajeGanaste = "itapik kor!\n(¡BIEN HECHO!)";
+
+        [Header("Derrota")]
+        [SerializeField] private GameObject panelPerdiste;
+        [SerializeField] private Button botonReintentar;
+        [SerializeField] private TMP_Text textoDerrota;
+        [SerializeField] private TMP_Text textoMensajeDerrota;
+        [SerializeField] private TMP_Text textoReintentar;
+        [SerializeField, TextArea(2, 4)] private string mensajeDerrota =
+            "Se perdieron 7 botones. Vuelve a intentarlo para hilar la lana.";
 
         [Header("Huso: vacio, parcial, medio y completo")]
         [SerializeField] private Image imagenHuso;
@@ -38,7 +54,8 @@ namespace EcosDelOrigen.Santiago.Hilado
         [SerializeField] private Vector2 posicionAreaDurantePartida = new Vector2(70f, 116f);
 
         private const int Meta = 20;
-        private enum Estado { Inactivo, Preparando, Jugando, Terminado }
+        private const int LimitePerdidos = 7;
+        private enum Estado { Inactivo, Preparando, Jugando, Terminado, Celebrando }
         private Estado estado;
         private int aciertos;
         private int perdidos;
@@ -55,12 +72,15 @@ namespace EcosDelOrigen.Santiago.Hilado
             public float vence;
         }
 
-        public bool EnCurso => estado == Estado.Preparando || estado == Estado.Jugando;
+        public bool EnCurso => estado == Estado.Preparando || estado == Estado.Jugando || estado == Estado.Celebrando;
 
         private void Awake()
         {
             if (marcador != null) marcador.SetActive(false);
             if (panelComienza != null) panelComienza.SetActive(false);
+            if (panelPerdiste != null) panelPerdiste.SetActive(false);
+            if (panelGanaste != null) panelGanaste.SetActive(false);
+            if (botonReintentar != null) botonReintentar.onClick.AddListener(Reintentar);
         }
 
         public bool Iniciar()
@@ -69,6 +89,9 @@ namespace EcosDelOrigen.Santiago.Hilado
             if (tutorial == null || areaBotones == null || marcador == null ||
                 textoAciertos == null || textoPerdidos == null || panelComienza == null ||
                 textoComienza == null || imagenHuso == null || spriteBoton == null ||
+                panelPerdiste == null || botonReintentar == null || textoDerrota == null ||
+                textoMensajeDerrota == null || textoReintentar == null ||
+                panelGanaste == null || textoGanaste == null ||
                 husoVacio == null || husoParcial == null || husoMedio == null || husoCompleto == null ||
                 tamanoBoton.x <= 0f || tamanoBoton.y <= 0f ||
                 areaBotones.rect.width < tamanoBoton.x + margenInterior * 2f ||
@@ -105,6 +128,7 @@ namespace EcosDelOrigen.Santiago.Hilado
             textoComienza.maxVisibleCharacters = int.MaxValue;
             panelComienza.transform.SetAsLastSibling();
             panelComienza.SetActive(true);
+            if (audioNivel != null) audioNivel.Comienza();
             preparacion = StartCoroutine(PrepararPartida());
             return true;
         }
@@ -114,6 +138,7 @@ namespace EcosDelOrigen.Santiago.Hilado
             yield return new WaitForSecondsRealtime(duracionComienza);
             panelComienza.SetActive(false);
             estado = Estado.Jugando;
+            if (audioNivel != null) audioNivel.IniciarHilado();
             siguienteAparicion = Time.unscaledTime;
             preparacion = null;
         }
@@ -126,6 +151,8 @@ namespace EcosDelOrigen.Santiago.Hilado
             {
                 BotonTemporal temporal = botones[i];
                 if (ahora >= temporal.vence) ResolverBoton(temporal, false);
+                // La derrota limpia la lista: detener tambien este recorrido inmediatamente.
+                if (estado != Estado.Jugando) return;
             }
 
             if (ahora >= siguienteAparicion)
@@ -202,7 +229,17 @@ namespace EcosDelOrigen.Santiago.Hilado
             ActualizarMarcador();
             imagenHuso.sprite = aciertos >= Meta ? husoCompleto :
                 aciertos >= 15 ? husoMedio : aciertos >= 8 ? husoParcial : husoVacio;
-            if (aciertos >= Meta) TerminarPartida();
+            if (audioNivel != null)
+            {
+                if (acierto)
+                {
+                    audioNivel.Acierto();
+                    audioNivel.MarcarProgreso(aciertos);
+                }
+                else if (perdidos < LimitePerdidos) audioNivel.BotonPerdido();
+            }
+            if (perdidos >= LimitePerdidos) PerderPartida();
+            else if (aciertos >= Meta) TerminarPartida();
         }
 
         private void ActualizarMarcador()
@@ -214,11 +251,56 @@ namespace EcosDelOrigen.Santiago.Hilado
 
         private void TerminarPartida()
         {
+            estado = Estado.Celebrando;
+            LimpiarBotones();
+            areaBotones.gameObject.SetActive(false);
+            textoGanaste.text = mensajeGanaste;
+            textoGanaste.maxVisibleCharacters = int.MaxValue;
+            panelGanaste.transform.SetAsLastSibling();
+            panelGanaste.SetActive(true);
+            if (audioNivel != null) audioNivel.Ganar();
+            preparacion = StartCoroutine(TerminarVictoria());
+        }
+
+        private IEnumerator TerminarVictoria()
+        {
+            yield return new WaitForSecondsRealtime(duracionGanaste);
+            panelGanaste.SetActive(false);
+            estado = Estado.Terminado;
+            preparacion = null;
+            RestaurarGuia();
+            tutorial.MostrarResultadoHilado();
+        }
+
+        public void OcultarResultado()
+        {
+            if (estado != Estado.Terminado) return;
+            marcador.SetActive(false);
+        }
+
+        private void PerderPartida()
+        {
+            // Como en el nivel anterior, el estado detiene la partida sin pausar toda la escena.
             estado = Estado.Terminado;
             LimpiarBotones();
+            textoDerrota.text = "PERDISTE";
+            textoMensajeDerrota.text = mensajeDerrota;
+            textoReintentar.text = "Reintentar";
+            textoDerrota.maxVisibleCharacters = int.MaxValue;
+            textoMensajeDerrota.maxVisibleCharacters = int.MaxValue;
+            textoReintentar.maxVisibleCharacters = int.MaxValue;
+            panelPerdiste.transform.SetAsLastSibling();
+            panelPerdiste.SetActive(true);
+            if (audioNivel != null) audioNivel.Perder();
+        }
+
+        public void Reintentar()
+        {
+            if (estado != Estado.Terminado || panelPerdiste == null || !panelPerdiste.activeSelf) return;
+            panelPerdiste.SetActive(false);
             RestaurarGuia();
-            areaBotones.gameObject.SetActive(false);
-            tutorial.MostrarResultadoHilado();
+            estado = Estado.Inactivo;
+            Iniciar();
         }
 
         private void LimpiarBotones()
@@ -243,14 +325,22 @@ namespace EcosDelOrigen.Santiago.Hilado
 
         private void OnDisable()
         {
-            if (!EnCurso) return;
+            if (!EnCurso && (panelPerdiste == null || !panelPerdiste.activeSelf)) return;
+            if (audioNivel != null) audioNivel.DetenerHilado();
             if (preparacion != null) StopCoroutine(preparacion);
             preparacion = null;
             estado = Estado.Inactivo;
             LimpiarBotones();
             if (panelComienza != null) panelComienza.SetActive(false);
+            if (panelPerdiste != null) panelPerdiste.SetActive(false);
+            if (panelGanaste != null) panelGanaste.SetActive(false);
             RestaurarGuia();
             if (tutorial != null) tutorial.FinalizarMinijuego();
+        }
+
+        private void OnDestroy()
+        {
+            if (botonReintentar != null) botonReintentar.onClick.RemoveListener(Reintentar);
         }
     }
 }

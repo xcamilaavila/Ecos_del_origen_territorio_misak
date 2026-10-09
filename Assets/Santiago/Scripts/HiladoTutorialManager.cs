@@ -3,11 +3,14 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.Serialization;
 using UnityEngine.UI;
+using UnityEngine.Events;
+using UnityEngine.SceneManagement;
 
 namespace EcosDelOrigen.Santiago.Hilado
 {
     public class HiladoTutorialManager : MonoBehaviour
     {
+        [SerializeField] private HiladoAudioController audioNivel;
         [Header("Pantallas")]
         [SerializeField] private GameObject panelTablero;
         [SerializeField] private GameObject panelSeleccion;
@@ -28,6 +31,28 @@ namespace EcosDelOrigen.Santiago.Hilado
 
         [Header("Minijuego de hilado")]
         [SerializeField] private HiladoGameManager minijuego;
+
+        [Header("Segunda ronda: lana cafe")]
+        [SerializeField] private GameObject panelSeleccionCafe;
+        [SerializeField] private Button botonLanaCafe;
+        [SerializeField] private RectTransform zonaHusoCafe;
+        [SerializeField] private TMP_Text textoDialogoCafe;
+        [SerializeField] private GameObject recuadroExplicacionCafe;
+        [SerializeField] private HiladoGameManager minijuegoCafe;
+        [SerializeField, TextArea(3, 6)] private string dialogoVictoriaBlanca =
+            "¡Muy bien! Lograste hilar la lana blanca. Ahora vamos a hacerlo con la lana café.";
+        [SerializeField, TextArea(3, 6)] private string dialogoSeleccionCafe =
+            "Selecciona la lana café y arrástrala hacia el volante de huso para empezar a hilarla.";
+        [SerializeField, TextArea(3, 6)] private string dialogoVictoriaCafe =
+            "¡Bien hecho! Lo hiciste muy bien. Hilaste la lana café. Ahora vamos a pintar la lana roja.";
+
+        [Header("Continuacion despues de las dos lanas")]
+        [SerializeField] private GameObject panelSiguienteSeccion;
+        [SerializeField] private UnityEvent alCompletarLanas = new UnityEvent();
+
+        [Header("Escena de destino despues de pintar y preparar las tres lanas")]
+        [Tooltip("Nombre o ruta de la escena incluida en Build Profiles. Puede quedar vacio hasta crear la escena.")]
+        [SerializeField] private string escenaSiguiente = "";
 
         [Header("Interaccion")]
         [SerializeField] private Button botonSaltar;
@@ -57,7 +82,7 @@ namespace EcosDelOrigen.Santiago.Hilado
         [SerializeField, TextArea(3, 6)] private string dialogoVictoria =
             "¡Muy bien! Completaste los 20 botones y lograste hilar la lana.";
 
-        private enum Estado { Tablero, Seleccion, Felicitacion, Explicacion, Jugando, Finalizado }
+        private enum Estado { Tablero, Seleccion, Felicitacion, Explicacion, Jugando, Finalizado, VictoriaBlanca }
         private Estado estado = Estado.Tablero;
         private bool escribiendo;
         private bool minijuegoActivo;
@@ -68,6 +93,10 @@ namespace EcosDelOrigen.Santiago.Hilado
         private Coroutine avanceExplicacion;
         private Image fondoTablero;
         private Image fondoSeleccion;
+        private bool trabajandoCafe;
+        private Coroutine avanceLanaCafe;
+        private bool continuacionEmitida;
+        private bool cambiandoEscena;
 
         private void OnEnable()
         {
@@ -148,6 +177,7 @@ namespace EcosDelOrigen.Santiago.Hilado
             ActualizarBotonesSaltar();
             botonLana.interactable = false;
             if (recuadroExplicacion != null) recuadroExplicacion.SetActive(false);
+            if (panelSeleccionCafe != null) panelSeleccionCafe.SetActive(false);
         }
 
         private void Start()
@@ -169,6 +199,16 @@ namespace EcosDelOrigen.Santiago.Hilado
 
         private void Saltar()
         {
+            if (panelSiguienteSeccion != null && panelSiguienteSeccion.activeInHierarchy)
+            {
+                var tintado = panelSiguienteSeccion.GetComponent<TintadoLanaManager>();
+                if (tintado != null && tintado.isActiveAndEnabled)
+                {
+                    if (tintado.PuedeContinuar) CambiarAEscenaSiguiente();
+                    else tintado.Saltar();
+                    return;
+                }
+            }
             if (!isActiveAndEnabled || minijuegoActivo || estado == Estado.Seleccion) return;
 
             if (escribiendo)
@@ -180,6 +220,31 @@ namespace EcosDelOrigen.Santiago.Hilado
             if (estado == Estado.Tablero) MostrarSeleccion();
             else if (estado == Estado.Felicitacion) MostrarExplicacion();
             else if (estado == Estado.Explicacion && minijuego != null) ComenzarPartida();
+            else if (estado == Estado.VictoriaBlanca) MostrarSeleccionCafe();
+            else if (estado == Estado.Finalizado && trabajandoCafe) ContinuarTrasLanas();
+        }
+
+        public void CambiarAEscenaSiguiente()
+        {
+            if (cambiandoEscena || minijuegoActivo || estado != Estado.Finalizado || !trabajandoCafe) return;
+            if (panelSiguienteSeccion == null || !panelSiguienteSeccion.activeInHierarchy) return;
+            var tintado = panelSiguienteSeccion.GetComponent<TintadoLanaManager>();
+            if (tintado == null || !tintado.isActiveAndEnabled || !tintado.PuedeContinuar) return;
+            string destino = escenaSiguiente.Trim();
+            if (string.IsNullOrEmpty(destino))
+            {
+                Debug.LogWarning("Hilado: escribe la escena de destino en Escena Siguiente del HiladoTutorialManager.", this);
+                return;
+            }
+            if (!Application.CanStreamedLevelBeLoaded(destino))
+            {
+                Debug.LogWarning("Hilado: la escena '" + destino + "' no esta disponible. Agregala a la lista de escenas de Build Profiles.", this);
+                return;
+            }
+            cambiandoEscena = true;
+            ConfigurarBotonSaltar(botonSaltar, false);
+            ConfigurarBotonSaltar(botonSaltarSeleccion, false);
+            SceneManager.LoadScene(destino);
         }
 
         private void MostrarSeleccion()
@@ -243,6 +308,7 @@ namespace EcosDelOrigen.Santiago.Hilado
                     zonaHuso, posicionPantalla, camaraEvento)) return false;
 
             estado = Estado.Felicitacion;
+            if (audioNivel != null) audioNivel.ColocarLana();
             ActualizarBotonesSaltar();
             botonLana.GetComponent<RectTransform>().position = zonaHuso.position;
             botonLana.interactable = false;
@@ -250,6 +316,11 @@ namespace EcosDelOrigen.Santiago.Hilado
             MostrarDialogo(textoDialogoSeleccion, dialogoFelicitacion);
             secuenciaTrasEntrega = StartCoroutine(MostrarExplicacionTrasFelicitacion());
             return true;
+        }
+
+        public void SonarTomarLana()
+        {
+            if (PuedeArrastrarLana && audioNivel != null) audioNivel.TomarLana();
         }
 
         private IEnumerator MostrarExplicacionTrasFelicitacion()
@@ -313,9 +384,75 @@ namespace EcosDelOrigen.Santiago.Hilado
         public void MostrarResultadoHilado()
         {
             minijuegoActivo = false;
+            if (!trabajandoCafe && minijuegoCafe != null)
+            {
+                estado = Estado.VictoriaBlanca;
+                MostrarDialogo(textoDialogoSeleccion, dialogoVictoriaBlanca);
+                ActualizarBotonesSaltar();
+                avanceLanaCafe = StartCoroutine(AvanzarALanaCafe());
+                return;
+            }
             estado = Estado.Finalizado;
-            MostrarDialogo(textoDialogoSeleccion, dialogoVictoria);
+            MostrarDialogo(textoDialogoSeleccion, trabajandoCafe ? dialogoVictoriaCafe : dialogoVictoria);
             ActualizarBotonesSaltar();
+        }
+
+        private void ContinuarTrasLanas()
+        {
+            if (estado != Estado.Finalizado || !trabajandoCafe || continuacionEmitida) return;
+            continuacionEmitida = true;
+            if (panelSiguienteSeccion != null)
+            {
+                minijuego.OcultarResultado();
+                panelSeleccion.SetActive(false);
+                ConfigurarBotonSaltar(botonSaltar, false);
+                ConfigurarBotonSaltar(botonSaltarSeleccion, false);
+                panelSiguienteSeccion.SetActive(true);
+            }
+            alCompletarLanas.Invoke();
+        }
+
+        private IEnumerator AvanzarALanaCafe()
+        {
+            while (escribiendo) yield return null;
+            yield return new WaitForSecondsRealtime(pausaTrasFelicitacion);
+            avanceLanaCafe = null;
+            MostrarSeleccionCafe();
+        }
+
+        private void MostrarSeleccionCafe()
+        {
+            if (!isActiveAndEnabled || estado != Estado.VictoriaBlanca) return;
+            if (panelSeleccionCafe == null || botonLanaCafe == null || zonaHusoCafe == null ||
+                textoDialogoCafe == null || recuadroExplicacionCafe == null || minijuegoCafe == null)
+            {
+                Debug.LogError("Hilado: asigna las referencias de la segunda ronda de lana cafe.", this);
+                return;
+            }
+            if (avanceLanaCafe != null) StopCoroutine(avanceLanaCafe);
+            avanceLanaCafe = null;
+            minijuego.OcultarResultado();
+            panelSeleccion.SetActive(false);
+
+            // Cada ronda conserva su propia UI y controlador; el tutorial conduce ambas.
+            trabajandoCafe = true;
+            panelSeleccion = panelSeleccionCafe;
+            botonLana = botonLanaCafe;
+            zonaHuso = zonaHusoCafe;
+            textoDialogoSeleccion = textoDialogoCafe;
+            recuadroExplicacion = recuadroExplicacionCafe;
+            minijuego = minijuegoCafe;
+            fondoSeleccion = null;
+            var arrastre = botonLana.GetComponent<HiladoLanaDrag>();
+            if (arrastre == null) arrastre = botonLana.gameObject.AddComponent<HiladoLanaDrag>();
+            arrastre.Inicializar(this);
+            estado = Estado.Seleccion;
+            panelSeleccion.SetActive(true);
+            botonLana.gameObject.SetActive(true);
+            botonLana.interactable = true;
+            recuadroExplicacion.SetActive(false);
+            ActualizarBotonesSaltar();
+            MostrarDialogo(textoDialogoSeleccion, dialogoSeleccionCafe);
         }
 
         private void ActualizarBotonesSaltar()
@@ -346,6 +483,8 @@ namespace EcosDelOrigen.Santiago.Hilado
             avanceTablero = null;
             if (avanceExplicacion != null) StopCoroutine(avanceExplicacion);
             avanceExplicacion = null;
+            if (avanceLanaCafe != null) StopCoroutine(avanceLanaCafe);
+            avanceLanaCafe = null;
             if (secuenciaTrasEntrega != null) StopCoroutine(secuenciaTrasEntrega);
             secuenciaTrasEntrega = null;
             CompletarTexto();

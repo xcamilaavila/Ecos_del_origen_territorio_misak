@@ -44,6 +44,7 @@ namespace EcosDelOrigen.Santiago.Hilado
             puntero = evento.pointerId;
             bloqueabaRaycasts = grupo.blocksRaycasts;
             arrastrando = true;
+            manager.SonarTomarLana();
 
             rect.SetParent(superficie, true);
             rect.SetAsLastSibling();
