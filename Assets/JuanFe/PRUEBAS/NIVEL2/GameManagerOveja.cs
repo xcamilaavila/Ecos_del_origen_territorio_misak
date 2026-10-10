@@ -4,34 +4,43 @@ public class GameManagerOveja : MonoBehaviour
 {
     [Header("Oveja")]
     public SpriteRenderer ovejaRenderer;
-    public Sprite[] etapasOveja;       // 3 sprites: lana, corte, pelona
+    public Sprite ovejaConLana;
+    public Sprite ovejaPelona;
 
-    [Header("Etapas con líneas")]
-    public EtapaOveja[] etapas;        // Etapa0, Etapa1 (Etapa2 no hace falta)
+    [Header("Líneas")]
+    public LineaSegmentos[] lineas;
 
-    private int etapaActual = -1;
+    private int lineasCompletadas = 0;
+    private bool terminado = false;
 
-    void Start() => IniciarEtapa(0);
-
-    void IniciarEtapa(int idx)
+    void Start()
     {
-        etapaActual = idx;
+        // Forzar estado inicial limpio por si el Inspector quedó raro
+        lineasCompletadas = 0;
+        terminado = false;
 
-        if (idx < etapasOveja.Length && ovejaRenderer)
-            ovejaRenderer.sprite = etapasOveja[idx];
-
-        for (int i = 0; i < etapas.Length; i++)
-            if (etapas[i]) etapas[i].gameObject.SetActive(i == idx);
+        if (ovejaRenderer && ovejaConLana)
+            ovejaRenderer.sprite = ovejaConLana;
     }
 
-    public void EtapaCompletada(EtapaOveja e)
+    public void LineaCompletada(LineaSegmentos l)
     {
-        int sig = etapaActual + 1;
-        if (sig < etapasOveja.Length)
-            Invoke(nameof(Avanzar), 0.5f);
-        else
-            Debug.Log("¡Oveja esquilada por completo!");
+        if (terminado) return;
+
+        lineasCompletadas++;
+
+        if (lineasCompletadas >= lineas.Length)
+        {
+            terminado = true;
+            Invoke(nameof(CambiarAOvejaPelona), 0.5f);
+        }
     }
 
-    void Avanzar() => IniciarEtapa(etapaActual + 1);
+    void CambiarAOvejaPelona()
+    {
+        if (ovejaRenderer && ovejaPelona)
+            ovejaRenderer.sprite = ovejaPelona;
+
+        Debug.Log("¡Oveja esquilada por completo!");
+    }
 }

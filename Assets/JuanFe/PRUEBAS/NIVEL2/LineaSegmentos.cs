@@ -5,6 +5,7 @@ public class LineaSegmentos : MonoBehaviour
 {
     [Header("Referencias")]
     public TijerasOvejas tijeras;
+    public GameManagerOveja manager;
 
     private List<SegmentoCorte> segmentos = new List<SegmentoCorte>();
     private int indiceActual = 0;
@@ -117,8 +118,6 @@ public class LineaSegmentos : MonoBehaviour
         completada = true;
         iniciada = false;
         if (tijeras) tijeras.Mostrar(false);
-
-        var etapa = GetComponentInParent<EtapaOveja>();
-        if (etapa) etapa.LineaCompletada(this);
+        if (manager) manager.LineaCompletada(this);
     }
 }

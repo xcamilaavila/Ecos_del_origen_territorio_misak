@@ -7,6 +7,17 @@ public class SegmentoCorte : MonoBehaviour
     [HideInInspector] public LineaSegmentos linea;
     [HideInInspector] public bool consumido = false;
 
+    private Vector3 escalaOriginal;
+    private SpriteRenderer sr;
+
+    void Awake()
+    {
+        // Guardamos la escala configurada en el Inspector ANTES de que nada la toque
+        escalaOriginal = transform.localScale;
+        sr = GetComponent<SpriteRenderer>();
+        if (!sr) sr = GetComponentInChildren<SpriteRenderer>();
+    }
+
     public void Desaparecer()
     {
         if (consumido) return;
@@ -19,19 +30,19 @@ public class SegmentoCorte : MonoBehaviour
         StopAllCoroutines();
         consumido = false;
         gameObject.SetActive(true);
-        transform.localScale = Vector3.one;
+        transform.localScale = escalaOriginal;   // ← restaura la escala original
 
-        var sr = GetComponent<SpriteRenderer>();
-        if (!sr) sr = GetComponentInChildren<SpriteRenderer>();
-        if (sr) { Color c = sr.color; c.a = 1; sr.color = c; }
+        if (sr)
+        {
+            Color c = sr.color;
+            c.a = 1;
+            sr.color = c;
+        }
     }
 
     IEnumerator Fade()
     {
-        var sr = GetComponent<SpriteRenderer>();
-        if (!sr) sr = GetComponentInChildren<SpriteRenderer>();
-
-        Vector3 escalaInicial = transform.localScale;
+        Vector3 escalaInicial = escalaOriginal;   // ← usa la original, no la actual
         Color c = sr ? sr.color : Color.white;
 
         float t = 0;
