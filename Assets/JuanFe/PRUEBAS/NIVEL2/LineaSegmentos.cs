@@ -92,10 +92,11 @@ public class LineaSegmentos : MonoBehaviour
 
     bool TocaSegmento(Vector3 mundo, SegmentoCorte s)
     {
-        if (!s || s.consumido) return false;
+        if (!s || !s.gameObject.activeSelf) return false;
         Collider2D col = s.GetComponent<Collider2D>();
-        return col != null && col.enabled && col.OverlapPoint(mundo);
+        return col != null && col.OverlapPoint(mundo);
     }
+
     Vector3 ScreenADestino(Vector2 screenPos)
     {
         Camera cam = Camera.main;

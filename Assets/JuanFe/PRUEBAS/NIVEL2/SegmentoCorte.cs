@@ -7,34 +7,21 @@ public class SegmentoCorte : MonoBehaviour
     [HideInInspector] public LineaSegmentos linea;
     [HideInInspector] public bool consumido = false;
 
+    private Vector3 escalaOriginal;
     private SpriteRenderer sr;
-    private Collider2D col;
 
     void Awake()
     {
+        // Guardamos la escala configurada en el Inspector ANTES de que nada la toque
+        escalaOriginal = transform.localScale;
         sr = GetComponent<SpriteRenderer>();
         if (!sr) sr = GetComponentInChildren<SpriteRenderer>();
-        col = GetComponent<Collider2D>();
-    }
-
-    void Reset()
-    {
-        RestaurarVisual();
-    }
-
-    void OnValidate()
-    {
-        if (Application.isPlaying) return;
-
-        consumido = false;
-        RestaurarVisual();
     }
 
     public void Desaparecer()
     {
         if (consumido) return;
         consumido = true;
-        if (col) col.enabled = false;
         StartCoroutine(Fade());
     }
 
@@ -42,12 +29,8 @@ public class SegmentoCorte : MonoBehaviour
     {
         StopAllCoroutines();
         consumido = false;
-        RestaurarVisual();
-    }
-
-    void RestaurarVisual()
-    {
-        if (col) col.enabled = true;
+        gameObject.SetActive(true);
+        transform.localScale = escalaOriginal;   // ← restaura la escala original
 
         if (sr)
         {
@@ -59,18 +42,18 @@ public class SegmentoCorte : MonoBehaviour
 
     IEnumerator Fade()
     {
-        if (!sr) yield break;
+        Vector3 escalaInicial = escalaOriginal;   // ← usa la original, no la actual
+        Color c = sr ? sr.color : Color.white;
 
-        Color c = sr.color;
         float t = 0;
         while (t < 0.25f)
         {
             t += Time.deltaTime;
-            c.a = 1 - (t / 0.25f);
-            sr.color = c;
+            float k = t / 0.25f;
+            transform.localScale = escalaInicial * (1 - k * 0.5f);
+            if (sr) { c.a = 1 - k; sr.color = c; }
             yield return null;
         }
-        c.a = 0;
-        sr.color = c;
+        gameObject.SetActive(false);
     }
 }
