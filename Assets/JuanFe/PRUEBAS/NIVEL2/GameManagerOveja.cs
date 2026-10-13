@@ -10,17 +10,21 @@ public class GameManagerOveja : MonoBehaviour
     [Header("Líneas")]
     public LineaSegmentos[] lineas;
 
+    [Header("HUD")]
+    public HUDOveja hud;
+
     private int lineasCompletadas = 0;
     private bool terminado = false;
 
     void Start()
     {
-        // Forzar estado inicial limpio por si el Inspector quedó raro
         lineasCompletadas = 0;
         terminado = false;
 
         if (ovejaRenderer && ovejaConLana)
             ovejaRenderer.sprite = ovejaConLana;
+
+        if (hud) hud.Actualizar(0);
     }
 
     public void LineaCompletada(LineaSegmentos l)
@@ -28,6 +32,8 @@ public class GameManagerOveja : MonoBehaviour
         if (terminado) return;
 
         lineasCompletadas++;
+
+        if (hud) hud.Actualizar(lineasCompletadas);
 
         if (lineasCompletadas >= lineas.Length)
         {
