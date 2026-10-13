@@ -874,7 +874,7 @@ MonoBehaviour:
   alCompletarLanas:
     m_PersistentCalls:
       m_Calls: []
-  escenaSiguiente: 
+  escenaSiguiente: 5- Camila
   botonSaltar: {fileID: 29601975}
   botonSaltarSeleccion: {fileID: 29601975}
   botonLana: {fileID: 221502349}
@@ -3296,8 +3296,8 @@ MonoBehaviour:
   tamanoBoton: {x: 50, y: 50}
   margenInterior: 20
   separacion: 12
-  intervaloAparicion: 0.5
-  tiempoVisible: 1
+  intervaloAparicion: 1
+  tiempoVisible: 2
   maximoSimultaneos: 3
   duracionComienza: 3
   posicionAreaDurantePartida: {x: 50, y: 110}
@@ -6974,8 +6974,8 @@ MonoBehaviour:
   tamanoBoton: {x: 50, y: 50}
   margenInterior: 20
   separacion: 12
-  intervaloAparicion: 0.5
-  tiempoVisible: 1
+  intervaloAparicion: 1
+  tiempoVisible: 2
   maximoSimultaneos: 3
   duracionComienza: 3
   posicionAreaDurantePartida: {x: 50, y: 110}
