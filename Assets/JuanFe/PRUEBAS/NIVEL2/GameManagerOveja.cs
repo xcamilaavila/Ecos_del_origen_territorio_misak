@@ -13,6 +13,11 @@ public class GameManagerOveja : MonoBehaviour
     [Header("HUD")]
     public HUDOveja hud;
 
+    [Header("Panel de victoria")]
+    public GameObject panelVictoria;
+    [Tooltip("Segundos que se ve la oveja pelona antes de mostrar el panel")]
+    public float delayPanel = 1.5f;
+
     private int lineasCompletadas = 0;
     private bool terminado = false;
 
@@ -25,6 +30,8 @@ public class GameManagerOveja : MonoBehaviour
             ovejaRenderer.sprite = ovejaConLana;
 
         if (hud) hud.Actualizar(0);
+
+        if (panelVictoria) panelVictoria.SetActive(false);
     }
 
     public void LineaCompletada(LineaSegmentos l)
@@ -38,14 +45,28 @@ public class GameManagerOveja : MonoBehaviour
         if (lineasCompletadas >= lineas.Length)
         {
             terminado = true;
-            Invoke(nameof(CambiarAOvejaPelona), 0.5f);
+
+            // Cambia la oveja YA
+            if (ovejaRenderer && ovejaPelona)
+                ovejaRenderer.sprite = ovejaPelona;
+
+            // Y después de un delay, muestra el panel
+            Invoke(nameof(MostrarPanel), delayPanel);
         }
     }
 
-    void CambiarAOvejaPelona()
+    void MostrarPanel()
+    {
+        if (panelVictoria) panelVictoria.SetActive(true);
+        Debug.Log("¡Oveja esquilada por completo!");
+    }
+
+    void MostrarVictoria()
     {
         if (ovejaRenderer && ovejaPelona)
             ovejaRenderer.sprite = ovejaPelona;
+
+        if (panelVictoria) panelVictoria.SetActive(true);
 
         Debug.Log("¡Oveja esquilada por completo!");
     }

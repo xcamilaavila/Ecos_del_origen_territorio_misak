@@ -12,11 +12,13 @@ public class DialogueLine
     public SpeakerType speaker;
     [TextArea(2, 4)] public string text;
 
-    [Header("Guía (solo si speaker == Guia)")]
+    [Header("Guía")]
     public Sprite guiaSprite;
 
-    [Header("Fondo (opcional, dejar vacío para mantener el actual)")]
+    [Header("Fondo y música")]
     public Sprite fondoEscena;
+    [Tooltip("Si está vacío, la música actual sigue sonando")]
+    public AudioClip musicaEscena;
 }
 
 public class CinematicManager : MonoBehaviour
@@ -27,6 +29,7 @@ public class CinematicManager : MonoBehaviour
 
     [Header("Fondo")]
     [SerializeField] private Image imagenFondo;
+    [SerializeField] private float duracionFadeFondo = 0.25f;
 
     [Header("UI Usuario")]
     [SerializeField] private GameObject panelUsuario;
@@ -37,21 +40,44 @@ public class CinematicManager : MonoBehaviour
     [SerializeField] private TextMeshProUGUI textoGuia;
     [SerializeField] private Image imagenGuia;
 
+    [Header("Música")]
+    [Tooltip("Arrastra aquí los dos AudioSource del MusicaManager")]
+    [SerializeField] private AudioSource audioSourceA;
+    [SerializeField] private AudioSource audioSourceB;
+    [Tooltip("Música que suena al iniciar la cinemática")]
+    [SerializeField] private AudioClip musicaInicial;
+    [Tooltip("Duración del crossfade entre músicas (segundos)")]
+    [SerializeField] private float duracionCrossfade = 1.5f;
+    [Tooltip("Volumen máximo de la música (0-1)")]
+    [Range(0f, 1f)]
+    [SerializeField] private float volumenMusica = 0.6f;
+
     [Header("Diálogos")]
     [SerializeField] private DialogueLine[] dialogos;
 
     [Header("Escena siguiente")]
     [SerializeField] private string nombreEscenaJuego = "Gameplay";
 
-    [Header("Transición de fondo")]
-    [Tooltip("Duración del fade de salida y entrada (segundos)")]
-    [SerializeField] private float duracionFadeFondo = 0.25f;
+    [Header("Máquina de escribir")]
+    [SerializeField] private float velocidadTipeo = 0.03f;
+    [SerializeField] private float pausaPuntuacion = 0.25f;
+    [SerializeField] private bool tipeoEnGuia = true;
+    [SerializeField] private bool tipeoEnUsuario = true;
 
+    // Estados internos
     private int indiceActual = -1;
     private bool activa = false;
     private bool enTransicionFondo = false;
+    private bool estaEscribiendo = false;
+    private Coroutine corrutinaTipeo;
+    private TextMeshProUGUI textoActualTMP;
 
-    // ----- API pública (botón Empezar) -----
+    // Control de música
+    private AudioSource fuenteActiva;
+    private AudioSource fuenteInactiva;
+    private Coroutine corrutinaCrossfade;
+
+    // ----- API pública -----
     public void IniciarCinematica()
     {
         panelMenu.SetActive(false);
@@ -59,22 +85,34 @@ public class CinematicManager : MonoBehaviour
         panelUsuario.SetActive(false);
         panelGuia.SetActive(false);
 
+        // Arrancar música inicial
+        IniciarMusica();
+
         indiceActual = -1;
         activa = true;
         SiguienteDialogo();
     }
 
-    // ----- Update (input tap/click) -----
     void Update()
     {
         if (!activa) return;
-        if (enTransicionFondo) return; // bloquear input durante el fade
+        if (enTransicionFondo) return;
 
-        if (Input.GetMouseButtonDown(0))
-            SiguienteDialogo();
+        bool tap =
+            Input.GetMouseButtonDown(0) ||
+            (Input.touchCount > 0 && Input.GetTouch(0).phase == TouchPhase.Began);
+
+        if (!tap) return;
+
+        if (estaEscribiendo)
+        {
+            CompletarTipeo();
+            return;
+        }
+
+        SiguienteDialogo();
     }
 
-    // ----- Avanzar diálogo -----
     void SiguienteDialogo()
     {
         indiceActual++;
@@ -88,43 +126,224 @@ public class CinematicManager : MonoBehaviour
         MostrarLinea(dialogos[indiceActual]);
     }
 
-    // ----- Mostrar una línea -----
     void MostrarLinea(DialogueLine linea)
     {
-        // 1) Fondo (solo si la línea trae uno nuevo)
+        DetenerTipeo();
+
+        // 1) Fondo
         if (linea.fondoEscena != null && imagenFondo != null)
         {
             StartCoroutine(CambiarFondoConFade(linea.fondoEscena));
         }
 
-        // 2) Bocadillo según hablante
+        // 2) Música (solo si trae clip nuevo)
+        if (linea.musicaEscena != null)
+        {
+            CambiarMusica(linea.musicaEscena);
+        }
+
+        // 3) Bocadillo
         if (linea.speaker == SpeakerType.Usuario)
         {
             panelUsuario.SetActive(true);
             panelGuia.SetActive(false);
-            textoUsuario.text = linea.text;
+
+            if (tipeoEnUsuario)
+                IniciarTipeo(textoUsuario, linea.text);
+            else
+                textoUsuario.text = linea.text;
         }
-        else // Guia
+        else
         {
             panelUsuario.SetActive(false);
             panelGuia.SetActive(true);
-            textoGuia.text = linea.text;
 
             if (linea.guiaSprite != null)
-            {
                 imagenGuia.sprite = linea.guiaSprite;
-            }
+
+            if (tipeoEnGuia)
+                IniciarTipeo(textoGuia, linea.text);
+            else
+                textoGuia.text = linea.text;
         }
     }
 
-    // ----- Fade del fondo -----
+    // ==================== MÚSICA ====================
+
+    void IniciarMusica()
+    {
+        if (audioSourceA == null || audioSourceB == null)
+        {
+            Debug.LogWarning("CinematicManager: los AudioSource de música no están asignados.");
+            return;
+        }
+
+        // Silenciar ambos
+        audioSourceA.volume = 0f;
+        audioSourceB.volume = 0f;
+
+        fuenteActiva = audioSourceA;
+        fuenteInactiva = audioSourceB;
+
+        if (musicaInicial != null)
+        {
+            fuenteActiva.clip = musicaInicial;
+            fuenteActiva.loop = true;
+            fuenteActiva.Play();
+
+            // Fade in desde 0
+            StartCoroutine(FadeVolumen(fuenteActiva, 0f, volumenMusica, duracionCrossfade));
+        }
+    }
+
+    void CambiarMusica(AudioClip nuevoClip)
+    {
+        if (audioSourceA == null || audioSourceB == null) return;
+
+        // Si ya está sonando el mismo clip, no hacemos nada
+        if (fuenteActiva != null && fuenteActiva.clip == nuevoClip && fuenteActiva.isPlaying)
+            return;
+
+        // Detener crossfade previo si hubiera
+        if (corrutinaCrossfade != null)
+        {
+            StopCoroutine(corrutinaCrossfade);
+            corrutinaCrossfade = null;
+        }
+
+        corrutinaCrossfade = StartCoroutine(CrossfadeMusica(nuevoClip));
+    }
+
+    IEnumerator CrossfadeMusica(AudioClip nuevoClip)
+    {
+        AudioSource saliente = fuenteActiva;
+        AudioSource entrante = fuenteInactiva;
+
+        // Preparar la fuente entrante
+        entrante.clip = nuevoClip;
+        entrante.loop = true;
+        entrante.volume = 0f;
+        entrante.Play();
+
+        float volumenSaliente = saliente != null ? saliente.volume : 0f;
+
+        float t = 0f;
+        while (t < duracionCrossfade)
+        {
+            t += Time.deltaTime;
+            float p = t / duracionCrossfade;
+
+            if (saliente != null)
+                saliente.volume = Mathf.Lerp(volumenSaliente, 0f, p);
+            entrante.volume = Mathf.Lerp(0f, volumenMusica, p);
+
+            yield return null;
+        }
+
+        // Asegurar valores finales
+        if (saliente != null)
+        {
+            saliente.volume = 0f;
+            saliente.Stop();
+        }
+        entrante.volume = volumenMusica;
+
+        // Intercambiar roles
+        fuenteActiva = entrante;
+        fuenteInactiva = saliente;
+
+        corrutinaCrossfade = null;
+    }
+
+    IEnumerator FadeVolumen(AudioSource fuente, float desde, float hasta, float duracion)
+    {
+        float t = 0f;
+        fuente.volume = desde;
+        while (t < duracion)
+        {
+            t += Time.deltaTime;
+            fuente.volume = Mathf.Lerp(desde, hasta, t / duracion);
+            yield return null;
+        }
+        fuente.volume = hasta;
+    }
+
+    // ==================== MÁQUINA DE ESCRIBIR ====================
+
+    void IniciarTipeo(TextMeshProUGUI tmp, string texto)
+    {
+        textoActualTMP = tmp;
+        tmp.text = texto;
+        tmp.ForceMeshUpdate();
+        tmp.maxVisibleCharacters = 0;
+
+        estaEscribiendo = true;
+        corrutinaTipeo = StartCoroutine(EfectoTipeo(tmp));
+    }
+
+    IEnumerator EfectoTipeo(TextMeshProUGUI tmp)
+    {
+        tmp.ForceMeshUpdate();
+        int totalCaracteres = tmp.textInfo.characterCount;
+
+        for (int i = 0; i <= totalCaracteres; i++)
+        {
+            tmp.maxVisibleCharacters = i;
+            tmp.ForceMeshUpdate();
+
+            if (i < totalCaracteres)
+            {
+                char c = tmp.textInfo.characterInfo[i].character;
+                if (c == '.' || c == '!' || c == '?' || c == '…')
+                {
+                    yield return new WaitForSeconds(velocidadTipeo + pausaPuntuacion);
+                    continue;
+                }
+            }
+
+            yield return new WaitForSeconds(velocidadTipeo);
+        }
+
+        tmp.maxVisibleCharacters = totalCaracteres;
+        estaEscribiendo = false;
+        corrutinaTipeo = null;
+    }
+
+    void CompletarTipeo()
+    {
+        if (corrutinaTipeo != null)
+        {
+            StopCoroutine(corrutinaTipeo);
+            corrutinaTipeo = null;
+        }
+
+        if (textoActualTMP != null)
+        {
+            textoActualTMP.ForceMeshUpdate();
+            textoActualTMP.maxVisibleCharacters = textoActualTMP.textInfo.characterCount;
+        }
+
+        estaEscribiendo = false;
+    }
+
+    void DetenerTipeo()
+    {
+        if (corrutinaTipeo != null)
+        {
+            StopCoroutine(corrutinaTipeo);
+            corrutinaTipeo = null;
+        }
+        estaEscribiendo = false;
+    }
+
+    // ==================== FONDO ====================
+
     IEnumerator CambiarFondoConFade(Sprite nuevoFondo)
     {
         if (imagenFondo == null) yield break;
 
         enTransicionFondo = true;
 
-        // Fade out
         float t = 0f;
         Color c = imagenFondo.color;
         while (t < duracionFadeFondo)
@@ -137,10 +356,8 @@ public class CinematicManager : MonoBehaviour
         c.a = 0f;
         imagenFondo.color = c;
 
-        // Cambiar sprite
         imagenFondo.sprite = nuevoFondo;
 
-        // Fade in
         t = 0f;
         while (t < duracionFadeFondo)
         {
@@ -155,7 +372,6 @@ public class CinematicManager : MonoBehaviour
         enTransicionFondo = false;
     }
 
-    // ----- Fin de la cinemática -----
     void TerminarCinematica()
     {
         activa = false;
