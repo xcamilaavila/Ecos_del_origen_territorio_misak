@@ -40,15 +40,19 @@ public class CinematicManager : MonoBehaviour
     [SerializeField] private TextMeshProUGUI textoGuia;
     [SerializeField] private Image imagenGuia;
 
+    [Header("Tamaño del sprite del guía")]
+    [Tooltip("Altura visual del guía en píxeles de UI. Todos los sprites se verán de esta altura")]
+    [SerializeField] private float guiaAlturaObjetivo = 900f;
+    [Tooltip("Ancho máximo permitido (por si un sprite es muy ancho, para que no se salga de pantalla)")]
+    [SerializeField] private float guiaAnchoMaximo = 700f;
+    [Tooltip("Recomendado activado. Mantiene la proporción del sprite sin deformar")]
+    [SerializeField] private bool guiaPreserveAspect = true;
+
     [Header("Música")]
-    [Tooltip("Arrastra aquí los dos AudioSource del MusicaManager")]
     [SerializeField] private AudioSource audioSourceA;
     [SerializeField] private AudioSource audioSourceB;
-    [Tooltip("Música que suena al iniciar la cinemática")]
     [SerializeField] private AudioClip musicaInicial;
-    [Tooltip("Duración del crossfade entre músicas (segundos)")]
     [SerializeField] private float duracionCrossfade = 1.5f;
-    [Tooltip("Volumen máximo de la música (0-1)")]
     [Range(0f, 1f)]
     [SerializeField] private float volumenMusica = 0.6f;
 
@@ -77,7 +81,7 @@ public class CinematicManager : MonoBehaviour
     private AudioSource fuenteInactiva;
     private Coroutine corrutinaCrossfade;
 
-    // ----- API pública -----
+    // ----- API pública (botón Empezar) -----
     public void IniciarCinematica()
     {
         panelMenu.SetActive(false);
@@ -85,7 +89,6 @@ public class CinematicManager : MonoBehaviour
         panelUsuario.SetActive(false);
         panelGuia.SetActive(false);
 
-        // Arrancar música inicial
         IniciarMusica();
 
         indiceActual = -1;
@@ -93,6 +96,7 @@ public class CinematicManager : MonoBehaviour
         SiguienteDialogo();
     }
 
+    // ----- Update (input tap/click) -----
     void Update()
     {
         if (!activa) return;
@@ -113,6 +117,7 @@ public class CinematicManager : MonoBehaviour
         SiguienteDialogo();
     }
 
+    // ----- Avanzar diálogo -----
     void SiguienteDialogo()
     {
         indiceActual++;
@@ -126,6 +131,7 @@ public class CinematicManager : MonoBehaviour
         MostrarLinea(dialogos[indiceActual]);
     }
 
+    // ----- Mostrar una línea -----
     void MostrarLinea(DialogueLine linea)
     {
         DetenerTipeo();
@@ -136,13 +142,13 @@ public class CinematicManager : MonoBehaviour
             StartCoroutine(CambiarFondoConFade(linea.fondoEscena));
         }
 
-        // 2) Música (solo si trae clip nuevo)
+        // 2) Música
         if (linea.musicaEscena != null)
         {
             CambiarMusica(linea.musicaEscena);
         }
 
-        // 3) Bocadillo
+        // 3) Bocadillo según hablante
         if (linea.speaker == SpeakerType.Usuario)
         {
             panelUsuario.SetActive(true);
@@ -153,19 +159,45 @@ public class CinematicManager : MonoBehaviour
             else
                 textoUsuario.text = linea.text;
         }
-        else
+        else // Guia
         {
             panelUsuario.SetActive(false);
             panelGuia.SetActive(true);
 
             if (linea.guiaSprite != null)
+            {
                 imagenGuia.sprite = linea.guiaSprite;
+                AplicarTamañoGuia();
+            }
 
             if (tipeoEnGuia)
                 IniciarTipeo(textoGuia, linea.text);
             else
                 textoGuia.text = linea.text;
         }
+    }
+
+    // ----- Tamaño proporcional del guía -----
+    void AplicarTamañoGuia()
+    {
+        if (imagenGuia == null || imagenGuia.sprite == null) return;
+
+        Sprite sprite = imagenGuia.sprite;
+        float aspectSprite = sprite.rect.width / sprite.rect.height;
+
+        // Altura fija, ancho proporcional
+        float alto = guiaAlturaObjetivo;
+        float ancho = alto * aspectSprite;
+
+        // Si el ancho supera el máximo, escalamos todo hacia abajo proporcionalmente
+        if (ancho > guiaAnchoMaximo)
+        {
+            ancho = guiaAnchoMaximo;
+            alto = ancho / aspectSprite;
+        }
+
+        imagenGuia.preserveAspect = guiaPreserveAspect;
+        imagenGuia.rectTransform.sizeDelta = new Vector2(ancho, alto);
     }
 
     // ==================== MÚSICA ====================
@@ -178,7 +210,6 @@ public class CinematicManager : MonoBehaviour
             return;
         }
 
-        // Silenciar ambos
         audioSourceA.volume = 0f;
         audioSourceB.volume = 0f;
 
@@ -191,7 +222,6 @@ public class CinematicManager : MonoBehaviour
             fuenteActiva.loop = true;
             fuenteActiva.Play();
 
-            // Fade in desde 0
             StartCoroutine(FadeVolumen(fuenteActiva, 0f, volumenMusica, duracionCrossfade));
         }
     }
@@ -200,11 +230,9 @@ public class CinematicManager : MonoBehaviour
     {
         if (audioSourceA == null || audioSourceB == null) return;
 
-        // Si ya está sonando el mismo clip, no hacemos nada
         if (fuenteActiva != null && fuenteActiva.clip == nuevoClip && fuenteActiva.isPlaying)
             return;
 
-        // Detener crossfade previo si hubiera
         if (corrutinaCrossfade != null)
         {
             StopCoroutine(corrutinaCrossfade);
@@ -219,7 +247,6 @@ public class CinematicManager : MonoBehaviour
         AudioSource saliente = fuenteActiva;
         AudioSource entrante = fuenteInactiva;
 
-        // Preparar la fuente entrante
         entrante.clip = nuevoClip;
         entrante.loop = true;
         entrante.volume = 0f;
@@ -240,7 +267,6 @@ public class CinematicManager : MonoBehaviour
             yield return null;
         }
 
-        // Asegurar valores finales
         if (saliente != null)
         {
             saliente.volume = 0f;
@@ -248,7 +274,6 @@ public class CinematicManager : MonoBehaviour
         }
         entrante.volume = volumenMusica;
 
-        // Intercambiar roles
         fuenteActiva = entrante;
         fuenteInactiva = saliente;
 
@@ -371,6 +396,8 @@ public class CinematicManager : MonoBehaviour
 
         enTransicionFondo = false;
     }
+
+    // ==================== FIN ====================
 
     void TerminarCinematica()
     {
