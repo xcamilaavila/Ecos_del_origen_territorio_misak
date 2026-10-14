@@ -35,5 +35,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Nivel 2 - escenas/3 - Felipe.unity
     guid: ba51f2241342eb04185d0aa01e06e715
+  - enabled: 1
+    path: Assets/Scenes/Nivel 2 - escenas/4- Santiago.unity
+    guid: dd7c453cd19453c4dbccf4cf1c3aa071
   m_configObjects:
     com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}

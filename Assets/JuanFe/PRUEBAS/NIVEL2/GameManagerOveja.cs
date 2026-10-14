@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class GameManagerOveja : MonoBehaviour
 {
@@ -21,6 +22,10 @@ public class GameManagerOveja : MonoBehaviour
     [Header("Sonido de victoria")]
     public AudioClip sonidoVictoria;
     [Range(0f, 1f)] public float volumenVictoria = 1f;
+
+    [Header("Siguiente escena")]
+    [Tooltip("Nombre exacto de la escena a cargar al pulsar el botón del panel")]
+    public string nombreSiguienteEscena = "";
 
     private int lineasCompletadas = 0;
     private bool terminado = false;
@@ -50,11 +55,9 @@ public class GameManagerOveja : MonoBehaviour
         {
             terminado = true;
 
-            // Cambia la oveja YA
             if (ovejaRenderer && ovejaPelona)
                 ovejaRenderer.sprite = ovejaPelona;
 
-            // Y después de un delay, muestra el panel
             Invoke(nameof(MostrarPanel), delayPanel);
         }
     }
@@ -63,10 +66,19 @@ public class GameManagerOveja : MonoBehaviour
     {
         if (panelVictoria) panelVictoria.SetActive(true);
 
-        // Sonido de victoria
         if (sonidoVictoria)
             AudioSource.PlayClipAtPoint(sonidoVictoria, Camera.main.transform.position, volumenVictoria);
+    }
 
-        Debug.Log("¡Oveja esquilada por completo!");
+    // Este método lo va a llamar el botón
+    public void IrASiguienteEscena()
+    {
+        if (string.IsNullOrEmpty(nombreSiguienteEscena))
+        {
+            Debug.LogWarning("No se configuró el nombre de la siguiente escena en el GameManager.");
+            return;
+        }
+
+        SceneManager.LoadScene(nombreSiguienteEscena);
     }
 }
