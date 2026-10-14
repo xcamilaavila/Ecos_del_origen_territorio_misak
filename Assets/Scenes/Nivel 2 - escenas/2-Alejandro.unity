@@ -4646,7 +4646,7 @@ MonoBehaviour:
   retryButton: {fileID: 531012015}
   secondsPerCharacter: 0.035
   victoryHoldDuration: 2.5
-  nextSceneName: 3-Felipe
+  nextSceneName: 3 - Felipe
   gameManager: {fileID: 2022751769}
   audioManager: {fileID: 1734571029}
 --- !u!1 &2016297289

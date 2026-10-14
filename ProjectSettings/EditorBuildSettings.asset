@@ -13,7 +13,7 @@ EditorBuildSettings:
     guid: e0fb2f385d12a784c9c91558fb3a08a4
   - enabled: 1
     path: Assets/Scenes/Nivel 1 - escenas/N1 - 2Angeles.unity
-    guid: f02bcd6acff6cf74b8f7f9056855c86b
+    guid: 6fe0e09c04a4b4844870ed546449c984
   - enabled: 1
     path: Assets/Scenes/Nivel 1 - escenas/N1 - 3Alejo.unity
     guid: 0c3ae98dd744d814b91f2151ee874653
@@ -29,8 +29,11 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Nivel 2 - escenas/2-Alejandro.unity
     guid: f5d9d01ec99648a4f8653cac2d528fc2
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/Nivel 2 - escenas/3-Felipe.unity
     guid: 95efa49e97e8cf34f88df78ea4c6b2b9
+  - enabled: 1
+    path: Assets/Scenes/Nivel 2 - escenas/3 - Felipe.unity
+    guid: ba51f2241342eb04185d0aa01e06e715
   m_configObjects:
     com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}

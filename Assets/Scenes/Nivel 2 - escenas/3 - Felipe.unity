@@ -4546,9 +4546,9 @@ MonoBehaviour:
   - {fileID: 1019013336}
   hud: {fileID: 1114281322}
   panelVictoria: {fileID: 1622558073}
-  delayPanel: 0.5
+  delayPanel: 0
   sonidoVictoria: {fileID: 8300000, guid: 3a63583b9aa4342429e6acd737796d2a, type: 3}
-  volumenVictoria: 0.679
+  volumenVictoria: 0.528
 --- !u!1 &1395042490
 GameObject:
   m_ObjectHideFlags: 0
