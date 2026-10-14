@@ -10,8 +10,10 @@ public class TrophyUnlockPanel : MonoBehaviour
     [Header("Paneles")]
     [SerializeField] private GameObject panelTrofeo;
 
-    [Header("Elementos visuales")]
+    [Header("Fondo (fuera del panel, visible desde el inicio)")]
     [SerializeField] private Image fondo;
+
+    [Header("Elementos visuales")]
     [Tooltip("Arrastra aquí todas las decoraciones (confeti, serpentinas, etc.) en orden de aparición")]
     [SerializeField] private RectTransform[] decoraciones;
     [SerializeField] private RectTransform textoTrofeo;
@@ -24,12 +26,20 @@ public class TrophyUnlockPanel : MonoBehaviour
     [Header("Escena siguiente (al pulsar Continuar)")]
     [SerializeField] private string nombreEscenaSiguiente = "Menu";
 
+    [Header("Inicio automático")]
+    [Tooltip("Si está activo, la secuencia arranca sola al cargar la escena")]
+    [SerializeField] private bool iniciarAutomaticamente = true;
+    [Tooltip("Retraso antes de empezar la secuencia (segundos)")]
+    [SerializeField] private float retrasoAntesDeIniciar = 0.2f;
+
+    [Header("Fade-in de entrada (opcional)")]
+    [Tooltip("Overlay negro a pantalla completa encima de todo. Se desvanece al entrar")]
+    [SerializeField] private Image overlayNegro;
+    [SerializeField] private float duracionFadeEntrada = 0.5f;
+
     [Header("Input")]
     [Tooltip("Permitir que un tap en cualquier parte continúe, además del botón")]
     [SerializeField] private bool tapEnCualquierParteContinua = true;
-
-    [Header("Tiempos (segundos)")]
-    [SerializeField] private float tiempoFadeFondo = 0.6f;
 
     [Header("Decoraciones")]
     [SerializeField] private float retrasoDecoraciones = 0.2f;
@@ -49,10 +59,30 @@ public class TrophyUnlockPanel : MonoBehaviour
     [SerializeField] private float retrasoDesbloqueado = 0.4f;
     [SerializeField] private float duracionPopTrofeo = 0.5f;
 
+    [Header("Audio")]
+    [SerializeField] private AudioSource musicaSource;
+    [SerializeField] private AudioSource sfxSource;
+    [SerializeField] private AudioClip musicaFondo;
+    [SerializeField] private AudioClip sonidoPop;
+    [Tooltip("Sonido extra para el trofeo (opcional, dejar vacío para reutilizar el pop)")]
+    [SerializeField] private AudioClip sonidoTrofeo;
+    [Tooltip("Volumen de la música (0-1)")]
+    [Range(0f, 1f)]
+    [SerializeField] private float volumenMusica = 0.5f;
+    [Tooltip("Volumen del sonido pop (0-1)")]
+    [Range(0f, 1f)]
+    [SerializeField] private float volumenPop = 0.8f;
+    [Tooltip("Variación aleatoria del pitch del pop (0 = sin variación)")]
+    [Range(0f, 0.5f)]
+    [SerializeField] private float variacionPitchPop = 0.1f;
+    [Tooltip("Duración del fade in de la música al arrancar (segundos)")]
+    [SerializeField] private float duracionFadeInMusica = 1f;
+    [Tooltip("Duración del fade out de la música al continuar (segundos)")]
+    [SerializeField] private float duracionFadeOutMusica = 0.5f;
+
     // Estados internos
     private bool secuenciaIniciada = false;
     private bool secuenciaTerminada = false;
-    private bool esperandoTapInicial = true;
 
     // Diccionario con las escalas originales de cada objeto
     private Dictionary<RectTransform, Vector3> escalasOriginales
@@ -67,11 +97,9 @@ public class TrophyUnlockPanel : MonoBehaviour
                 escalasOriginales[deco] = deco.localScale;
         }
 
-        // Guardar escala original del texto
         if (textoTrofeo != null && !escalasOriginales.ContainsKey(textoTrofeo))
             escalasOriginales[textoTrofeo] = textoTrofeo.localScale;
 
-        // Guardar escala original del trofeo desbloqueado
         if (trofeoDesbloqueado != null)
         {
             var rt = trofeoDesbloqueado.rectTransform;
@@ -79,45 +107,123 @@ public class TrophyUnlockPanel : MonoBehaviour
                 escalasOriginales[rt] = rt.localScale;
         }
 
+        // Solo el panel se desactiva; el fondo queda siempre visible
         panelTrofeo.SetActive(false);
+    }
+
+    private void Start()
+    {
+        IniciarMusica();
+
+        if (iniciarAutomaticamente)
+            StartCoroutine(ArranqueAutomatico());
+    }
+
+    // --------- MÚSICA ----------
+    void IniciarMusica()
+    {
+        if (musicaSource == null || musicaFondo == null) return;
+
+        musicaSource.clip = musicaFondo;
+        musicaSource.loop = true;
+        musicaSource.volume = 0f;
+        musicaSource.Play();
+
+        StartCoroutine(FadeInMusica(volumenMusica, duracionFadeInMusica));
+    }
+
+    IEnumerator FadeInMusica(float volumenFinal, float duracion)
+    {
+        if (musicaSource == null) yield break;
+
+        float t = 0f;
+        while (t < duracion)
+        {
+            t += Time.deltaTime;
+            musicaSource.volume = Mathf.Lerp(0f, volumenFinal, t / duracion);
+            yield return null;
+        }
+        musicaSource.volume = volumenFinal;
+    }
+
+    IEnumerator FadeOutMusica(float duracion)
+    {
+        if (musicaSource == null) yield break;
+
+        float volInicial = musicaSource.volume;
+        float t = 0f;
+        while (t < duracion)
+        {
+            t += Time.deltaTime;
+            musicaSource.volume = Mathf.Lerp(volInicial, 0f, t / duracion);
+            yield return null;
+        }
+        musicaSource.volume = 0f;
+    }
+
+    // --------- ARRANQUE ----------
+    IEnumerator ArranqueAutomatico()
+    {
+        // Fade-in desde negro si hay overlay
+        if (overlayNegro != null)
+        {
+            float t = 0f;
+            Color c = overlayNegro.color;
+            c.a = 1f;
+            overlayNegro.color = c;
+
+            while (t < duracionFadeEntrada)
+            {
+                t += Time.deltaTime;
+                c.a = Mathf.Lerp(1f, 0f, t / duracionFadeEntrada);
+                overlayNegro.color = c;
+                yield return null;
+            }
+            c.a = 0f;
+            overlayNegro.color = c;
+            overlayNegro.gameObject.SetActive(false);
+        }
+        else
+        {
+            yield return new WaitForSeconds(retrasoAntesDeIniciar);
+        }
+
+        IniciarSecuencia();
     }
 
     // --------- INPUT ----------
     void Update()
     {
+        if (!secuenciaTerminada) return;
+        if (!tapEnCualquierParteContinua) return;
+
         bool tap =
             Input.GetMouseButtonDown(0) ||
             (Input.touchCount > 0 && Input.GetTouch(0).phase == TouchPhase.Began);
 
-        if (!tap) return;
-
-        // 1) Tap inicial → arranca la secuencia
-        if (esperandoTapInicial && !secuenciaIniciada)
-        {
-            esperandoTapInicial = false;
-            secuenciaIniciada = true;
-            MostrarPanel();
-            return;
-        }
-
-        // 2) Tap después de que aparezca el botón → continuar
-        if (tapEnCualquierParteContinua && secuenciaTerminada)
-        {
+        if (tap)
             Continuar();
-        }
     }
 
     // --------- INICIO DE SECUENCIA ----------
-    public void MostrarPanel()
+    void IniciarSecuencia()
     {
+        if (secuenciaIniciada) return;
+        secuenciaIniciada = true;
+
         panelTrofeo.SetActive(true);
         StartCoroutine(SecuenciaAparicion());
     }
 
+    public void MostrarPanel()
+    {
+        IniciarSecuencia();
+    }
+
     IEnumerator SecuenciaAparicion()
     {
-        // --- Reset de estados ---
-        SetAlpha(fondo, 0f);
+        // El fondo ya está visible, aseguramos alpha 1
+        SetAlpha(fondo, 1f);
 
         foreach (var deco in decoraciones)
         {
@@ -135,29 +241,33 @@ public class TrophyUnlockPanel : MonoBehaviour
         SetAlpha(trofeoDesbloqueado, 1f);
         botonContinuar.SetActive(false);
 
-        // --- 1. Fade del fondo ---
-        yield return StartCoroutine(FadeIn(fondo, tiempoFadeFondo));
-
-        // --- 2. Decoraciones con pop (en cascada) ---
+        // --- 1. Decoraciones con pop (en cascada) ---
         yield return new WaitForSeconds(retrasoDecoraciones);
         yield return StartCoroutine(PopDecoracionesEnCascada());
 
-        // --- 3. Texto con pop ---
+        // --- 2. Texto con pop ---
         yield return new WaitForSeconds(retrasoTexto);
+        ReproducirPop();   // sonido del texto
         yield return StartCoroutine(PopTexto());
 
-        // --- 4. Silueta bloqueada con fade ---
+        // --- 3. Silueta bloqueada con fade ---
         yield return new WaitForSeconds(retrasoBloqueado);
         yield return StartCoroutine(FadeIn(trofeoBloqueado, duracionFadeBloqueado));
 
-        // --- 5. Trofeo dorado con pop ---
+        // --- 4. Trofeo dorado con pop ---
         yield return new WaitForSeconds(retrasoDesbloqueado);
+        // Sonido del trofeo: si asignaste uno distinto, lo usa, si no, el pop
+        if (sonidoTrofeo != null)
+            ReproducirSonido(sonidoTrofeo, 1f);
+        else
+            ReproducirPop();
+
         yield return StartCoroutine(PopScaleConRebote(
             trofeoDesbloqueado.rectTransform,
             duracionPopTrofeo
         ));
 
-        // --- 6. Mostrar botón ---
+        // --- 5. Mostrar botón ---
         yield return new WaitForSeconds(0.3f);
         botonContinuar.SetActive(true);
 
@@ -172,7 +282,10 @@ public class TrophyUnlockPanel : MonoBehaviour
         for (int i = 0; i < decoraciones.Length; i++)
         {
             if (decoraciones[i] != null)
+            {
+                ReproducirPop();   // sonido de cada decoración
                 StartCoroutine(PopScale(decoraciones[i], duracionPopDecoraciones));
+            }
 
             if (i < decoraciones.Length - 1 && staggerDecoraciones > 0f)
                 yield return new WaitForSeconds(staggerDecoraciones);
@@ -198,6 +311,21 @@ public class TrophyUnlockPanel : MonoBehaviour
         {
             yield return StartCoroutine(PopScale(textoTrofeo, duracionPopTexto));
         }
+    }
+
+    // -------- AUDIO SFX --------
+    void ReproducirPop()
+    {
+        ReproducirSonido(sonidoPop, volumenPop);
+    }
+
+    void ReproducirSonido(AudioClip clip, float volumen)
+    {
+        if (sfxSource == null || clip == null) return;
+
+        // Variación de pitch para que no suene idéntico cada vez
+        sfxSource.pitch = 1f + Random.Range(-variacionPitchPop, variacionPitchPop);
+        sfxSource.PlayOneShot(clip, volumen);
     }
 
     // -------- Helpers Fade (Image) --------
@@ -303,6 +431,12 @@ public class TrophyUnlockPanel : MonoBehaviour
     // -------- Continuar --------
     public void Continuar()
     {
+        StartCoroutine(FadeOutYContinuar());
+    }
+
+    IEnumerator FadeOutYContinuar()
+    {
+        yield return StartCoroutine(FadeOutMusica(duracionFadeOutMusica));
         SceneManager.LoadScene(nombreEscenaSiguiente);
     }
 }
