@@ -2,9 +2,14 @@ using UnityEngine;
 
 public class TijerasOvejas : MonoBehaviour
 {
+    [Header("Movimiento")]
     public SpriteRenderer sprite;
     public float velocidad = 20f;
     public bool rotarHaciaMovimiento = true;
+
+    [Header("Sonido de corte (loop)")]
+    public AudioSource audioCorte;      // AudioSource con Loop ✅ y el clip asignado
+    public float volumenCorte = 0.7f;
 
     private Vector3 objetivo;
     private Vector3 anterior;
@@ -17,14 +22,30 @@ public class TijerasOvejas : MonoBehaviour
 
         objetivo = transform.position;
         anterior = transform.position;
+
+        // Aseguramos que el audio esté en loop y silenciado al inicio
+        if (audioCorte)
+        {
+            audioCorte.loop = true;
+            audioCorte.volume = volumenCorte;
+            audioCorte.Stop();
+        }
     }
 
     public void Mostrar(bool v)
     {
         if (!sprite) sprite = GetComponentInChildren<SpriteRenderer>();
         if (!sprite) return;
+
         sprite.enabled = v;
         if (v) { transform.position = objetivo; anterior = objetivo; }
+
+        // Encender/apagar el sonido en loop
+        if (audioCorte)
+        {
+            if (v && !audioCorte.isPlaying) audioCorte.Play();
+            else if (!v && audioCorte.isPlaying) audioCorte.Stop();
+        }
     }
 
     public void MoverA(Vector3 p) => objetivo = p;

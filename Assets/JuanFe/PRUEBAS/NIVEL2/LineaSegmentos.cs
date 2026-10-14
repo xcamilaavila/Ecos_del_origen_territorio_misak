@@ -7,6 +7,10 @@ public class LineaSegmentos : MonoBehaviour
     public TijerasOvejas tijeras;
     public GameManagerOveja manager;
 
+    [Header("Sonido al completar línea")]
+    public AudioClip sonidoCompletado;
+    [Range(0f, 1f)] public float volumenCompletado = 1f;
+
     private List<SegmentoCorte> segmentos = new List<SegmentoCorte>();
     private int indiceActual = 0;
     private bool iniciada = false;
@@ -92,9 +96,9 @@ public class LineaSegmentos : MonoBehaviour
 
     bool TocaSegmento(Vector3 mundo, SegmentoCorte s)
     {
-        if (!s || !s.gameObject.activeSelf) return false;
+        if (!s || s.consumido) return false;
         Collider2D col = s.GetComponent<Collider2D>();
-        return col != null && col.OverlapPoint(mundo);
+        return col != null && col.enabled && col.OverlapPoint(mundo);
     }
 
     Vector3 ScreenADestino(Vector2 screenPos)
@@ -118,6 +122,11 @@ public class LineaSegmentos : MonoBehaviour
         completada = true;
         iniciada = false;
         if (tijeras) tijeras.Mostrar(false);
+
+        // Sonido al completar la línea
+        if (sonidoCompletado)
+            AudioSource.PlayClipAtPoint(sonidoCompletado, Camera.main.transform.position, volumenCompletado);
+
         if (manager) manager.LineaCompletada(this);
     }
 }
