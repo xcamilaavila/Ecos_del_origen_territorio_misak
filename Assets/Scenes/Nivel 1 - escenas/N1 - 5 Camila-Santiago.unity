@@ -8032,7 +8032,7 @@ MonoBehaviour:
   textoPerdiste: "Vaya, no completaste la misi\xF3n antes de que se acabara el tiempo.
     \xA1Vuelve a intentarlo!"
   textoGanaste: "\xA1Muy bien! Revolviste el vaso a tiempo."
-  contarClics: 1
+  contarClics: 0
   textoDepuracion: {fileID: 0}
   fuenteAudio: {fileID: 588019531}
   sonidoSacudida: {fileID: 8300000, guid: d8f1275e5895223429242b6839ba3395, type: 3}
