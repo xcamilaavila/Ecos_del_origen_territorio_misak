@@ -18,12 +18,16 @@ namespace EcosDelOrigen.Santiago.Hilado
         private int puntero;
         private bool bloqueabaRaycasts;
         private bool arrastrando;
+        private TemblorInteractuable temblor;
 
         public void Inicializar(HiladoTutorialManager controlador)
         {
             manager = controlador;
             rect = GetComponent<RectTransform>();
             grupo = GetComponent<CanvasGroup>();
+            temblor = GetComponent<TemblorInteractuable>();
+            if (temblor == null) temblor = gameObject.AddComponent<TemblorInteractuable>();
+            temblor.Inicializar(() => !arrastrando && manager != null && manager.PuedeArrastrarLana);
         }
 
         public void OnBeginDrag(PointerEventData evento)
@@ -37,6 +41,7 @@ namespace EcosDelOrigen.Santiago.Hilado
             if (superficie == null || !RectTransformUtility.ScreenPointToWorldPointInRectangle(
                 superficie, evento.position, evento.pressEventCamera, out Vector3 punto)) return;
 
+            temblor.Detener();
             padreOriginal = rect.parent;
             posicionOriginal = rect.localPosition;
             ordenOriginal = rect.GetSiblingIndex();

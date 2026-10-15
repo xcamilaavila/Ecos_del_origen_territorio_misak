@@ -1,9 +1,10 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.EventSystems; // NUEVO: para detectar el clic en el pin
 
 [RequireComponent(typeof(RectTransform))]
 [RequireComponent(typeof(CanvasGroup))]
-public class PinMapaAnimado : MonoBehaviour
+public class PinMapaAnimado : MonoBehaviour, IPointerClickHandler // NUEVO: IPointerClickHandler
 {
     [Header("Aparición")]
     [Tooltip("Segundos de espera antes de empezar a aparecer")]
@@ -18,6 +19,11 @@ public class PinMapaAnimado : MonoBehaviour
     public float alturaSalto = 25f;
     [Tooltip("Qué tan rápido salta (más alto = más rápido)")]
     public float velocidadSalto = 4f;
+
+    // NUEVO: arrastra aquí el objeto Secuencia
+    [Header("Clic en el pin")]
+    [Tooltip("Objeto que tiene el script SecuenciaPaneles (el objeto Secuencia)")]
+    public SecuenciaPaneles secuencia;
 
     private RectTransform rect;
     private CanvasGroup grupo;
@@ -45,7 +51,7 @@ public class PinMapaAnimado : MonoBehaviour
 
     private IEnumerator Animar()
     {
-        
+
         grupo.alpha = 0f;
         rect.anchoredPosition = posicionBase;
         if (aparecerConEscala) rect.localScale = Vector3.zero;
@@ -80,7 +86,14 @@ public class PinMapaAnimado : MonoBehaviour
         }
     }
 
-   
+    // NUEVO: se ejecuta cuando el jugador hace clic en el pin
+    public void OnPointerClick(PointerEventData eventData)
+    {
+        if (secuencia != null)
+            secuencia.AvanzarDesdePin();
+    }
+
+
     private float EaseOutBack(float x)
     {
         const float c1 = 1.70158f;
