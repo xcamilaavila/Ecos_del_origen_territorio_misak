@@ -1949,7 +1949,7 @@ MonoBehaviour:
   finalDialogue: {fileID: 1714424435}
   mochilaScene: {fileID: 371037677}
   trophyPanel: {fileID: 381079672}
-  nextSceneName: 
+  nextSceneName: Cinematica Final
 --- !u!4 &395927171
 Transform:
   m_ObjectHideFlags: 0
@@ -2047,7 +2047,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 404507856}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 395927170}
+        m_TargetAssemblyTypeName: Level2Flow, Assembly-CSharp
+        m_MethodName: OnContinue
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &404507856
 MonoBehaviour:
   m_ObjectHideFlags: 0
