@@ -53,6 +53,14 @@ namespace EcosDelOrigen.Santiago.Hilado
         [SerializeField, Min(0f)] private float duracionComienza = 3f;
         [SerializeField] private Vector2 posicionAreaDurantePartida = new Vector2(70f, 116f);
 
+        [Header("Animacion de los botones")]
+        [SerializeField, Min(0f)] private float duracionAparicion = 0.18f;
+        [SerializeField, Min(0f)] private float duracionDesaparicion = 0.14f;
+
+        [Header("Balanceo del huso durante la partida")]
+        [SerializeField, Range(0f, 15f)] private float amplitudBalanceo = 4f;
+        [SerializeField, Min(0.1f)] private float periodoBalanceo = 1.8f;
+
         private const int Meta = 20;
         private const int LimitePerdidos = 7;
         private enum Estado { Inactivo, Preparando, Jugando, Terminado, Celebrando }
@@ -63,13 +71,21 @@ namespace EcosDelOrigen.Santiago.Hilado
         private Coroutine preparacion;
         private Vector2 posicionAreaOriginal;
         private bool[] visibilidadOriginal;
+        private Quaternion rotacionHusoOriginal;
+        private bool rotacionHusoGuardada;
+        private float inicioBalanceo;
         private readonly List<BotonTemporal> botones = new List<BotonTemporal>();
+        private readonly List<BotonTemporal> botonesSaliendo = new List<BotonTemporal>();
 
         private class BotonTemporal
         {
             public Button boton;
             public Vector2 posicion;
             public float vence;
+            public RectTransform rect;
+            public float aparece;
+            public float inicioSalida;
+            public float escalaSalida;
         }
 
         public bool EnCurso => estado == Estado.Preparando || estado == Estado.Jugando || estado == Estado.Celebrando;
@@ -102,6 +118,8 @@ namespace EcosDelOrigen.Santiago.Hilado
             }
 
             estado = Estado.Preparando;
+            rotacionHusoOriginal = imagenHuso.rectTransform.localRotation;
+            rotacionHusoGuardada = true;
             tutorial.IniciarMinijuego();
             aciertos = perdidos = 0;
             ActualizarMarcador();
@@ -138,6 +156,7 @@ namespace EcosDelOrigen.Santiago.Hilado
             yield return new WaitForSecondsRealtime(duracionComienza);
             panelComienza.SetActive(false);
             estado = Estado.Jugando;
+            inicioBalanceo = Time.unscaledTime;
             if (audioNivel != null) audioNivel.IniciarHilado();
             siguienteAparicion = Time.unscaledTime;
             preparacion = null;
@@ -145,7 +164,9 @@ namespace EcosDelOrigen.Santiago.Hilado
 
         private void Update()
         {
+            ActualizarAnimaciones();
             if (estado != Estado.Jugando) return;
+            ActualizarBalanceoHuso();
             float ahora = Time.unscaledTime;
             for (int i = botones.Count - 1; i >= 0; i--)
             {
@@ -172,12 +193,14 @@ namespace EcosDelOrigen.Santiago.Hilado
             rect.pivot = new Vector2(0.5f, 0.5f);
             rect.sizeDelta = tamanoBoton;
             rect.anchoredPosition = posicion;
+            rect.localScale = duracionAparicion > 0f ? Vector3.zero : Vector3.one;
             var imagen = objeto.GetComponent<Image>();
             imagen.sprite = spriteBoton;
             imagen.preserveAspect = true;
             imagen.raycastTarget = true;
             var boton = objeto.GetComponent<Button>();
             boton.targetGraphic = imagen;
+            boton.transition = Selectable.Transition.None;
             Navigation navegacion = boton.navigation;
             navegacion.mode = Navigation.Mode.None;
             boton.navigation = navegacion;
@@ -186,10 +209,49 @@ namespace EcosDelOrigen.Santiago.Hilado
             {
                 boton = boton,
                 posicion = posicion,
-                vence = Time.unscaledTime + Mathf.Max(0.1f, tiempoVisible)
+                vence = Time.unscaledTime + Mathf.Max(0.1f, tiempoVisible),
+                rect = rect,
+                aparece = Time.unscaledTime
             };
             botones.Add(temporal);
             boton.onClick.AddListener(() => ResolverBoton(temporal, Time.unscaledTime < temporal.vence));
+            if (audioNivel != null) audioNivel.BotonAparecer();
+        }
+
+        private void ActualizarBalanceoHuso()
+        {
+            float fase = (Time.unscaledTime - inicioBalanceo) * Mathf.PI * 2f / Mathf.Max(0.1f, periodoBalanceo);
+            float angulo = Mathf.Sin(fase) * amplitudBalanceo;
+            imagenHuso.rectTransform.localRotation = rotacionHusoOriginal * Quaternion.Euler(0f, 0f, angulo);
+        }
+
+        private void RestaurarRotacionHuso()
+        {
+            if (rotacionHusoGuardada && imagenHuso != null)
+                imagenHuso.rectTransform.localRotation = rotacionHusoOriginal;
+        }
+
+        private void ActualizarAnimaciones()
+        {
+            float ahora = Time.unscaledTime;
+            foreach (BotonTemporal temporal in botones)
+            {
+                float progreso = duracionAparicion <= 0f ? 1f :
+                    Mathf.Clamp01((ahora - temporal.aparece) / duracionAparicion);
+                temporal.rect.localScale = Vector3.one * Mathf.SmoothStep(0f, 1f, progreso);
+            }
+            for (int i = botonesSaliendo.Count - 1; i >= 0; i--)
+            {
+                BotonTemporal temporal = botonesSaliendo[i];
+                float progreso = duracionDesaparicion <= 0f ? 1f :
+                    Mathf.Clamp01((ahora - temporal.inicioSalida) / duracionDesaparicion);
+                temporal.rect.localScale = Vector3.one * temporal.escalaSalida *
+                    (1f - Mathf.SmoothStep(0f, 1f, progreso));
+                if (progreso < 1f) continue;
+                temporal.boton.gameObject.SetActive(false);
+                Destroy(temporal.boton.gameObject);
+                botonesSaliendo.RemoveAt(i);
+            }
         }
 
         private bool ElegirPosicion(out Vector2 posicion)
@@ -211,6 +273,11 @@ namespace EcosDelOrigen.Santiago.Hilado
                         break;
                     }
                 }
+                if (libre)
+                    foreach (BotonTemporal temporal in botonesSaliendo)
+                        if (Mathf.Abs(posicion.x - temporal.posicion.x) < tamanoBoton.x + separacion &&
+                            Mathf.Abs(posicion.y - temporal.posicion.y) < tamanoBoton.y + separacion)
+                        { libre = false; break; }
                 if (libre) return true;
             }
             posicion = Vector2.zero;
@@ -222,8 +289,10 @@ namespace EcosDelOrigen.Santiago.Hilado
             // Retirar primero evita contar dos veces un toque o un boton vencido.
             if (estado != Estado.Jugando || !botones.Remove(temporal)) return;
             temporal.boton.interactable = false;
-            temporal.boton.gameObject.SetActive(false);
-            Destroy(temporal.boton.gameObject);
+            temporal.boton.targetGraphic.raycastTarget = false;
+            temporal.inicioSalida = Time.unscaledTime;
+            temporal.escalaSalida = temporal.rect.localScale.x;
+            botonesSaliendo.Add(temporal);
             if (acierto) aciertos++;
             else perdidos++;
             ActualizarMarcador();
@@ -252,18 +321,21 @@ namespace EcosDelOrigen.Santiago.Hilado
         private void TerminarPartida()
         {
             estado = Estado.Celebrando;
-            LimpiarBotones();
+            RestaurarRotacionHuso();
+            LimpiarBotones(false);
+            preparacion = StartCoroutine(TerminarVictoria());
+        }
+
+        private IEnumerator TerminarVictoria()
+        {
+            // Dejar terminar el encogimiento y el clic del boton numero 20 antes del cartel.
+            while (botonesSaliendo.Count > 0) yield return null;
             areaBotones.gameObject.SetActive(false);
             textoGanaste.text = mensajeGanaste;
             textoGanaste.maxVisibleCharacters = int.MaxValue;
             panelGanaste.transform.SetAsLastSibling();
             panelGanaste.SetActive(true);
             if (audioNivel != null) audioNivel.Ganar();
-            preparacion = StartCoroutine(TerminarVictoria());
-        }
-
-        private IEnumerator TerminarVictoria()
-        {
             yield return new WaitForSecondsRealtime(duracionGanaste);
             panelGanaste.SetActive(false);
             estado = Estado.Terminado;
@@ -282,6 +354,7 @@ namespace EcosDelOrigen.Santiago.Hilado
         {
             // Como en el nivel anterior, el estado detiene la partida sin pausar toda la escena.
             estado = Estado.Terminado;
+            RestaurarRotacionHuso();
             LimpiarBotones();
             textoDerrota.text = "PERDISTE";
             textoMensajeDerrota.text = mensajeDerrota;
@@ -303,7 +376,7 @@ namespace EcosDelOrigen.Santiago.Hilado
             Iniciar();
         }
 
-        private void LimpiarBotones()
+        private void LimpiarBotones(bool incluirSalientes = true)
         {
             foreach (BotonTemporal temporal in botones)
                 if (temporal.boton != null)
@@ -312,6 +385,14 @@ namespace EcosDelOrigen.Santiago.Hilado
                     Destroy(temporal.boton.gameObject);
                 }
             botones.Clear();
+            if (!incluirSalientes) return;
+            foreach (BotonTemporal temporal in botonesSaliendo)
+                if (temporal.boton != null)
+                {
+                    temporal.boton.gameObject.SetActive(false);
+                    Destroy(temporal.boton.gameObject);
+                }
+            botonesSaliendo.Clear();
         }
 
         private void RestaurarGuia()
@@ -325,6 +406,7 @@ namespace EcosDelOrigen.Santiago.Hilado
 
         private void OnDisable()
         {
+            RestaurarRotacionHuso();
             if (!EnCurso && (panelPerdiste == null || !panelPerdiste.activeSelf)) return;
             if (audioNivel != null) audioNivel.DetenerHilado();
             if (preparacion != null) StopCoroutine(preparacion);

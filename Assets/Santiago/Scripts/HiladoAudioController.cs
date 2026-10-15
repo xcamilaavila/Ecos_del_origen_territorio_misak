@@ -23,6 +23,7 @@ namespace EcosDelOrigen.Santiago.Hilado
         [SerializeField] private AudioClip sonidoTomarLana;
         [SerializeField] private AudioClip sonidoColocarLana;
         [SerializeField] private AudioClip sonidoAcierto;
+        [SerializeField] private AudioClip sonidoBotonAparecer;
         [SerializeField] private AudioClip sonidoBotonPerdido;
         [SerializeField] private AudioClip sonidoTomarTinte;
         [SerializeField] private AudioClip sonidoPintarLana;
@@ -31,7 +32,11 @@ namespace EcosDelOrigen.Santiago.Hilado
         [SerializeField] private AudioClip sonidoCampanilla;
         [SerializeField, Min(0f)] private float inicioFriccion = 1f;
         [SerializeField, Min(0f)] private float inicioCampanilla = 1.5f;
+        [Header("Friccion por cada boton acertado")]
+        [SerializeField, Min(0.01f)] private float duracionFriccionPorPulsacion = 0.35f;
         private bool hilando;
+        private float finFriccion;
+        private HiladoGananciaAudio amplificadorFriccion;
 
         private void Awake()
         {
@@ -81,35 +86,46 @@ namespace EcosDelOrigen.Santiago.Hilado
         public void TomarLana() => Efecto(sonidoTomarLana);
         public void ColocarLana() => Efecto(sonidoColocarLana != null ? sonidoColocarLana : sonidoBoton, 0.85f);
         public void BotonPerdido() => Efecto(sonidoBotonPerdido, 0.4f);
+        public void BotonAparecer() => Efecto(sonidoBotonAparecer, 0.4f);
         public void TomarTinte() => Efecto(sonidoTomarTinte);
         public void PintarLana() => Efecto(sonidoPintarLana != null ? sonidoPintarLana : sonidoBoton, 0.85f);
 
         public void Acierto()
         {
             // Cada boton aceptado reproduce su clic, igual que en los niveles anteriores.
-            Efecto(sonidoAcierto != null ? sonidoAcierto : sonidoBoton, 0.65f);
+            Efecto(sonidoAcierto != null ? sonidoAcierto : sonidoBoton, 0.4f);
+            if (isActiveAndEnabled && hilando) ReproducirFriccion();
         }
 
         public void IniciarHilado()
         {
             if (!isActiveAndEnabled) return;
             hilando = true;
-            ReproducirFriccion();
         }
 
         private void Update()
         {
-            // Repetir solo el fragmento desde el segundo 1, sin volver al inicio del clip.
-            if (hilando && fuenteFriccion != null && !fuenteFriccion.isPlaying)
-                ReproducirFriccion();
+            if (fuenteFriccion != null && fuenteFriccion.isPlaying && Time.unscaledTime >= finFriccion)
+                fuenteFriccion.Stop();
         }
 
         private void ReproducirFriccion()
         {
             if (fuenteFriccion == null || sonidoFriccion == null || sonidoFriccion.length <= inicioFriccion) return;
+            if (amplificadorFriccion == null)
+            {
+                amplificadorFriccion = fuenteFriccion.GetComponent<HiladoGananciaAudio>();
+                if (amplificadorFriccion == null)
+                {
+                    amplificadorFriccion = fuenteFriccion.gameObject.AddComponent<HiladoGananciaAudio>();
+                    amplificadorFriccion.Ganancia = 1.6f;
+                }
+            }
+            fuenteFriccion.Stop();
             fuenteFriccion.clip = sonidoFriccion;
             fuenteFriccion.time = inicioFriccion;
             fuenteFriccion.Play();
+            finFriccion = Time.unscaledTime + Mathf.Min(duracionFriccionPorPulsacion, sonidoFriccion.length - inicioFriccion);
         }
 
         public void MarcarProgreso(int aciertos)
