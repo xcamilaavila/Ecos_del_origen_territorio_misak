@@ -26,6 +26,10 @@ public class SecuenciaPaneles : MonoBehaviour
     [Header("Escena siguiente al terminar la secuencia")]
     public string nombreEscenaSiguiente = "NombreDeLaEscenaDeTuCompañero";
 
+    // NUEVO: paneles que no avanzan solos, esperan un clic (por ejemplo el pin del mapa)
+    [Header("Paneles que NO avanzan solos (esperan que se haga clic en algo)")]
+    public int[] panelesQueEsperanClic;
+
     private int panelActualIndex = 0;
     private bool escribiendoTexto = false;
     private Coroutine coroutineActual;
@@ -84,6 +88,23 @@ public class SecuenciaPaneles : MonoBehaviour
         return null;
     }
 
+    // NUEVO: revisa si el panel está en la lista de paneles que esperan un clic
+    bool EsperaClic(int index)
+    {
+        if (panelesQueEsperanClic == null) return false;
+        foreach (int i in panelesQueEsperanClic)
+            if (i == index) return true;
+        return false;
+    }
+
+    // NUEVO: lo llama el pin del mapa
+    public void AvanzarDesdePin()
+    {
+        if (coroutineActual != null) StopCoroutine(coroutineActual);
+        escribiendoTexto = false;
+        SiguientePanel();
+    }
+
     IEnumerator EscribirTexto(TextMeshProUGUI textBox)
     {
         string textoCompleto = textBox.text;
@@ -100,12 +121,20 @@ public class SecuenciaPaneles : MonoBehaviour
 
         escribiendoTexto = false;
 
+        // si es el último panel, o uno que espera clic, no avanza solo
+        if (panelActualIndex == paneles.Length - 1 || EsperaClic(panelActualIndex))
+            yield break;
+
         yield return new WaitForSeconds(esperaAntesDeAvanzar);
         SiguientePanel();
     }
 
     IEnumerator EsperarYAvanzar()
     {
+        // si es el último panel, o uno que espera clic, no avanza solo
+        if (panelActualIndex == paneles.Length - 1 || EsperaClic(panelActualIndex))
+            yield break;
+
         yield return new WaitForSeconds(esperaAntesDeAvanzar);
         SiguientePanel();
     }
