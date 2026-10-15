@@ -24,6 +24,7 @@ public class DialogueLine
 public class CinematicManager : MonoBehaviour
 {
     [Header("Paneles generales")]
+    [Tooltip("Opcional. Dejar vacío si la escena no tiene menú")]
     [SerializeField] private GameObject panelMenu;
     [SerializeField] private GameObject panelCinematica;
 
@@ -32,10 +33,12 @@ public class CinematicManager : MonoBehaviour
     [SerializeField] private float duracionFadeFondo = 0.25f;
 
     [Header("UI Usuario")]
+    [Tooltip("Opcional si la escena no usa diálogos del usuario")]
     [SerializeField] private GameObject panelUsuario;
     [SerializeField] private TextMeshProUGUI textoUsuario;
 
     [Header("UI Guía")]
+    [Tooltip("Opcional si la escena no usa diálogos del guía")]
     [SerializeField] private GameObject panelGuia;
     [SerializeField] private TextMeshProUGUI textoGuia;
     [SerializeField] private Image imagenGuia;
@@ -49,6 +52,7 @@ public class CinematicManager : MonoBehaviour
     [SerializeField] private bool guiaPreserveAspect = true;
 
     [Header("Música")]
+    [Tooltip("Opcional. Dejar vacío si no hay música en esta escena")]
     [SerializeField] private AudioSource audioSourceA;
     [SerializeField] private AudioSource audioSourceB;
     [SerializeField] private AudioClip musicaInicial;
@@ -81,13 +85,13 @@ public class CinematicManager : MonoBehaviour
     private AudioSource fuenteInactiva;
     private Coroutine corrutinaCrossfade;
 
-    // ----- API pública (botón Empezar) -----
+    // ----- API pública (botón Empezar o auto-inicio) -----
     public void IniciarCinematica()
     {
-        panelMenu.SetActive(false);
-        panelCinematica.SetActive(true);
-        panelUsuario.SetActive(false);
-        panelGuia.SetActive(false);
+        if (panelMenu != null) panelMenu.SetActive(false);
+        if (panelCinematica != null) panelCinematica.SetActive(true);
+        if (panelUsuario != null) panelUsuario.SetActive(false);
+        if (panelGuia != null) panelGuia.SetActive(false);
 
         IniciarMusica();
 
@@ -120,6 +124,12 @@ public class CinematicManager : MonoBehaviour
     // ----- Avanzar diálogo -----
     void SiguienteDialogo()
     {
+        if (dialogos == null || dialogos.Length == 0)
+        {
+            TerminarCinematica();
+            return;
+        }
+
         indiceActual++;
 
         if (indiceActual >= dialogos.Length)
@@ -151,29 +161,35 @@ public class CinematicManager : MonoBehaviour
         // 3) Bocadillo según hablante
         if (linea.speaker == SpeakerType.Usuario)
         {
-            panelUsuario.SetActive(true);
-            panelGuia.SetActive(false);
+            if (panelUsuario != null) panelUsuario.SetActive(true);
+            if (panelGuia != null) panelGuia.SetActive(false);
 
-            if (tipeoEnUsuario)
-                IniciarTipeo(textoUsuario, linea.text);
-            else
-                textoUsuario.text = linea.text;
+            if (textoUsuario != null)
+            {
+                if (tipeoEnUsuario)
+                    IniciarTipeo(textoUsuario, linea.text);
+                else
+                    textoUsuario.text = linea.text;
+            }
         }
         else // Guia
         {
-            panelUsuario.SetActive(false);
-            panelGuia.SetActive(true);
+            if (panelUsuario != null) panelUsuario.SetActive(false);
+            if (panelGuia != null) panelGuia.SetActive(true);
 
-            if (linea.guiaSprite != null)
+            if (linea.guiaSprite != null && imagenGuia != null)
             {
                 imagenGuia.sprite = linea.guiaSprite;
                 AplicarTamañoGuia();
             }
 
-            if (tipeoEnGuia)
-                IniciarTipeo(textoGuia, linea.text);
-            else
-                textoGuia.text = linea.text;
+            if (textoGuia != null)
+            {
+                if (tipeoEnGuia)
+                    IniciarTipeo(textoGuia, linea.text);
+                else
+                    textoGuia.text = linea.text;
+            }
         }
     }
 
@@ -185,11 +201,9 @@ public class CinematicManager : MonoBehaviour
         Sprite sprite = imagenGuia.sprite;
         float aspectSprite = sprite.rect.width / sprite.rect.height;
 
-        // Altura fija, ancho proporcional
         float alto = guiaAlturaObjetivo;
         float ancho = alto * aspectSprite;
 
-        // Si el ancho supera el máximo, escalamos todo hacia abajo proporcionalmente
         if (ancho > guiaAnchoMaximo)
         {
             ancho = guiaAnchoMaximo;
@@ -206,7 +220,7 @@ public class CinematicManager : MonoBehaviour
     {
         if (audioSourceA == null || audioSourceB == null)
         {
-            Debug.LogWarning("CinematicManager: los AudioSource de música no están asignados.");
+            // No hay música en esta escena: no hacemos nada
             return;
         }
 
@@ -247,6 +261,8 @@ public class CinematicManager : MonoBehaviour
         AudioSource saliente = fuenteActiva;
         AudioSource entrante = fuenteInactiva;
 
+        if (entrante == null) yield break;
+
         entrante.clip = nuevoClip;
         entrante.loop = true;
         entrante.volume = 0f;
@@ -282,6 +298,8 @@ public class CinematicManager : MonoBehaviour
 
     IEnumerator FadeVolumen(AudioSource fuente, float desde, float hasta, float duracion)
     {
+        if (fuente == null) yield break;
+
         float t = 0f;
         fuente.volume = desde;
         while (t < duracion)
@@ -297,6 +315,8 @@ public class CinematicManager : MonoBehaviour
 
     void IniciarTipeo(TextMeshProUGUI tmp, string texto)
     {
+        if (tmp == null) return;
+
         textoActualTMP = tmp;
         tmp.text = texto;
         tmp.ForceMeshUpdate();
@@ -308,6 +328,8 @@ public class CinematicManager : MonoBehaviour
 
     IEnumerator EfectoTipeo(TextMeshProUGUI tmp)
     {
+        if (tmp == null) yield break;
+
         tmp.ForceMeshUpdate();
         int totalCaracteres = tmp.textInfo.characterCount;
 
@@ -402,6 +424,8 @@ public class CinematicManager : MonoBehaviour
     void TerminarCinematica()
     {
         activa = false;
-        SceneManager.LoadScene(nombreEscenaJuego);
+
+        if (!string.IsNullOrEmpty(nombreEscenaJuego))
+            SceneManager.LoadScene(nombreEscenaJuego);
     }
 }
