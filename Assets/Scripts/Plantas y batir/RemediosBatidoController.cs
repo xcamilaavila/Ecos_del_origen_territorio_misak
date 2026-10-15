@@ -47,6 +47,8 @@ namespace EcosDelOrigen.Remedios
         [SerializeField] private GameObject bannerGanaste;
         [SerializeField] private GameObject bannerPerdiste;
         [SerializeField] private Button botonReintentar;
+        [Tooltip("El boton Saltar compartido. Solo se ve mientras el guia habla antes de '¡COMIENZA!'.")]
+        [SerializeField] private Button botonSaltar;
 
         [Header("Reglas del minijuego")]
         [SerializeField, Min(1)] private float duracion = 15f;
@@ -59,6 +61,7 @@ namespace EcosDelOrigen.Remedios
         [SerializeField, Range(0f, 1f)] private float tiempoEntreSacudidas = 0.25f;
 
         [Header("Tiempos de los mensajes")]
+        [Tooltip("Segundos que el guia habla antes de '¡COMIENZA!'. Saltar los acorta.")]
         [SerializeField, Min(0)] private float pausaInstruccion = 3f;
         [SerializeField, Min(0)] private float duracionComienza = 1.5f;
         [SerializeField, Min(0)] private float duracionGanaste = 2.5f;
@@ -66,13 +69,16 @@ namespace EcosDelOrigen.Remedios
 
         [Header("Dialogos editables")]
         [TextArea(2, 6)]
-        [SerializeField] private string instruccion =
+        [SerializeField]
+        private string instruccion =
             "¡Sacude tu dispositivo de lado a lado para revolver el vaso y llenar la barra antes de que se acabe el tiempo!";
         [TextArea(2, 6)]
-        [SerializeField] private string textoPerdiste =
+        [SerializeField]
+        private string textoPerdiste =
             "Vaya, no completaste la misión antes de que se acabara el tiempo. ¡Vuelve a intentarlo!";
         [TextArea(2, 6)]
-        [SerializeField] private string textoGanaste =
+        [SerializeField]
+        private string textoGanaste =
             "¡Muy bien! Revolviste el vaso a tiempo.";
 
         [Header("Modo de prueba")]
@@ -87,16 +93,8 @@ namespace EcosDelOrigen.Remedios
         [SerializeField] private AudioClip sonidoSacudida;
         [SerializeField] private AudioClip sonidoGanar;
         [SerializeField] private AudioClip sonidoPerder;
-
-        [Header("Fragmento del sonido de batido")]
-        [Tooltip("Segundo del clip Sonido Sacudida donde empieza el fragmento.")]
-        [SerializeField, Min(0f)] private float inicioSonidoBatido = 0f;
-        [Tooltip("Segundos que se escuchan por sacudida. No se acumulan sonidos si ya hay un fragmento sonando.")]
-        [SerializeField, Min(0.01f)] private float duracionSonidoBatido = 0.2f;
-
-        // Fuente exclusiva: cortar el batido no interrumpe musica, botones ni victoria.
-        private AudioSource fuenteBatido;
-        private Coroutine corteSonidoBatido;
+        [Tooltip("Segundos maximos que suena el ruido de batir cada vez que se sacude.")]
+        [SerializeField, Range(0.1f, 3f)] private float duracionSonidoBatir = 0.8f;
 
         [Header("Al ganar (opcional, ademas del aviso por codigo)")]
         [SerializeField] private UnityEvent alGanar = new UnityEvent();
@@ -108,6 +106,11 @@ namespace EcosDelOrigen.Remedios
         private Image vasoActual;
         private Image aguaPreparada;
         private Image plantaActual;
+        private float alfaPlanta = 1f;   // opacidad maxima de la flor actual
+        private float alfaVaso = 1f;     // opacidad original del vaso actual
+        private float[] alfaBasePlantas; // opacidad que pusiste en el Inspector a cada flor
+        private Vector3[] escalaBasePlantas;
+        private float[] alfaBaseVasos;
         private Sprite spriteFinal;
         private Action avisoAlGanar;
         private string avisoActual;
@@ -146,6 +149,7 @@ namespace EcosDelOrigen.Remedios
             barraProgreso.maxValue = barraTiempo.maxValue = 1f;
 
             botonReintentar.onClick.AddListener(Reintentar);
+            if (botonSaltar != null) botonSaltar.onClick.AddListener(SaltarAviso);
             OcultarBanners();
             // Los vasos de agua preparada puestos a mano empiezan escondidos.
             if (UsaAguasManuales())
@@ -155,6 +159,7 @@ namespace EcosDelOrigen.Remedios
                     agua.gameObject.SetActive(false);
                 }
 
+            GuardarValoresBase();
             panelBatido.SetActive(false);
             preparado = true;
         }
@@ -174,7 +179,13 @@ namespace EcosDelOrigen.Remedios
         // Lo llama el controlador de la planta cuando ya esta dentro del vaso.
         // flor: imagen de la planta que se ve sobre el vaso y se desvanece (calendula, menta o siempreviva).
         public void Iniciar(int indiceVaso, Sprite aguaFinal, Sprite flor, string aviso, Action alTerminar)
+            => Iniciar(indiceVaso, aguaFinal, flor, aviso, alTerminar, 1f, 1f);
+
+        // opacidad y escala: ajustes de ESTA planta, multiplicados por lo que pusiste en el Inspector.
+        public void Iniciar(int indiceVaso, Sprite aguaFinal, Sprite flor, string aviso, Action alTerminar,
+                            float opacidad, float escala)
         {
+            GuardarValoresBase();
             // Avisa en la Console por que no pudo empezar, en vez de quedarse callado.
             if (!preparado)
             {
@@ -196,6 +207,7 @@ namespace EcosDelOrigen.Remedios
 
             Image vaso = vasos[indiceVaso];
             vasoActual = vaso;
+            alfaVaso = alfaBaseVasos[indiceVaso];
             avisoActual = string.IsNullOrEmpty(aviso) ? instruccion : aviso;
 
             // Solo se ve la flor del vaso elegido.
@@ -205,10 +217,16 @@ namespace EcosDelOrigen.Remedios
                 for (int i = 0; i < plantasEnVaso.Length; i++)
                     if (plantasEnVaso[i] != null) plantasEnVaso[i].gameObject.SetActive(i == indiceVaso);
                 plantaActual = plantasEnVaso[indiceVaso];
-                if (plantaActual != null && flor != null)
+                if (plantaActual != null)
                 {
-                    plantaActual.sprite = flor;
-                    plantaActual.preserveAspect = true;
+                    if (flor != null)
+                    {
+                        plantaActual.sprite = flor;
+                        plantaActual.preserveAspect = true;
+                    }
+                    // Respeta la opacidad y el tamaño del Inspector, ajustados por planta.
+                    alfaPlanta = alfaBasePlantas[indiceVaso] * Mathf.Clamp01(opacidad);
+                    plantaActual.rectTransform.localScale = escalaBasePlantas[indiceVaso] * escala;
                 }
             }
 
@@ -241,8 +259,22 @@ namespace EcosDelOrigen.Remedios
             {
                 MostrarDialogo(true);
                 textoGuia.text = avisoActual;
-                yield return new WaitForSecondsRealtime(pausaInstruccion);
+
+                // Mientras el guia habla, Saltar se puede usar para no esperar.
+                saltoPedido = false;
+                esperandoAviso = true;
+                MostrarSaltar(true);
+                float espera = 0f;
+                while (espera < pausaInstruccion && !saltoPedido)
+                {
+                    espera += Time.unscaledDeltaTime;
+                    yield return null;
+                }
+                esperandoAviso = false;
             }
+
+            // Desde aqui (¡COMIENZA!, minijuego y mensajes) Saltar no se muestra.
+            MostrarSaltar(false);
 
             // Mientras se ve "¡COMIENZA!" se esconden el guia y su dialogo.
             MostrarDialogo(false);
@@ -250,8 +282,8 @@ namespace EcosDelOrigen.Remedios
             yield return new WaitForSecondsRealtime(duracionComienza);
             bannerComienza.SetActive(false);
 
-            textoGuia.text = instruccion;
-            MostrarDialogo(true);
+            // Durante el minijuego no se ve el guia ni su dialogo: solo los vasos, el panel del tiempo y la barra.
+            MostrarDialogo(false);
             ultimoLado = 0;
             gravedadIniciada = false;
             estado = Estado.Jugando;
@@ -301,7 +333,7 @@ namespace EcosDelOrigen.Remedios
         private void ContarSacudida()
         {
             sacudidas++;
-            ReproducirFragmentoBatido();
+            SonarBatir();
         }
 
         // Devuelve -1 (izquierda), 1 (derecha) o 0 (quieto).
@@ -412,13 +444,13 @@ namespace EcosDelOrigen.Remedios
 
         private void Ganar()
         {
-            DetenerSonidoBatido();
             estado = Estado.Terminado;
             barraProgreso.value = 1f;
             MostrarAgua(1f);
             textoGuia.text = textoGanaste;
             MostrarDialogo(false);
             bannerGanaste.SetActive(true);
+            CallarBatir();
             Sonar(sonidoGanar);
             if (secuencia != null) StopCoroutine(secuencia);
             secuencia = StartCoroutine(TerminarVictoria());
@@ -443,12 +475,12 @@ namespace EcosDelOrigen.Remedios
 
         private void Perder()
         {
-            DetenerSonidoBatido();
             estado = Estado.Terminado;
             barraTiempo.value = 0f;
             textoGuia.text = textoPerdiste;
             MostrarDialogo(false);
             bannerPerdiste.SetActive(true);
+            CallarBatir();
             Sonar(sonidoPerder);
         }
 
@@ -481,7 +513,7 @@ namespace EcosDelOrigen.Remedios
             if (plantaActual != null)
             {
                 Color c = plantaActual.color;
-                c.a = 1f - progreso;
+                c.a = alfaPlanta * (1f - progreso);
                 plantaActual.color = c;
             }
             // El vaso sin batir (agua normal) tambien se desvanece, para que al final
@@ -489,7 +521,7 @@ namespace EcosDelOrigen.Remedios
             if (vasoActual != null)
             {
                 Color v = vasoActual.color;
-                v.a = 1f - progreso;
+                v.a = alfaVaso * (1f - progreso);
                 vasoActual.color = v;
             }
         }
@@ -520,6 +552,25 @@ namespace EcosDelOrigen.Remedios
             capa.raycastTarget = false;
             capa.color = new Color(1f, 1f, 1f, 0f);
             return capa;
+        }
+
+        // Guarda (una sola vez) la opacidad y escala que pusiste en el Inspector.
+        private void GuardarValoresBase()
+        {
+            if (alfaBaseVasos != null) return;
+            alfaBaseVasos = new float[vasos.Length];
+            for (int i = 0; i < vasos.Length; i++)
+                alfaBaseVasos[i] = vasos[i] != null ? vasos[i].color.a : 1f;
+
+            int n = plantasEnVaso != null ? plantasEnVaso.Length : 0;
+            alfaBasePlantas = new float[Mathf.Max(n, vasos.Length)];
+            escalaBasePlantas = new Vector3[Mathf.Max(n, vasos.Length)];
+            for (int i = 0; i < alfaBasePlantas.Length; i++)
+            {
+                Image p = i < n ? plantasEnVaso[i] : null;
+                alfaBasePlantas[i] = p != null ? p.color.a : 1f;
+                escalaBasePlantas[i] = p != null ? p.rectTransform.localScale : Vector3.one;
+            }
         }
 
         private bool UsaAguasManuales()
@@ -559,51 +610,61 @@ namespace EcosDelOrigen.Remedios
             bannerPerdiste.SetActive(false);
         }
 
-        private void ReproducirFragmentoBatido()
-        {
-            if (fuenteAudio == null || sonidoSacudida == null || sonidoSacudida.length <= 0f) return;
-            // Las sacudidas siguen contando, pero nunca encolamos ni superponemos audio.
-            if (corteSonidoBatido != null) return;
+        private bool saltoPedido;
+        private bool esperandoAviso;
 
-            if (fuenteBatido == null)
+        private void SaltarAviso()
+        {
+            if (esperandoAviso) saltoPedido = true;
+        }
+
+        private void MostrarSaltar(bool visible)
+        {
+            if (botonSaltar == null) return;
+            botonSaltar.gameObject.SetActive(visible);
+            botonSaltar.interactable = visible;
+        }
+
+        // El ruido de batir va en su propio "parlante" para poder cortarlo cuando termina el juego.
+        private AudioSource fuenteBatir;
+        private Coroutine cortarBatir;
+
+        private void SonarBatir()
+        {
+            if (sonidoSacudida == null) return;
+            if (fuenteBatir == null)
             {
-                var objeto = new GameObject("AudioFragmentoBatido");
-                objeto.transform.SetParent(transform, false);
-                fuenteBatido = objeto.AddComponent<AudioSource>();
-                fuenteBatido.playOnAwake = false;
-                fuenteBatido.loop = false;
-                fuenteBatido.spatialBlend = 0f;
+                fuenteBatir = gameObject.AddComponent<AudioSource>();
+                fuenteBatir.playOnAwake = false;
+                fuenteBatir.loop = false;
+                if (fuenteAudio != null)
+                {
+                    fuenteBatir.volume = fuenteAudio.volume;
+                    fuenteBatir.outputAudioMixerGroup = fuenteAudio.outputAudioMixerGroup;
+                }
             }
-
-            fuenteBatido.outputAudioMixerGroup = fuenteAudio.outputAudioMixerGroup;
-            fuenteBatido.volume = fuenteAudio.volume;
-            fuenteBatido.mute = fuenteAudio.mute;
-            fuenteBatido.clip = sonidoSacudida;
-            float inicio = Mathf.Clamp(inicioSonidoBatido, 0f, Mathf.Max(0f, sonidoSacudida.length - 0.01f));
-            float duracion = Mathf.Min(Mathf.Max(0.01f, duracionSonidoBatido), sonidoSacudida.length - inicio);
-            fuenteBatido.time = inicio;
-            fuenteBatido.Play();
-            corteSonidoBatido = StartCoroutine(CortarFragmento(duracion));
+            // Si ya esta sonando, sigue sonando (no lo reinicia); solo alarga el tiempo.
+            if (!fuenteBatir.isPlaying)
+            {
+                fuenteBatir.clip = sonidoSacudida;
+                fuenteBatir.Play();
+            }
+            if (cortarBatir != null) StopCoroutine(cortarBatir);
+            cortarBatir = StartCoroutine(CortarBatirLuego());
         }
 
-        private IEnumerator CortarFragmento(float duracion)
+        private IEnumerator CortarBatirLuego()
         {
-            // Tiempo real, igual que el cronometro del minijuego.
-            yield return new WaitForSecondsRealtime(duracion);
-            if (fuenteBatido != null) fuenteBatido.Stop();
-            corteSonidoBatido = null;
+            yield return new WaitForSecondsRealtime(duracionSonidoBatir);
+            if (fuenteBatir != null) fuenteBatir.Stop();
+            cortarBatir = null;
         }
 
-        private void DetenerSonidoBatido()
+        private void CallarBatir()
         {
-            if (corteSonidoBatido != null) StopCoroutine(corteSonidoBatido);
-            corteSonidoBatido = null;
-            if (fuenteBatido != null) fuenteBatido.Stop();
-        }
-
-        private void OnDisable()
-        {
-            DetenerSonidoBatido();
+            if (cortarBatir != null) StopCoroutine(cortarBatir);
+            cortarBatir = null;
+            if (fuenteBatir != null) fuenteBatir.Stop();
         }
 
         private void Sonar(AudioClip clip)
@@ -611,9 +672,12 @@ namespace EcosDelOrigen.Remedios
             if (fuenteAudio != null && clip != null) fuenteAudio.PlayOneShot(clip);
         }
 
+        private void OnDisable() => CallarBatir();
+
         private void OnDestroy()
         {
             if (botonReintentar != null) botonReintentar.onClick.RemoveListener(Reintentar);
+            if (botonSaltar != null) botonSaltar.onClick.RemoveListener(SaltarAviso);
         }
     }
 }

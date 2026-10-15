@@ -19,16 +19,27 @@ namespace EcosDelOrigen.Remedios
         [SerializeField] private Sprite vasoVacio;
         [SerializeField] private Sprite vasoConAgua;
 
-        [Header("Sonido al llenar un vaso (opcional)")]
-        [SerializeField] private AudioSource fuenteAudio;
-        [SerializeField] private AudioClip sonidoServirAgua;
-        [Tooltip("Segundo del audio donde comienza el fragmento de servir agua.")]
-        [SerializeField, Min(0f)] private float inicioSonidoAgua = 0f;
-        [Tooltip("Cuantos segundos del audio se reproducen por cada vaso llenado.")]
-        [SerializeField, Min(0.01f)] private float duracionSonidoAgua = 0.5f;
+        [Header("Tamaño del vaso cuando ya tiene agua")]
+        [Tooltip("La imagen del vaso con agua trae espacio arriba para el humo, por eso necesita " +
+                 "un recuadro mas grande para que el vaso se vea del mismo tamaño que el vacio.")]
+        [SerializeField] private bool ajustarTamanoConAgua = true;
+        [Tooltip("Width y Height del vaso cuando tiene agua.")]
+        [SerializeField] private Vector2 tamanoConAgua = new Vector2(190f, 285f);
+        [Tooltip("Cuanto sube (Pos Y) el vaso cuando tiene agua, para que siga apoyado en la mesa.")]
+        [SerializeField] private float subirConAgua = 50f;
 
-        private AudioSource fuenteAgua;
-        private Coroutine corteSonidoAgua;
+        [Header("Sonidos (opcional)")]
+        [Tooltip("Si esta vacio, el script agrega uno solo.")]
+        [SerializeField] private AudioSource fuenteAudio;
+        [Tooltip("Suena cada vez que se llena un vaso (ej. burbujas o agua cayendo).")]
+        [SerializeField] private AudioClip sonidoServir;
+        [Tooltip("Suena cuando los tres vasos ya tienen agua (opcional).")]
+        [SerializeField] private AudioClip sonidoCompletado;
+        [SerializeField, Range(0f, 1f)] private float volumen = 1f;
+        [Tooltip("Segundos maximos que suena cada vez que se sirve agua. Luego se apaga suave.")]
+        [SerializeField, Range(0.2f, 5f)] private float duracionSonido = 1.2f;
+        [Tooltip("Segundos que tarda en bajar el volumen hasta apagarse.")]
+        [SerializeField, Range(0f, 1f)] private float desvanecer = 0.3f;
 
         [Header("Conexion con el siguiente paso")]
         [SerializeField] private UnityEvent alCompletarAgua = new UnityEvent();
@@ -36,6 +47,9 @@ namespace EcosDelOrigen.Remedios
         private int vasosLlenos;
         private bool configurado;
         private bool[] llenados;
+        private Vector2[] tamanoOriginal;
+        private Vector2[] posicionOriginal;
+        private Coroutine sonidoActual;
 
         public bool PuedeServir => isActiveAndEnabled && configurado && !AguaCompletada;
 
@@ -52,6 +66,26 @@ namespace EcosDelOrigen.Remedios
                 Debug.LogError("Remedios: asigna el jarron, el texto, los dos sprites y tres Images de vasos distintos.", this);
                 enabled = false;
                 return;
+            }
+
+            // Prepara el sonido sin que suene solo al empezar.
+            if (fuenteAudio == null && (sonidoServir != null || sonidoCompletado != null))
+                fuenteAudio = gameObject.AddComponent<AudioSource>();
+            if (fuenteAudio != null)
+            {
+                // Solo suena cuando el script lo pide: nunca al empezar ni repitiendose.
+                fuenteAudio.playOnAwake = false;
+                fuenteAudio.loop = false;
+                fuenteAudio.Stop();
+            }
+
+            // Guarda el tamaño y la posicion que pusiste en el Inspector (los del vaso vacio).
+            tamanoOriginal = new Vector2[vasos.Length];
+            posicionOriginal = new Vector2[vasos.Length];
+            for (int i = 0; i < vasos.Length; i++)
+            {
+                tamanoOriginal[i] = vasos[i].rectTransform.sizeDelta;
+                posicionOriginal[i] = vasos[i].rectTransform.anchoredPosition;
             }
 
             // Conserva las referencias del Inspector y prepara el arrastre automaticamente.
@@ -78,10 +112,15 @@ namespace EcosDelOrigen.Remedios
 
             vasosLlenos = 0;
             System.Array.Clear(llenados, 0, llenados.Length);
-            foreach (Image vaso in vasos)
+            for (int i = 0; i < vasos.Length; i++)
             {
-                vaso.sprite = vasoVacio;
-                vaso.preserveAspect = true;
+                vasos[i].sprite = vasoVacio;
+                vasos[i].preserveAspect = true;
+                // Vuelve al tamaño y posicion del vaso vacio.
+                vasos[i].rectTransform.sizeDelta = tamanoOriginal[i];
+                vasos[i].rectTransform.anchoredPosition = posicionOriginal[i];
+                // Vaso vacio = sin humo.
+                ActivarHumo(vasos[i], false);
             }
 
             botonJarron.interactable = true;
@@ -104,10 +143,19 @@ namespace EcosDelOrigen.Remedios
 
             llenados[indice] = true;
             vaso.sprite = vasoConAgua;
-            vasosLlenos++;
 
-            // Suena solo al aceptar el agua en un vaso vacio, no al iniciar el arrastre.
-            ReproducirFragmentoAgua();
+            // Agranda el recuadro para que el vaso con agua se vea igual que el vacio.
+            if (ajustarTamanoConAgua)
+            {
+                vaso.rectTransform.sizeDelta = tamanoConAgua;
+                vaso.rectTransform.anchoredPosition = posicionOriginal[indice] + new Vector2(0f, subirConAgua);
+            }
+
+            // Ahora que tiene agua caliente, sale el humo animado (si el vaso tiene RemediosHumo).
+            ActivarHumo(vaso, true);
+
+            vasosLlenos++;
+            SonarCorto(sonidoServir);
 
             if (!AguaCompletada)
             {
@@ -116,57 +164,59 @@ namespace EcosDelOrigen.Remedios
             }
 
             botonJarron.interactable = false;
+            Sonar(sonidoCompletado);
             textoGuia.text = "¡Perfecto! Los tres vasos tienen agua. Ahora prepararemos las plantas.";
 
             // Mas adelante conectaremos aqui la seleccion de la primera planta.
             alCompletarAgua.Invoke();
         }
 
-        private void ReproducirFragmentoAgua()
+        private static void ActivarHumo(Image vaso, bool activo)
         {
-            if (fuenteAudio == null || sonidoServirAgua == null || sonidoServirAgua.length <= 0f) return;
+            var humo = vaso.GetComponent<RemediosHumo>();
+            if (humo != null) humo.enabled = activo;
+        }
 
-            // Cada vaso reinicia el fragmento, sin acumular reproducciones.
-            DetenerSonidoAgua();
-            if (fuenteAgua == null)
+        private void Sonar(AudioClip clip)
+        {
+            if (fuenteAudio != null && clip != null) fuenteAudio.PlayOneShot(clip, volumen);
+        }
+
+        // Suena solo un momento y se apaga suave. Si se llena otro vaso, vuelve a empezar.
+        private void SonarCorto(AudioClip clip)
+        {
+            if (fuenteAudio == null || clip == null) return;
+            if (sonidoActual != null) StopCoroutine(sonidoActual);
+            fuenteAudio.Stop();
+            fuenteAudio.clip = clip;
+            fuenteAudio.loop = false;
+            fuenteAudio.volume = volumen;
+            fuenteAudio.Play();
+            sonidoActual = StartCoroutine(ApagarSonido());
+        }
+
+        private IEnumerator ApagarSonido()
+        {
+            float espera = Mathf.Max(0f, duracionSonido - desvanecer);
+            yield return new WaitForSecondsRealtime(espera);
+            float t = 0f;
+            while (t < desvanecer)
             {
-                var objeto = new GameObject("AudioFragmentoAgua");
-                objeto.transform.SetParent(transform, false);
-                fuenteAgua = objeto.AddComponent<AudioSource>();
-                fuenteAgua.playOnAwake = false;
-                fuenteAgua.loop = false;
-                fuenteAgua.spatialBlend = 0f;
+                t += Time.unscaledDeltaTime;
+                fuenteAudio.volume = Mathf.Lerp(volumen, 0f, t / desvanecer);
+                yield return null;
             }
-
-            // Fuente independiente para no cortar los botones ni otros efectos.
-            fuenteAgua.outputAudioMixerGroup = fuenteAudio.outputAudioMixerGroup;
-            fuenteAgua.volume = fuenteAudio.volume;
-            fuenteAgua.mute = fuenteAudio.mute;
-            fuenteAgua.clip = sonidoServirAgua;
-            float inicio = Mathf.Clamp(inicioSonidoAgua, 0f, Mathf.Max(0f, sonidoServirAgua.length - 0.01f));
-            float duracion = Mathf.Min(Mathf.Max(0.01f, duracionSonidoAgua), sonidoServirAgua.length - inicio);
-            fuenteAgua.time = inicio;
-            fuenteAgua.Play();
-            corteSonidoAgua = StartCoroutine(CortarFragmentoAgua(duracion));
-        }
-
-        private IEnumerator CortarFragmentoAgua(float duracion)
-        {
-            yield return new WaitForSecondsRealtime(duracion);
-            if (fuenteAgua != null) fuenteAgua.Stop();
-            corteSonidoAgua = null;
-        }
-
-        private void DetenerSonidoAgua()
-        {
-            if (corteSonidoAgua != null) StopCoroutine(corteSonidoAgua);
-            corteSonidoAgua = null;
-            if (fuenteAgua != null) fuenteAgua.Stop();
+            fuenteAudio.Stop();
+            fuenteAudio.volume = volumen;
+            sonidoActual = null;
         }
 
         private void OnDisable()
         {
-            DetenerSonidoAgua();
+            // Si se cambia de panel, el sonido no sigue sonando.
+            if (sonidoActual != null) StopCoroutine(sonidoActual);
+            sonidoActual = null;
+            if (fuenteAudio != null) fuenteAudio.Stop();
         }
 
         private bool ValidarReferencias()
@@ -184,6 +234,5 @@ namespace EcosDelOrigen.Remedios
 
             return true;
         }
-
     }
 }

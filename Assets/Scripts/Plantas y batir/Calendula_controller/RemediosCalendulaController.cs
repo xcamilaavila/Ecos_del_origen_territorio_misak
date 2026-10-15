@@ -23,6 +23,10 @@ namespace EcosDelOrigen.Remedios
             public Sprite flor;
             [Tooltip("Imagen del vaso con el agua de esta planta ya preparada.")]
             public Sprite agua;
+            [Tooltip("Opacidad de la planta dentro del vaso (1 = la que pusiste en el Inspector, 0.5 = la mitad).")]
+            [Range(0f, 1f)] public float opacidad = 1f;
+            [Tooltip("Tamaño de la planta dentro del vaso (1 = el del Inspector, 0.8 = mas pequeña).")]
+            [Range(0.3f, 2f)] public float escala = 1f;
             [TextArea(2, 6)]
             public string instruccion =
                 "¡Ahora sigue la menta! Mantén presionada la bolsa, arrastra la menta y suéltala sobre un vaso libre.";
@@ -61,6 +65,10 @@ namespace EcosDelOrigen.Remedios
         [SerializeField] private Sprite spriteCalendula;
         [Tooltip("Imagen del vaso con el agua de calendula lista. Aparece poco a poco al sacudir.")]
         [SerializeField] private Sprite spriteAguaCalendula;
+        [Tooltip("Opacidad de la calendula dentro del vaso (1 = la del Inspector).")]
+        [SerializeField, Range(0f, 1f)] private float opacidadCalendula = 1f;
+        [Tooltip("Tamaño de la calendula dentro del vaso (1 = el del Inspector).")]
+        [SerializeField, Range(0.3f, 2f)] private float escalaCalendula = 1f;
         [TextArea(2, 6)]
         [SerializeField]
         private string instruccion =
@@ -82,16 +90,18 @@ namespace EcosDelOrigen.Remedios
         [Header("Plantas 2 y 3: menta y siempreviva (en orden)")]
         [SerializeField] private Planta[] siguientesPlantas = new Planta[0];
 
+        [Header("Sonido al poner la planta (opcional)")]
+        [Tooltip("Suena cuando el jugador suelta la planta dentro de un vaso libre.")]
+        [SerializeField] private AudioClip sonidoPonerPlanta;
+        [Tooltip("Si esta vacio, el script agrega uno solo.")]
+        [SerializeField] private AudioSource fuenteAudio;
+        [SerializeField, Range(0f, 1f)] private float volumenPonerPlanta = 1f;
+        [Tooltip("Segundos maximos que suena (por si el audio es largo).")]
+        [SerializeField, Range(0.1f, 3f)] private float duracionPonerPlanta = 1f;
+
         [Header("Batido (sacudir el celular)")]
         [Tooltip("Si esta vacio, cada planta pasa directo a la siguiente sin minijuego.")]
         [SerializeField] private RemediosBatidoController batido;
-
-        [Header("Paneles posteriores a las tres plantas (opcional)")]
-        [SerializeField] private RemediosCierreController cierre;
-
-        [Header("Sonido al colocar una planta (opcional)")]
-        [SerializeField] private AudioSource fuenteAudio;
-        [SerializeField] private AudioClip sonidoColocarPlanta;
 
         [Header("Dialogos generales")]
         [TextArea(2, 6)]
@@ -114,6 +124,8 @@ namespace EcosDelOrigen.Remedios
 
         [Header("Al terminar las 3 plantas (opcional, ej. mostrar el trofeo)")]
         [SerializeField] private UnityEvent alTerminarTodo = new UnityEvent();
+        [Tooltip("ControladorCierre: muestra Momento6 y Momento7 despues del mensaje final.")]
+        [SerializeField] private RemediosCierreController cierre;
 
         private enum Estado { EsperandoAgua, AguaLista, Seleccion, PlantaTomada, Resultado, Final }
         private Estado estado;
@@ -134,6 +146,8 @@ namespace EcosDelOrigen.Remedios
         private Sprite[] aguaDeVaso;
 
         private Planta Actual => plantas[plantaActual];
+        private float[] alfaBaseVaso4;
+        private Vector3[] escalaBaseVaso4;
 
         public bool PuedeTomarPlanta => preparada && isActiveAndEnabled &&
             panelSeleccion.activeInHierarchy && estado == Estado.Seleccion;
@@ -157,6 +171,8 @@ namespace EcosDelOrigen.Remedios
                 nombre = "caléndula",
                 flor = spriteCalendula,
                 agua = spriteAguaCalendula,
+                opacidad = opacidadCalendula,
+                escala = escalaCalendula,
                 instruccion = instruccion,
                 confirmacion = confirmacion,
                 explicacion = explicacion,
@@ -184,6 +200,15 @@ namespace EcosDelOrigen.Remedios
             plantaSeleccionada.preserveAspect = true;
             plantaSeleccionada.raycastTarget = false;
             plantaSeleccionada.gameObject.SetActive(false);
+
+            // Guarda la opacidad y el tamaño que pusiste en el Inspector a las flores de Momento4.
+            alfaBaseVaso4 = new float[plantasSobreVaso.Length];
+            escalaBaseVaso4 = new Vector3[plantasSobreVaso.Length];
+            for (int i = 0; i < plantasSobreVaso.Length; i++)
+            {
+                alfaBaseVaso4[i] = plantasSobreVaso[i].color.a;
+                escalaBaseVaso4[i] = plantasSobreVaso[i].rectTransform.localScale;
+            }
 
             foreach (Image planta in plantasSobreVaso)
             {
@@ -268,6 +293,7 @@ namespace EcosDelOrigen.Remedios
 
         private void Saltar()
         {
+            if (cierreIniciado) return;
             if (!preparada || estado == Estado.EsperandoAgua ||
                 !botonSaltar.isActiveAndEnabled || !botonSaltar.interactable) return;
             if (estado == Estado.AguaLista)
@@ -282,13 +308,6 @@ namespace EcosDelOrigen.Remedios
                 return;
             }
             // 2do clic mientras el guia espera que leas: pasa al siguiente dialogo.
-            if (estado == Estado.Final)
-            {
-                // Permite reintentar la conexion sin ocultar el unico boton disponible.
-                if (!IniciarCierre())
-                    Debug.LogError("Remedios: no se pudo abrir el cierre. Asigna Cierre en ControladorCalendula y revisa las referencias y el estado activo de ControladorCierre.", this);
-                return;
-            }
             if (esperandoLectura)
             {
                 saltoPedido = true;
@@ -333,10 +352,8 @@ namespace EcosDelOrigen.Remedios
             }
 
             vasoElegido = indice;
+            SonarPonerPlanta();
             estado = Estado.Resultado;
-            // Solo suena al aceptar la planta en un vaso libre, una vez por entrega.
-            if (fuenteAudio != null && sonidoColocarPlanta != null)
-                fuenteAudio.PlayOneShot(sonidoColocarPlanta);
             plantaSeleccionada.gameObject.SetActive(false);
             panelSeleccion.SetActive(false);
             panelResultado.SetActive(true);
@@ -346,6 +363,10 @@ namespace EcosDelOrigen.Remedios
             for (int i = 0; i < plantasSobreVaso.Length; i++)
             {
                 plantasSobreVaso[i].sprite = Actual.flor;
+                Color c = plantasSobreVaso[i].color;
+                c.a = alfaBaseVaso4[i] * Actual.opacidad;
+                plantasSobreVaso[i].color = c;
+                plantasSobreVaso[i].rectTransform.localScale = escalaBaseVaso4[i] * Actual.escala;
                 plantasSobreVaso[i].gameObject.SetActive(i == indice);
             }
 
@@ -379,7 +400,8 @@ namespace EcosDelOrigen.Remedios
 
             // Cambia al acercamiento usando el MISMO numero de vaso que eligio el jugador.
             panelResultado.SetActive(false);
-            batido.Iniciar(vasoElegido, Actual.agua, Actual.flor, Actual.avisoBatido, BatidoTerminado);
+            batido.Iniciar(vasoElegido, Actual.agua, Actual.flor, Actual.avisoBatido, BatidoTerminado,
+                Actual.opacidad, Actual.escala);
         }
 
         private void BatidoTerminado()
@@ -412,27 +434,35 @@ namespace EcosDelOrigen.Remedios
             estado = Estado.Final;
             if (batido != null) batido.Ocultar();
             panelSeleccion.SetActive(false);
-            // Entrega el boton compartido al cierre solo si esta configurado.
-            if (IniciarCierre())
-            {
-                alTerminarTodo.Invoke();
-                return;
-            }
             panelResultado.SetActive(true);
             MostrarVasosListos();
             foreach (Image planta in plantasSobreVaso) planta.gameObject.SetActive(false);
             MostrarDialogo(textoResultado, mensajeFinal);
             alTerminarTodo.Invoke();
+
+            if (secuencia != null) StopCoroutine(secuencia);
+            secuencia = StartCoroutine(PasarAlCierre());
         }
 
-        private bool IniciarCierre()
+        private bool cierreIniciado;
+
+        // Deja leer el mensaje final (o Saltar) y luego le pasa el control al cierre (Momento6 y 7).
+        private IEnumerator PasarAlCierre()
         {
-            if (cierre == null || !cierre.Iniciar()) return false;
-            StopAllCoroutines();
-            botonSaltar.onClick.RemoveListener(Saltar);
-            panelAgua.SetActive(false);
+            yield return EsperarLectura();
+            secuencia = null;
+            if (cierre == null)
+            {
+                Debug.LogWarning("Remedios plantas: asigna ControladorCierre en el campo Cierre para pasar a Momento6.", this);
+                yield break;
+            }
+            // Este controlador suelta el boton Saltar para que lo use el cierre.
+            cierreIniciado = true;
+            if (escritura != null) StopCoroutine(escritura);
+            OcultarSaltar();
             panelResultado.SetActive(false);
-            return true;
+            if (!cierre.Iniciar())
+                Debug.LogError("Remedios plantas: el cierre no pudo iniciar. Revisa que ControladorCierre este activo y sin errores rojos.", this);
         }
 
         // En Momento3 y Momento4, los vasos ya preparados muestran su agua de color.
@@ -519,6 +549,32 @@ namespace EcosDelOrigen.Remedios
             escritura = null;
             textoActual.maxVisibleCharacters = int.MaxValue;
             escribiendo = false;
+        }
+
+        private Coroutine cortarSonido;
+
+        private void SonarPonerPlanta()
+        {
+            if (sonidoPonerPlanta == null) return;
+            if (fuenteAudio == null)
+            {
+                fuenteAudio = gameObject.AddComponent<AudioSource>();
+                fuenteAudio.playOnAwake = false;
+            }
+            fuenteAudio.loop = false;
+            fuenteAudio.Stop();
+            fuenteAudio.clip = sonidoPonerPlanta;
+            fuenteAudio.volume = volumenPonerPlanta;
+            fuenteAudio.Play();
+            if (cortarSonido != null) StopCoroutine(cortarSonido);
+            cortarSonido = StartCoroutine(CortarSonido());
+        }
+
+        private IEnumerator CortarSonido()
+        {
+            yield return new WaitForSecondsRealtime(duracionPonerPlanta);
+            if (fuenteAudio != null) fuenteAudio.Stop();
+            cortarSonido = null;
         }
 
         private bool Validar()
