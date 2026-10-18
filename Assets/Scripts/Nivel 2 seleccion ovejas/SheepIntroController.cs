@@ -1,6 +1,7 @@
 using System.Collections;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class SheepIntroController : MonoBehaviour
 {
@@ -10,6 +11,14 @@ public class SheepIntroController : MonoBehaviour
 
     [SerializeField]
     private TMP_Text dialogueText;
+
+
+    [Header("BOTON SALTAR")]
+    [SerializeField]
+    private Button skipButton;
+
+    [SerializeField]
+    private SheepAudioManager audioManager;
 
 
     [Header("MANO")]
@@ -58,6 +67,18 @@ public class SheepIntroController : MonoBehaviour
 
 
     private Coroutine handPulseCoroutine;
+    private Coroutine demoCoroutine;
+
+    private bool introActive;
+    private bool isTyping;
+
+    // Se activa cuando el usuario quiere
+    // completar inmediatamente el texto.
+    private bool completeTypingRequested;
+
+    // Se activa cuando el usuario quiere
+    // pasar al siguiente diálogo / terminar intro.
+    private bool advanceRequested;
 
 
     private const string Dialogue1 =
@@ -68,10 +89,27 @@ public class SheepIntroController : MonoBehaviour
         "Después de seleccionar la opis'a (ovejas), lleva la oveja seleccionada a la bolsa, para subir el contador";
 
 
+    // =====================================================
+    // INTRODUCCION COMPLETA
+    // =====================================================
+
     public IEnumerator PlayIntro()
     {
+        introActive = true;
+
+        completeTypingRequested = false;
+        advanceRequested = false;
+
+
         if (introGroup != null)
             introGroup.SetActive(true);
+
+
+        if (skipButton != null)
+        {
+            skipButton.gameObject.SetActive(true);
+            skipButton.interactable = true;
+        }
 
 
         if (tableAndBag != null)
@@ -97,6 +135,8 @@ public class SheepIntroController : MonoBehaviour
 
         dialogueText.text = "";
 
+        advanceRequested = false;
+
 
         yield return StartCoroutine(
             TypeText(
@@ -105,25 +145,17 @@ public class SheepIntroController : MonoBehaviour
         );
 
 
-        yield return
-            new WaitForSecondsRealtime(
+        // El texto queda visible el tiempo configurado.
+        // Si se pulsa Saltar otra vez,
+        // esta espera termina inmediatamente.
+        yield return StartCoroutine(
+            WaitForAdvanceOrTimeout(
                 dialogueHoldDuration
-            );
+            )
+        );
 
 
-        // Detener mano
-        if (handPulseCoroutine != null)
-        {
-            StopCoroutine(
-                handPulseCoroutine
-            );
-
-            handPulseCoroutine = null;
-        }
-
-
-        if (handObject != null)
-            handObject.SetActive(false);
+        StopHandPulse();
 
 
         // =================================================
@@ -136,8 +168,7 @@ public class SheepIntroController : MonoBehaviour
 
         dialogueText.text = "";
 
-
-        Coroutine demoCoroutine = null;
+        advanceRequested = false;
 
 
         if (demoSheep != null &&
@@ -157,29 +188,163 @@ public class SheepIntroController : MonoBehaviour
         );
 
 
-        // Si la demostración todavía
-        // no ha terminado, esperamos.
-        if (demoCoroutine != null)
+        // Si la demostración de la oveja todavía
+        // está ocurriendo, esperamos.
+        // Pero otra pulsación de Saltar puede
+        // terminar la introducción inmediatamente.
+        while (demoCoroutine != null &&
+               !advanceRequested)
         {
-            yield return demoCoroutine;
+            yield return null;
         }
 
 
-        yield return
-            new WaitForSecondsRealtime(
-                dialogueHoldDuration
+        if (advanceRequested)
+        {
+            StopDemoCoroutine();
+
+            advanceRequested = false;
+        }
+        else
+        {
+            // El segundo texto queda visible
+            // durante los segundos configurados.
+            yield return StartCoroutine(
+                WaitForAdvanceOrTimeout(
+                    dialogueHoldDuration
+                )
             );
+        }
+
+
+        StopDemoCoroutine();
+
+
+        // =================================================
+        // FIN INTRO
+        // =================================================
+
+        introActive = false;
+
+
+        if (skipButton != null)
+        {
+            skipButton.interactable = false;
+            skipButton.gameObject.SetActive(false);
+        }
     }
 
 
+    // =====================================================
+    // BOTON SALTAR
+    // =====================================================
+
+    public void OnSkipPressed()
+    {
+        if (!introActive)
+            return;
+
+
+        // Sonido de botón
+        if (audioManager != null)
+        {
+            audioManager
+                .PlaySkipButtonSound();
+        }
+
+
+        // ---------------------------------------------
+        // SI EL TEXTO TODAVIA SE ESTA ESCRIBIENDO
+        // ---------------------------------------------
+
+        if (isTyping)
+        {
+            // Primera pulsación:
+            // completar inmediatamente el texto.
+            if (!completeTypingRequested)
+            {
+                completeTypingRequested = true;
+            }
+
+            // Si pulsa dos veces muy rápido,
+            // la segunda pulsación también
+            // solicita avanzar.
+            else
+            {
+                advanceRequested = true;
+            }
+
+            return;
+        }
+
+
+        // ---------------------------------------------
+        // SI EL TEXTO YA ESTA COMPLETO
+        // ---------------------------------------------
+
+        // La pulsación significa:
+        // pasar al siguiente diálogo,
+        // o terminar la introducción.
+        advanceRequested = true;
+    }
+
+
+    // =====================================================
+    // ESPERA DESPUES DEL DIALOGO
+    // =====================================================
+
+    private IEnumerator WaitForAdvanceOrTimeout(
+        float duration)
+    {
+        float elapsed = 0f;
+
+
+        while (elapsed < duration &&
+               !advanceRequested)
+        {
+            elapsed +=
+                Time.unscaledDeltaTime;
+
+
+            yield return null;
+        }
+
+
+        // Consumimos la solicitud.
+        advanceRequested = false;
+    }
+
+
+    // =====================================================
+    // OCULTAR INTRO
+    // =====================================================
+
     public void HideIntro()
     {
+        introActive = false;
+
+        completeTypingRequested = false;
+        advanceRequested = false;
+
+
+        StopHandPulse();
+
+        StopDemoCoroutine();
+
+
         if (introGroup != null)
             introGroup.SetActive(false);
 
 
         if (handObject != null)
             handObject.SetActive(false);
+
+
+        if (skipButton != null)
+        {
+            skipButton.interactable = false;
+            skipButton.gameObject.SetActive(false);
+        }
     }
 
 
@@ -190,6 +355,11 @@ public class SheepIntroController : MonoBehaviour
     private IEnumerator TypeText(
         string completeText)
     {
+        isTyping = true;
+
+        completeTypingRequested = false;
+
+
         dialogueText.text =
             completeText;
 
@@ -198,7 +368,8 @@ public class SheepIntroController : MonoBehaviour
             .maxVisibleCharacters = 0;
 
 
-        dialogueText.ForceMeshUpdate();
+        dialogueText
+            .ForceMeshUpdate();
 
 
         int characters =
@@ -211,25 +382,71 @@ public class SheepIntroController : MonoBehaviour
              i <= characters;
              i++)
         {
+            // -----------------------------------------
+            // SALTAR ESCRITURA
+            // -----------------------------------------
+
+            if (completeTypingRequested)
+            {
+                dialogueText
+                    .maxVisibleCharacters =
+                    int.MaxValue;
+
+                break;
+            }
+
+
             dialogueText
                 .maxVisibleCharacters = i;
 
 
-            yield return
-                new WaitForSecondsRealtime(
-                    secondsPerCharacter
-                );
+            // Esperar entre caracteres,
+            // pero comprobar cada frame si
+            // el usuario pulsó Saltar.
+            float elapsed = 0f;
+
+
+            while (elapsed <
+                   secondsPerCharacter)
+            {
+                if (completeTypingRequested)
+                {
+                    dialogueText
+                        .maxVisibleCharacters =
+                        int.MaxValue;
+
+                    isTyping = false;
+
+                    completeTypingRequested =
+                        false;
+
+                    yield break;
+                }
+
+
+                elapsed +=
+                    Time.unscaledDeltaTime;
+
+
+                yield return null;
+            }
         }
 
 
         dialogueText
             .maxVisibleCharacters =
             int.MaxValue;
+
+
+        isTyping = false;
+
+        completeTypingRequested =
+            false;
     }
 
 
     // =====================================================
-    // PULSO MANO
+    // MANO
     // =====================================================
 
     private IEnumerator PulseHand()
@@ -270,8 +487,25 @@ public class SheepIntroController : MonoBehaviour
     }
 
 
+    private void StopHandPulse()
+    {
+        if (handPulseCoroutine != null)
+        {
+            StopCoroutine(
+                handPulseCoroutine
+            );
+
+            handPulseCoroutine = null;
+        }
+
+
+        if (handObject != null)
+            handObject.SetActive(false);
+    }
+
+
     // =====================================================
-    // DEMOSTRACION DE OVEJA
+    // DEMOSTRACION OVEJA
     // =====================================================
 
     private IEnumerator DemoSheepMovement()
@@ -279,6 +513,7 @@ public class SheepIntroController : MonoBehaviour
         demoSheep.SetGameplayEnabled(
             false
         );
+
 
         demoSheep.SetIdleSprite();
 
@@ -324,11 +559,13 @@ public class SheepIntroController : MonoBehaviour
         }
 
 
-        sheepRect.position =
-            end;
+        sheepRect.position = end;
 
 
-        // Desvanecer
+        // -----------------------------------------
+        // DESVANECER
+        // -----------------------------------------
+
         elapsed = 0f;
 
 
@@ -360,5 +597,31 @@ public class SheepIntroController : MonoBehaviour
 
 
         demoSheep.SetAlpha(0f);
+
+
+        demoCoroutine = null;
+    }
+
+
+    private void StopDemoCoroutine()
+    {
+        if (demoCoroutine != null)
+        {
+            StopCoroutine(
+                demoCoroutine
+            );
+
+            demoCoroutine = null;
+
+
+            // Si se salta la demostración,
+            // ocultamos esa oveja hasta que
+            // SheepGameManager reinicie las ovejas
+            // detrás del PanelComienza.
+            if (demoSheep != null)
+            {
+                demoSheep.SetAlpha(0f);
+            }
+        }
     }
 }

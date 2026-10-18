@@ -195,6 +195,85 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 21551448}
   m_CullTransparentMesh: 1
+--- !u!1 &64779476
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 64779477}
+  - component: {fileID: 64779479}
+  - component: {fileID: 64779478}
+  m_Layer: 5
+  m_Name: Text (Legacy)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &64779477
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 64779476}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 681108103}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &64779478
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 64779476}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_FontData:
+    m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+    m_FontSize: 25
+    m_FontStyle: 0
+    m_BestFit: 0
+    m_MinSize: 0
+    m_MaxSize: 54
+    m_Alignment: 4
+    m_AlignByGeometry: 0
+    m_RichText: 1
+    m_HorizontalOverflow: 0
+    m_VerticalOverflow: 0
+    m_LineSpacing: 1
+  m_Text: 'Saltar '
+--- !u!222 &64779479
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 64779476}
+  m_CullTransparentMesh: 1
 --- !u!1 &68361001
 GameObject:
   m_ObjectHideFlags: 0
@@ -329,7 +408,7 @@ MonoBehaviour:
   idleSprite: {fileID: 21300000, guid: c9c4a26e990073f49971688994a5d222, type: 3}
   walkSpriteA: {fileID: 21300000, guid: c11aca2d42942d0408861a5e595697d3, type: 3}
   walkSpriteB: {fileID: 21300000, guid: 193a27c02232647458d98c3e03f362f3, type: 3}
-  moveSpeed: 80
+  moveSpeed: 140
   minimumSeparation: 90
   targetReachDistance: 15
   walkFrameInterval: 1
@@ -687,7 +766,7 @@ MonoBehaviour:
   idleSprite: {fileID: 21300000, guid: d44927d6b106bd241b39fd83008536dc, type: 3}
   walkSpriteA: {fileID: 21300000, guid: a7627001ca72d404394cc964e5b92d39, type: 3}
   walkSpriteB: {fileID: 21300000, guid: 3119550d77843fe4cafb5f79cd6afad4, type: 3}
-  moveSpeed: 80
+  moveSpeed: 140
   minimumSeparation: 90
   targetReachDistance: 15
   walkFrameInterval: 1
@@ -777,8 +856,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 578, y: -448.08398}
-  m_SizeDelta: {x: 366.40576, y: 639.72656}
+  m_AnchoredPosition: {x: 578, y: -448.084}
+  m_SizeDelta: {x: 366.4058, y: 639.726}
   m_Pivot: {x: 0, y: 0}
 --- !u!114 &273075781
 MonoBehaviour:
@@ -1652,6 +1731,139 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 647443770}
   m_CullTransparentMesh: 1
+--- !u!1 &681108102
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 681108103}
+  - component: {fileID: 681108106}
+  - component: {fileID: 681108105}
+  - component: {fileID: 681108104}
+  m_Layer: 5
+  m_Name: Saltar
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &681108103
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 681108102}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1.9605999, y: 1.9605999, z: 1.9605999}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 64779477}
+  m_Father: {fileID: 1869909194}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 740, y: -387}
+  m_SizeDelta: {x: 160, y: 47.4997}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &681108104
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 681108102}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
+  m_Navigation:
+    m_Mode: 3
+    m_WrapAround: 0
+    m_SelectOnUp: {fileID: 0}
+    m_SelectOnDown: {fileID: 0}
+    m_SelectOnLeft: {fileID: 0}
+    m_SelectOnRight: {fileID: 0}
+  m_Transition: 1
+  m_Colors:
+    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
+    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
+    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
+    m_ColorMultiplier: 1
+    m_FadeDuration: 0.1
+  m_SpriteState:
+    m_HighlightedSprite: {fileID: 0}
+    m_PressedSprite: {fileID: 0}
+    m_SelectedSprite: {fileID: 0}
+    m_DisabledSprite: {fileID: 0}
+  m_AnimationTriggers:
+    m_NormalTrigger: Normal
+    m_HighlightedTrigger: Highlighted
+    m_PressedTrigger: Pressed
+    m_SelectedTrigger: Selected
+    m_DisabledTrigger: Disabled
+  m_Interactable: 1
+  m_TargetGraphic: {fileID: 681108105}
+  m_OnClick:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1626818149}
+        m_TargetAssemblyTypeName: SheepIntroController, Assembly-CSharp
+        m_MethodName: OnSkipPressed
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+--- !u!114 &681108105
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 681108102}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 8121257127656082852, guid: 5a1911f67e28d4343a9439ed5ba50246, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &681108106
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 681108102}
+  m_CullTransparentMesh: 1
 --- !u!1 &736794946
 GameObject:
   m_ObjectHideFlags: 0
@@ -1757,7 +1969,7 @@ MonoBehaviour:
   idleSprite: {fileID: 21300000, guid: c9c4a26e990073f49971688994a5d222, type: 3}
   walkSpriteA: {fileID: 21300000, guid: c11aca2d42942d0408861a5e595697d3, type: 3}
   walkSpriteB: {fileID: 21300000, guid: 193a27c02232647458d98c3e03f362f3, type: 3}
-  moveSpeed: 80
+  moveSpeed: 140
   minimumSeparation: 90
   targetReachDistance: 15
   walkFrameInterval: 1
@@ -1818,7 +2030,7 @@ MonoBehaviour:
   idleSprite: {fileID: 21300000, guid: c9c4a26e990073f49971688994a5d222, type: 3}
   walkSpriteA: {fileID: 21300000, guid: c11aca2d42942d0408861a5e595697d3, type: 3}
   walkSpriteB: {fileID: 21300000, guid: 193a27c02232647458d98c3e03f362f3, type: 3}
-  moveSpeed: 80
+  moveSpeed: 140
   minimumSeparation: 90
   targetReachDistance: 15
   walkFrameInterval: 1
@@ -3259,7 +3471,7 @@ MonoBehaviour:
   idleSprite: {fileID: 21300000, guid: d44927d6b106bd241b39fd83008536dc, type: 3}
   walkSpriteA: {fileID: 21300000, guid: a7627001ca72d404394cc964e5b92d39, type: 3}
   walkSpriteB: {fileID: 21300000, guid: 3119550d77843fe4cafb5f79cd6afad4, type: 3}
-  moveSpeed: 80
+  moveSpeed: 140
   minimumSeparation: 90
   targetReachDistance: 15
   walkFrameInterval: 1
@@ -3679,7 +3891,7 @@ MonoBehaviour:
   idleSprite: {fileID: 21300000, guid: c9c4a26e990073f49971688994a5d222, type: 3}
   walkSpriteA: {fileID: 21300000, guid: c11aca2d42942d0408861a5e595697d3, type: 3}
   walkSpriteB: {fileID: 21300000, guid: 193a27c02232647458d98c3e03f362f3, type: 3}
-  moveSpeed: 80
+  moveSpeed: 140
   minimumSeparation: 90
   targetReachDistance: 15
   walkFrameInterval: 1
@@ -3785,6 +3997,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SheepIntroController
   introGroup: {fileID: 1869909193}
   dialogueText: {fileID: 1295213597}
+  skipButton: {fileID: 681108104}
+  audioManager: {fileID: 1734571029}
   handObject: {fileID: 1138505312}
   handRect: {fileID: 1138505313}
   handPulseAmount: 0.12
@@ -3851,7 +4065,7 @@ MonoBehaviour:
   idleSprite: {fileID: 21300000, guid: d44927d6b106bd241b39fd83008536dc, type: 3}
   walkSpriteA: {fileID: 21300000, guid: a7627001ca72d404394cc964e5b92d39, type: 3}
   walkSpriteB: {fileID: 21300000, guid: 3119550d77843fe4cafb5f79cd6afad4, type: 3}
-  moveSpeed: 80
+  moveSpeed: 140
   minimumSeparation: 90
   targetReachDistance: 15
   walkFrameInterval: 1
@@ -4041,6 +4255,7 @@ MonoBehaviour:
   defeatSound: {fileID: 8300000, guid: 25ed6b420fb2a6342ad1a10540200d95, type: 3}
   retryButtonSound: {fileID: 8300000, guid: 79b4840718c46a642ad93f93977cdabd, type: 3}
   bagStoreSound: {fileID: 8300000, guid: 9a0775364cd59f74c94d711265f030be, type: 3}
+  skipButtonSound: {fileID: 8300000, guid: a4a9fda34e79b014aa315a05e9e0fead, type: 3}
   sheepSound1: {fileID: 8300000, guid: 52430ac212ebe9840ba183758d3431b0, type: 3}
   sheepSound2: {fileID: 8300000, guid: 2733657a507f53547a3f3b18e1784f1b, type: 3}
   minimumSheepDelay: 1
@@ -4518,6 +4733,7 @@ RectTransform:
   - {fileID: 273075780}
   - {fileID: 1284581261}
   - {fileID: 1138505313}
+  - {fileID: 681108103}
   m_Father: {fileID: 828179325}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
@@ -4655,7 +4871,7 @@ MonoBehaviour:
   idleSprite: {fileID: 21300000, guid: d44927d6b106bd241b39fd83008536dc, type: 3}
   walkSpriteA: {fileID: 21300000, guid: a7627001ca72d404394cc964e5b92d39, type: 3}
   walkSpriteB: {fileID: 21300000, guid: 3119550d77843fe4cafb5f79cd6afad4, type: 3}
-  moveSpeed: 80
+  moveSpeed: 140
   minimumSeparation: 90
   targetReachDistance: 15
   walkFrameInterval: 1
@@ -5133,7 +5349,7 @@ MonoBehaviour:
   idleSprite: {fileID: 21300000, guid: c9c4a26e990073f49971688994a5d222, type: 3}
   walkSpriteA: {fileID: 21300000, guid: c11aca2d42942d0408861a5e595697d3, type: 3}
   walkSpriteB: {fileID: 21300000, guid: 193a27c02232647458d98c3e03f362f3, type: 3}
-  moveSpeed: 80
+  moveSpeed: 140
   minimumSeparation: 90
   targetReachDistance: 15
   walkFrameInterval: 1

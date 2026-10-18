@@ -32,6 +32,9 @@ public class SheepAudioManager : MonoBehaviour
     [SerializeField]
     private AudioClip bagStoreSound;
 
+    [SerializeField]
+    private AudioClip skipButtonSound;
+
 
     [Header("SONIDOS DE OVEJAS")]
     [SerializeField]
@@ -87,52 +90,40 @@ public class SheepAudioManager : MonoBehaviour
 
     public void PlayVictory()
     {
-        PlaySFX(
-            victorySound
-        );
+        PlaySFX(victorySound);
     }
 
 
     public void PlayDefeat()
     {
-        PlaySFX(
-            defeatSound
-        );
+        PlaySFX(defeatSound);
     }
 
 
     public void PlayBagStoreSound()
     {
-        PlaySFX(
-            bagStoreSound
-        );
+        PlaySFX(bagStoreSound);
     }
 
+    public void PlaySkipButtonSound()
+    {
+        PlaySFX(skipButtonSound);
+    }
 
     public float PlayRetry()
     {
-        PlaySFX(
-            retryButtonSound
-        );
-
-
-        return retryButtonSound != null
-            ? retryButtonSound.length
-            : 0f;
+        PlaySFX(retryButtonSound);
+        return retryButtonSound != null ? retryButtonSound.length : 0f;
     }
 
 
     private void PlaySFX(
         AudioClip clip)
     {
-        if (sfxSource == null ||
-            clip == null)
+        if (sfxSource == null || clip == null)
             return;
 
-
-        sfxSource.PlayOneShot(
-            clip
-        );
+        sfxSource.PlayOneShot(clip);
     }
 
 
@@ -143,12 +134,7 @@ public class SheepAudioManager : MonoBehaviour
     public void StartSheepSounds()
     {
         StopSheepSounds();
-
-
-        sheepSoundsCoroutine =
-            StartCoroutine(
-                SheepSoundsRoutine()
-            );
+        sheepSoundsCoroutine = StartCoroutine(SheepSoundsRoutine());
     }
 
 
@@ -156,13 +142,10 @@ public class SheepAudioManager : MonoBehaviour
     {
         if (sheepSoundsCoroutine != null)
         {
-            StopCoroutine(
-                sheepSoundsCoroutine
-            );
+            StopCoroutine(sheepSoundsCoroutine);
 
             sheepSoundsCoroutine = null;
         }
-
 
         if (sheepSource != null)
         {
@@ -175,26 +158,12 @@ public class SheepAudioManager : MonoBehaviour
     {
         while (true)
         {
-            // Esperar un tiempo aleatorio
-            // antes del siguiente sonido.
-            float delay =
-                Random.Range(
-                    minimumSheepDelay,
-                    maximumSheepDelay
-                );
+            // Esperar un tiempo aleatorio antes del siguiente sonido.
+            float delay = Random.Range(minimumSheepDelay, maximumSheepDelay);
 
+            yield return new WaitForSecondsRealtime(delay);
 
-            yield return
-                new WaitForSecondsRealtime(
-                    delay
-                );
-
-
-            AudioClip selectedClip =
-                Random.value < 0.5f
-                ? sheepSound1
-                : sheepSound2;
-
+            AudioClip selectedClip = Random.value < 0.5f ? sheepSound1 : sheepSound2;
 
             if (selectedClip == null ||
                 sheepSource == null)
@@ -202,19 +171,12 @@ public class SheepAudioManager : MonoBehaviour
                 continue;
             }
 
-
-            sheepSource.clip =
-                selectedClip;
+            sheepSource.clip = selectedClip;
 
             sheepSource.Play();
 
-
-            // Esperar a que termine el sonido
-            // antes de iniciar la próxima pausa.
-            yield return
-                new WaitForSecondsRealtime(
-                    selectedClip.length
-                );
+            // Esperar a que termine el sonido antes de iniciar la próxima pausa.
+            yield return new WaitForSecondsRealtime(selectedClip.length);
         }
     }
 }
