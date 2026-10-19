@@ -7,6 +7,12 @@ public class LineaSegmentos : MonoBehaviour
     public TijerasOvejas tijeras;
     public GameManagerOveja manager;
 
+    [Header("Animación del primer segmento")]
+    [Tooltip("Velocidad del palpito")]
+    public float velocidadPalpito = 4f;
+    [Tooltip("Cuánto crece (0.25 = 25% más grande)")]
+    public float escalaPalpito = 0.25f;
+
     [Header("Sonido al completar línea")]
     public AudioClip sonidoCompletado;
     [Range(0f, 1f)] public float volumenCompletado = 1f;
@@ -15,6 +21,8 @@ public class LineaSegmentos : MonoBehaviour
     private int indiceActual = 0;
     private bool iniciada = false;
     private bool completada = false;
+
+    private Vector3 escalaOriginalPrimerSegmento;
 
     public bool Completada => completada;
     public bool Iniciada => iniciada;
@@ -39,11 +47,36 @@ public class LineaSegmentos : MonoBehaviour
         iniciada = false;
         indiceActual = 0;
         foreach (var s in segmentos) if (s) s.Reaparecer();
+
+        // Guardamos la escala original del primer segmento
+        if (segmentos.Count > 0)
+            escalaOriginalPrimerSegmento = segmentos[0].transform.localScale;
     }
 
     void Update()
     {
         if (completada) return;
+
+        // 1. ANIMACIÓN (Actúa directo sobre el primer segmento)
+        if (segmentos.Count > 0)
+        {
+            var primerSegmento = segmentos[0];
+
+            if (!iniciada && !primerSegmento.consumido)
+            {
+                // Palpita
+                float t = 1f + Mathf.PingPong(Time.time * velocidadPalpito, escalaPalpito);
+                primerSegmento.transform.localScale = escalaOriginalPrimerSegmento * t;
+            }
+            else if (iniciada)
+            {
+                // Restaurar escala normal al empezar a cortar
+                primerSegmento.transform.localScale = escalaOriginalPrimerSegmento;
+            }
+        }
+
+        // 2. INPUT (Bloqueado durante el tutorial)
+        if (manager != null && manager.TutorialActivo) return;
 
         bool down = false, held = false, up = false;
         Vector2 screenPos = Vector2.zero;
@@ -115,6 +148,7 @@ public class LineaSegmentos : MonoBehaviour
         indiceActual = 0;
         iniciada = false;
         if (tijeras) tijeras.Mostrar(false);
+        // El Update retomará la animación automáticamente porque 'iniciada' volvió a false
     }
 
     void Completar()
@@ -123,7 +157,6 @@ public class LineaSegmentos : MonoBehaviour
         iniciada = false;
         if (tijeras) tijeras.Mostrar(false);
 
-        // Sonido al completar la línea
         if (sonidoCompletado)
             AudioSource.PlayClipAtPoint(sonidoCompletado, Camera.main.transform.position, volumenCompletado);
 

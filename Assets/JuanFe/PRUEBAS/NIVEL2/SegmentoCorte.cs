@@ -7,13 +7,13 @@ public class SegmentoCorte : MonoBehaviour
     [HideInInspector] public LineaSegmentos linea;
     [HideInInspector] public bool consumido = false;
 
-    private SpriteRenderer sr;
+    private SpriteRenderer[] renderers;
     private Collider2D col;
 
     void Awake()
     {
-        sr = GetComponent<SpriteRenderer>();
-        if (!sr) sr = GetComponentInChildren<SpriteRenderer>();
+        // Guardamos TODOS los renderers (el propio y los de los hijos, como la flecha)
+        renderers = GetComponentsInChildren<SpriteRenderer>(true);
         col = GetComponent<Collider2D>();
     }
 
@@ -27,6 +27,7 @@ public class SegmentoCorte : MonoBehaviour
         if (Application.isPlaying) return;
 
         consumido = false;
+        if (renderers == null) renderers = GetComponentsInChildren<SpriteRenderer>(true);
         RestaurarVisual();
     }
 
@@ -49,28 +50,53 @@ public class SegmentoCorte : MonoBehaviour
     {
         if (col) col.enabled = true;
 
-        if (sr)
+        // Restauramos el alpha de todos los sprites (segmento + flecha)
+        if (renderers != null)
         {
-            Color c = sr.color;
-            c.a = 1;
-            sr.color = c;
+            foreach (var r in renderers)
+            {
+                if (r != null)
+                {
+                    Color c = r.color;
+                    c.a = 1;
+                    r.color = c;
+                }
+            }
         }
     }
 
     IEnumerator Fade()
     {
-        if (!sr) yield break;
+        if (renderers == null || renderers.Length == 0) yield break;
 
-        Color c = sr.color;
         float t = 0;
         while (t < 0.25f)
         {
             t += Time.deltaTime;
-            c.a = 1 - (t / 0.25f);
-            sr.color = c;
+            float alpha = 1f - (t / 0.25f);
+
+            // Desvanecemos todos los sprites a la vez
+            foreach (var r in renderers)
+            {
+                if (r != null)
+                {
+                    Color c = r.color;
+                    c.a = alpha;
+                    r.color = c;
+                }
+            }
             yield return null;
         }
-        c.a = 0;
-        sr.color = c;
+
+        // Aseguramos que queden totalmente transparentes
+        foreach (var r in renderers)
+        {
+            if (r != null)
+            {
+                Color c = r.color;
+                c.a = 0;
+                r.color = c;
+            }
+        }
     }
 }
