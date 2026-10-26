@@ -124,7 +124,24 @@ public class ChaquiraGameManager : MonoBehaviour
     [Header("PAUSA AL COMPLETAR")]
     [SerializeField]
     [Min(0f)]
-    private float completedPreviewDuration = 1.5f;
+    private float completedPreviewDuration = 2f;
+
+    [Header("DESTELLO AL COMPLETAR")]
+    [SerializeField]
+    private GameObject blueCompletionFlash;
+
+    [SerializeField]
+    private GameObject whiteCompletionFlash;
+
+    [SerializeField]
+    private float completionFlashGrowDuration = 0.25f;
+
+    [SerializeField]
+    [Range(0f, 0.3f)]
+    private float completionFlashPulseAmount = 0.08f;
+
+    [SerializeField]
+    private float completionFlashPulseSpeed = 1.2f;
 
 
     // =====================================================
@@ -155,8 +172,7 @@ public class ChaquiraGameManager : MonoBehaviour
     // VARIABLES INTERNAS
     // =====================================================
 
-    private ChaquiraPhase currentPhase =
-        ChaquiraPhase.Azul;
+    private ChaquiraPhase currentPhase = ChaquiraPhase.Azul;
 
 
     private Vector2 blueTopStart;
@@ -180,6 +196,11 @@ public class ChaquiraGameManager : MonoBehaviour
 
     private Coroutine glowCoroutine;
 
+    private Coroutine completionEffectCoroutine;
+
+    private Vector3 blueCompletionFlashBaseScale;
+    private Vector3 whiteCompletionFlashBaseScale;
+
 
     // =====================================================
     // AWAKE
@@ -187,18 +208,20 @@ public class ChaquiraGameManager : MonoBehaviour
 
     private void Awake()
     {
-        blueTopStart =
-            blueTop.anchoredPosition;
+        blueTopStart = blueTop.anchoredPosition;
+        blueBottomStart = blueBottom.anchoredPosition;
+        whiteTopStart = whiteTop.anchoredPosition;
+        whiteBottomStart = whiteBottom.anchoredPosition;
 
-        blueBottomStart =
-            blueBottom.anchoredPosition;
+        if (blueCompletionFlash != null)
+        {
+            blueCompletionFlashBaseScale = blueCompletionFlash.transform.localScale;
+        }
 
-
-        whiteTopStart =
-            whiteTop.anchoredPosition;
-
-        whiteBottomStart =
-            whiteBottom.anchoredPosition;
+        if (whiteCompletionFlash != null)
+        {
+            whiteCompletionFlashBaseScale = whiteCompletionFlash.transform.localScale;
+        }
     }
 
 
@@ -209,12 +232,7 @@ public class ChaquiraGameManager : MonoBehaviour
     private void Start()
     {
         PrepareScene();
-
-
-        flowCoroutine =
-            StartCoroutine(
-                InitialFlow()
-            );
+        flowCoroutine = StartCoroutine(InitialFlow());
     }
 
 
@@ -225,11 +243,7 @@ public class ChaquiraGameManager : MonoBehaviour
     private void PrepareScene()
     {
         gameActive = false;
-
-
-        currentPhase =
-            ChaquiraPhase.Azul;
-
+        currentPhase = ChaquiraPhase.Azul;
 
         if (blueGroup != null)
             blueGroup.SetActive(false);
@@ -653,8 +667,7 @@ public class ChaquiraGameManager : MonoBehaviour
 
     private void ShowCompletedCurrentPhase()
     {
-        if (currentPhase ==
-            ChaquiraPhase.Azul)
+        if (currentPhase == ChaquiraPhase.Azul)
         {
             if (blueTopObject != null)
                 blueTopObject.SetActive(false);
@@ -685,6 +698,9 @@ public class ChaquiraGameManager : MonoBehaviour
             if (whiteCompletedImage != null)
                 whiteCompletedImage.SetActive(true);
         }
+
+        // Sonido + destello
+        StartCompletionEffect();
     }
 
     // =====================================================
@@ -809,6 +825,7 @@ public class ChaquiraGameManager : MonoBehaviour
             yield return new WaitForSecondsRealtime(completedPreviewDuration);
         }
 
+        StopCompletionEffect();
         // Después de esos 1.5 segundos ocultamos elementos de gameplay antes de mostrar Victoria.
         if (timerPanel != null)
         {
@@ -939,18 +956,13 @@ public class ChaquiraGameManager : MonoBehaviour
 
     private void ResetCurrentPhaseVisuals()
     {
+        StopCompletionEffect();
         currentProgress = 0f;
 
-
-        if (currentPhase ==
-            ChaquiraPhase.Azul)
+        if (currentPhase == ChaquiraPhase.Azul)
         {
-            blueTop.anchoredPosition =
-                blueTopStart;
-
-            blueBottom.anchoredPosition =
-                blueBottomStart;
-
+            blueTop.anchoredPosition = blueTopStart;
+            blueBottom.anchoredPosition = blueBottomStart;
 
             if (blueTopObject != null)
                 blueTopObject.SetActive(true);
@@ -972,11 +984,8 @@ public class ChaquiraGameManager : MonoBehaviour
 
         else
         {
-            whiteTop.anchoredPosition =
-                whiteTopStart;
-
-            whiteBottom.anchoredPosition =
-                whiteBottomStart;
+            whiteTop.anchoredPosition = whiteTopStart;
+            whiteBottom.anchoredPosition = whiteBottomStart;
 
 
             if (whiteTopObject != null)
@@ -997,7 +1006,6 @@ public class ChaquiraGameManager : MonoBehaviour
                 whiteGlow.SetActive(false);
         }
 
-
         UpdateProgressUI();
     }
 
@@ -1008,19 +1016,11 @@ public class ChaquiraGameManager : MonoBehaviour
 
     private void ResetBothPhases()
     {
-        blueTop.anchoredPosition =
-            blueTopStart;
-
-        blueBottom.anchoredPosition =
-            blueBottomStart;
-
-
-        whiteTop.anchoredPosition =
-            whiteTopStart;
-
-        whiteBottom.anchoredPosition =
-            whiteBottomStart;
-
+        StopCompletionEffect();
+        blueTop.anchoredPosition = blueTopStart;
+        blueBottom.anchoredPosition = blueBottomStart;
+        whiteTop.anchoredPosition = whiteTopStart;
+        whiteBottom.anchoredPosition = whiteBottomStart;
 
         if (blueTopObject != null)
             blueTopObject.SetActive(true);
@@ -1053,22 +1053,18 @@ public class ChaquiraGameManager : MonoBehaviour
     // BOTON
     // =====================================================
 
-    private void SetCurrentButtonInteractable(
-        bool value)
+    private void SetCurrentButtonInteractable(bool value)
     {
-        if (currentPhase ==
-            ChaquiraPhase.Azul)
+        if (currentPhase == ChaquiraPhase.Azul)
         {
             if (blueButton != null)
-                blueButton.interactable =
-                    value;
+                blueButton.interactable = value;
         }
 
         else
         {
             if (whiteButton != null)
-                whiteButton.interactable =
-                    value;
+                whiteButton.interactable = value;
         }
     }
 
@@ -1101,5 +1097,102 @@ public class ChaquiraGameManager : MonoBehaviour
 
         if (whiteGlow != null)
             whiteGlow.SetActive(false);
+    }
+
+    private void StartCompletionEffect()
+    {
+        GameObject flash;
+        Vector3 baseScale;
+
+        if (currentPhase == ChaquiraPhase.Azul)
+        {
+            flash = blueCompletionFlash;
+            baseScale = blueCompletionFlashBaseScale;
+        }
+        else
+        {
+            flash = whiteCompletionFlash;
+            baseScale = whiteCompletionFlashBaseScale;
+        }
+
+        // Sonido justo cuando aparecen las chaquiras completas
+        if (audioManager != null)
+        {
+            audioManager.PlayCompletionSparkle();
+        }
+
+        if (flash == null)
+            return;
+
+        if (completionEffectCoroutine != null)
+        {
+            StopCoroutine(completionEffectCoroutine);
+        }
+        completionEffectCoroutine = StartCoroutine(CompletionFlashRoutine(flash, baseScale));
+    }
+
+    private IEnumerator CompletionFlashRoutine(GameObject flash, Vector3 baseScale)
+    {
+        RectTransform flashRect = flash.GetComponent<RectTransform>();
+
+        if (flashRect == null)
+            yield break;
+
+        flash.SetActive(true);
+
+        // =============================================
+        // APARECER CRECIENDO
+        // =============================================
+
+        flashRect.localScale = Vector3.zero;
+        float elapsed = 0f;
+
+        while (elapsed < completionFlashGrowDuration)
+        {
+            elapsed += Time.unscaledDeltaTime;
+            float progress = Mathf.Clamp01(elapsed / completionFlashGrowDuration);
+
+            // Suavizar el crecimiento
+            float smoothProgress = Mathf.SmoothStep(0f, 1f, progress);
+            flashRect.localScale = Vector3.Lerp(Vector3.zero, baseScale, smoothProgress);
+
+            yield return null;
+        }
+
+        flashRect.localScale = baseScale;
+
+        // =============================================
+        // EFECTO DE "RESPIRACION"
+        // =============================================
+
+        while (true)
+        {
+            float wave = Mathf.Sin(Time.unscaledTime * completionFlashPulseSpeed * Mathf.PI * 2f);
+            float multiplier = 1f + wave * completionFlashPulseAmount;
+            flashRect.localScale = baseScale * multiplier;
+
+            yield return null;
+        }
+    }
+
+    private void StopCompletionEffect()
+    {
+        if (completionEffectCoroutine != null)
+        {
+            StopCoroutine(completionEffectCoroutine);
+            completionEffectCoroutine = null;
+        }
+
+        if (blueCompletionFlash != null)
+        {
+            blueCompletionFlash.transform.localScale = blueCompletionFlashBaseScale;
+            blueCompletionFlash.SetActive(false);
+        }
+
+        if (whiteCompletionFlash != null)
+        {
+            whiteCompletionFlash.transform.localScale = whiteCompletionFlashBaseScale;
+            whiteCompletionFlash.SetActive(false);
+        }
     }
 }

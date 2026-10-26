@@ -49,6 +49,20 @@ public class ChaquiraIntroController : MonoBehaviour
     [SerializeField]
     private TMP_Text finalText;
 
+    [SerializeField]
+    private RectTransform finalBlueChaquiras;
+
+    [SerializeField]
+    private RectTransform finalWhiteChaquiras;
+
+    [Header("ANIMACION FINAL")]
+    [SerializeField]
+    [Range(0f, 0.3f)]
+    private float finalPulseAmount = 0.06f;
+
+    [SerializeField]
+    private float finalPulseSpeed = 1.0f;
+
     // =====================================================
     // BOTON SALTAR
     // =====================================================
@@ -81,17 +95,33 @@ public class ChaquiraIntroController : MonoBehaviour
     private bool completeTypingRequested;
     private bool advanceRequested;
 
+    private Coroutine finalBluePulseCoroutine;
+    private Coroutine finalWhitePulseCoroutine;
+
+    private Vector3 finalBlueBaseScale;
+    private Vector3 finalWhiteBaseScale;
+
     // =====================================================
     // TEXTOS
     // =====================================================
 
     private const string FirstDialogue = "Ahora continuemos con la fase de la construcción de las hileras de las chaquiras";
-
     private const string InstructionDialogue = "Debes oprimir el botón constantemente para lograr juntar las hileras de chaquiras, ¡hazlo antes que el tiempo termine!";
-
     private const string BlueToWhiteDialogue = "Muy bien, ya juntamos las chaquiras azules, ¡ahora pasemos a juntar las blancas!";
-
     private const string FinalDialogue = "¡Lo hiciste super! pudiste juntar todas las chaquiras con su color respectivo, ahora vamos a juntarlo todo";
+
+    private void Awake()
+    {
+        if (finalBlueChaquiras != null)
+        {
+            finalBlueBaseScale = finalBlueChaquiras.localScale;
+        }
+
+        if (finalWhiteChaquiras != null)
+        {
+            finalWhiteBaseScale = finalWhiteChaquiras.localScale;
+        }
+    }
 
     // =====================================================
     // OCULTAR TODO
@@ -99,6 +129,7 @@ public class ChaquiraIntroController : MonoBehaviour
 
     public void HideAll()
     {
+        StopFinalPulse();
         if (firstIntroGroup != null)
             firstIntroGroup.SetActive(false);
 
@@ -175,15 +206,26 @@ public class ChaquiraIntroController : MonoBehaviour
             finalGroup.SetActive(true);
         }
 
-        yield return StartCoroutine(TypeText(finalText,FinalDialogue));
+        // Sonido de confirmación justo cuando aparece la pantalla final.
+        if (audioManager != null)
+        {
+            audioManager.PlayFinalConfirmation();
+        }
+
+        // Empezar respiración de ambas chaquiras.
+        StartFinalPulse();
+
+        // Texto progresivo
+        yield return StartCoroutine(TypeText(finalText, FinalDialogue));
+
         yield return new WaitForSecondsRealtime(dialogueHoldDuration);
+        StopFinalPulse();
 
         if (finalGroup != null)
         {
             finalGroup.SetActive(false);
         }
     }
-
 
     // =====================================================
     // DIALOGO QUE SE PUEDE SALTAR
@@ -359,5 +401,54 @@ public class ChaquiraIntroController : MonoBehaviour
         textComponent.maxVisibleCharacters = int.MaxValue;
         isTyping = false;
         completeTypingRequested = false;
+    }
+
+    private IEnumerator PulseFinalObject(RectTransform target, Vector3 baseScale)
+    {
+        while (true)
+        {
+            float wave = Mathf.Sin(Time.unscaledTime * finalPulseSpeed * Mathf.PI * 2f);
+            float multiplier = 1f + wave * finalPulseAmount;
+            target.localScale = baseScale * multiplier;
+            yield return null;
+        }
+    }
+
+    private void StartFinalPulse()
+    {
+        if (finalBlueChaquiras != null)
+        {
+            finalBluePulseCoroutine = StartCoroutine(PulseFinalObject(finalBlueChaquiras, finalBlueBaseScale));
+        }
+
+        if (finalWhiteChaquiras != null)
+        {
+            finalWhitePulseCoroutine =StartCoroutine(PulseFinalObject(finalWhiteChaquiras, finalWhiteBaseScale));
+        }
+    }
+
+    private void StopFinalPulse()
+    {
+        if (finalBluePulseCoroutine != null)
+        {
+            StopCoroutine(finalBluePulseCoroutine);
+            finalBluePulseCoroutine = null;
+        }
+
+        if (finalWhitePulseCoroutine != null)
+        {
+            StopCoroutine(finalWhitePulseCoroutine);
+            finalWhitePulseCoroutine = null;
+        }
+
+        if (finalBlueChaquiras != null)
+        {
+            finalBlueChaquiras.localScale = finalBlueBaseScale;
+        }
+
+        if (finalWhiteChaquiras != null)
+        {
+            finalWhiteChaquiras.localScale = finalWhiteBaseScale;
+        }
     }
 }

@@ -15,6 +15,9 @@ public class ChaquiraAudioManager : MonoBehaviour
     [SerializeField] private AudioClip retryButtonSound;
     [SerializeField] private AudioClip skipButtonSound;
 
+    [SerializeField] private AudioClip completionSparkleSound;
+    [SerializeField] private AudioClip finalConfirmationSound;
+
     public void PlayMusic()
     {
         if (musicSource == null || backgroundMusic == null)
@@ -65,5 +68,15 @@ public class ChaquiraAudioManager : MonoBehaviour
     public void PlaySkipButton()
     {
         PlaySFX(skipButtonSound);
+    }
+
+    public void PlayCompletionSparkle()
+    {
+        PlaySFX(completionSparkleSound);
+    }
+
+    public void PlayFinalConfirmation()
+    {
+        PlaySFX(finalConfirmationSound);
     }
 }
