@@ -4,7 +4,7 @@ using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>
-/// Anima el panel "¡SEGUNDO TROFEO DESBLOQUEADO!".
+/// Anima el panel de "trofeo desbloqueado".
 /// Se ejecuta solo cada vez que el panel se enciende:
 /// 1) el panel aparece suavemente
 /// 2) el titulo cae desde arriba
@@ -14,16 +14,20 @@ using UnityEngine.UI;
 ///
 /// Ponlo en el objeto raiz del panel (PanelTrofeo). Los elementos que no uses, dejalos vacios.
 /// IMPORTANTE: el tamano de cada elemento se cambia con Width/Height, NO con Scale (Scale debe ser 1).
+///
+/// NOVEDAD: el destello (Glow) y los "Extra Glows" empiezan invisibles y aparecen SOLO cuando sale el trofeo del centro.
+/// Si Glow esta vacio, el script busca solo un hijo llamado "Brillo_Trofeo".
 /// </summary>
 [RequireComponent(typeof(CanvasGroup))]
 public class TrophyPanelAnimator : MonoBehaviour
 {
     [Header("Elementos del panel")]
-    public RectTransform title;              // "¡SEGUNDO TROFEO DESBLOQUEADO!"
-    public RectTransform trophyLeft;         // trofeo 1 (ya ganado)
-    public RectTransform trophyRight;        // trofeo 3 (silueta)
-    public RectTransform trophyCenter;       // trofeo 2 (el nuevo)
+    public RectTransform title;              // titulo del panel
+    public RectTransform trophyLeft;         // trofeo de la izquierda
+    public RectTransform trophyRight;        // trofeo de la derecha
+    public RectTransform trophyCenter;       // trofeo nuevo (el del centro)
     public RectTransform glow;               // destello detras del trofeo nuevo
+    public RectTransform[] extraGlows;       // otros destellos que deben salir SOLO con el trofeo del centro
     public RectTransform coneLeft;           // cono de fiesta izquierdo
     public RectTransform coneRight;          // cono de fiesta derecho
     public RectTransform button;             // boton "Continuar a la siguiente seccion"
@@ -37,6 +41,8 @@ public class TrophyPanelAnimator : MonoBehaviour
     public float floatHeight = 10f;          // cuanto sube y baja el trofeo nuevo
     public float floatSpeed = 2f;
     public float buttonPulse = 0.05f;        // cuanto late el boton (0.05 = 5%)
+    public bool keepGlowOn = true;           // el destello se queda encendido para siempre despues de aparecer
+    public float glowBreath = 0.06f;         // cuanto "respira" el destello sin apagarse (0.06 = 6%)
 
     [Header("Confeti")]
     public RectTransform confettiParent;     // objeto que cubre toda la pantalla (va delante de los trofeos)
@@ -79,25 +85,44 @@ public class TrophyPanelAnimator : MonoBehaviour
     private readonly List<Piece> pieces = new List<Piece>();
     private CanvasGroup panelGroup;
     private bool idle;
+    private bool glowOn;
+    private float glowOnTime;
+    private readonly Dictionary<RectTransform, float> baseAlpha = new Dictionary<RectTransform, float>();
 
     private void Awake()
     {
         panelGroup = GetComponent<CanvasGroup>();
 
+        // Si el campo Glow quedo vacio (pasa al copiar el panel entre escenas), lo busca por nombre
+        if (glow == null)
+        {
+            Transform g = transform.Find("Brillo_Trofeo");
+            if (g != null) glow = g as RectTransform;
+        }
+
         // Guarda como estaba puesto cada elemento en el editor
         Remember(title); Remember(trophyLeft); Remember(trophyRight); Remember(trophyCenter);
         Remember(glow); Remember(coneLeft); Remember(coneRight); Remember(button);
+
+        if (extraGlows != null)
+        {
+            for (int i = 0; i < extraGlows.Length; i++) Remember(extraGlows[i]);
+        }
     }
 
     private void Remember(RectTransform rt)
     {
         if (rt == null || saved.ContainsKey(rt)) return;
         saved[rt] = new Saved { pos = rt.anchoredPosition, scale = rt.localScale };
+
+        Image im = rt.GetComponent<Image>();
+        baseAlpha[rt] = (im != null && im.color.a > 0.05f) ? im.color.a : 1f;
     }
 
     private void OnEnable()
     {
         idle = false;
+        glowOn = false;
         panelGroup.alpha = 0f;
 
         // Todo empieza escondido (escala 0) y en su lugar
@@ -134,8 +159,18 @@ public class TrophyPanelAnimator : MonoBehaviour
         if (trophyRight != null) { Play(popClip); StartCoroutine(Pop(trophyRight, 0.45f, 1.7f)); }
         yield return new WaitForSeconds(stepDelay);
 
-        // El trofeo nuevo: destello y salto grande
+        // El trofeo nuevo: los destellos y el salto grande salen JUNTOS, recien ahora
+        glowOn = true;
+        glowOnTime = Time.time;
         if (glow != null) StartCoroutine(Pop(glow, 0.8f, 1.2f));
+        if (extraGlows != null)
+        {
+            for (int i = 0; i < extraGlows.Length; i++)
+            {
+                if (extraGlows[i] != null && extraGlows[i] != glow)
+                    StartCoroutine(Pop(extraGlows[i], 0.8f, 1.2f));
+            }
+        }
         if (trophyCenter != null) { Play(trophyClip); StartCoroutine(Pop(trophyCenter, 0.7f, 2.4f)); }
         yield return new WaitForSeconds(0.6f);
 
@@ -157,6 +192,15 @@ public class TrophyPanelAnimator : MonoBehaviour
 
         if (glow != null) glow.Rotate(0f, 0f, -glowSpin * dt);
 
+        if (extraGlows != null)
+        {
+            for (int i = 0; i < extraGlows.Length; i++)
+            {
+                if (extraGlows[i] != null && extraGlows[i] != glow)
+                    extraGlows[i].Rotate(0f, 0f, -glowSpin * dt);
+            }
+        }
+
         if (idle)
         {
             // El trofeo nuevo flota suavemente
@@ -170,6 +214,47 @@ public class TrophyPanelAnimator : MonoBehaviour
         }
 
         UpdatePieces(dt);
+    }
+
+    // Se ejecuta DESPUES de todos los demas scripts: asi el destello se queda encendido
+    // aunque otro script (o animacion) intente apagarlo o cambiarle la transparencia.
+    private void LateUpdate()
+    {
+        if (!keepGlowOn || !glowOn) return;
+
+        KeepOn(glow);
+        if (extraGlows != null)
+        {
+            for (int i = 0; i < extraGlows.Length; i++)
+            {
+                if (extraGlows[i] != glow) KeepOn(extraGlows[i]);
+            }
+        }
+    }
+
+    private void KeepOn(RectTransform g)
+    {
+        if (g == null || !saved.ContainsKey(g)) return;
+
+        if (!g.gameObject.activeSelf) g.gameObject.SetActive(true);
+
+        CanvasGroup cg = g.GetComponent<CanvasGroup>();
+        if (cg != null) cg.alpha = 1f;
+
+        Image img = g.GetComponent<Image>();
+        if (img != null)
+        {
+            Color c = img.color;
+            c.a = baseAlpha.ContainsKey(g) ? baseAlpha[g] : 1f;
+            img.color = c;
+        }
+
+        // Cuando termina el rebote de aparicion, el destello "respira" suavemente sin apagarse
+        if (Time.time - glowOnTime >= 0.85f)
+        {
+            float breath = 1f + Mathf.Sin(Time.time * 2f) * glowBreath;
+            g.localScale = saved[g].scale * breath;
+        }
     }
 
     // ---------- Animaciones ----------
