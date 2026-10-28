@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 using System.Collections;
+using TMPro;
 
 public class CollarManager : MonoBehaviour
 {
@@ -12,42 +13,60 @@ public class CollarManager : MonoBehaviour
     [Header("Botones")]
     public Button botonIzquierda;
     public Button botonDerecha;
-    public Image fondoBotonIzquierda; // La imagen del botón para cambiar su color
+    public Image fondoBotonIzquierda;
     public Image fondoBotonDerecha;
 
     [Header("Colores de los Botones")]
-    public Color colorResaltado = Color.yellow; // Color cuando toca presionar
-    public Color colorNormal = Color.white;     // Color cuando está inactivo
+    public Color colorResaltado = Color.yellow;
+    public Color colorNormal = Color.white;
 
     [Header("Configuración del Juego")]
-    public int toquesParaCombinar = 5; // Cuántos toques correctos antes de que se junten
-    public float velocidadMovimiento = 0.2f; // Qué tan suave se deslizan
+    public int toquesParaCombinar = 10;
+    public float velocidadMovimiento = 0.2f;
+
+    [Header("Guía y Diálogos")]
+    public Image imagenGuia;
+    public TextMeshProUGUI textoGuia;
+    [Tooltip("Cada cuántos aciertos el guía cambia su diálogo")]
+    public int aciertosPorMensaje = 3;
+
+    [Tooltip("El índice 0 es el inicio. Los demás se mostrarán según la frecuencia.")]
+    public DialogueData[] dialogos;
 
     // Variables internas
     private int toquesActuales = 0;
+    private int indiceDialogoActual = 0;
     private bool esperandoIzquierda = false;
     private bool juegoTerminado = false;
+    private Coroutine corrutinaTipeo;
 
     private Vector2 posOriginalIzq;
     private Vector2 posOriginalDer;
     private Vector2 posObjetivoIzq;
     private Vector2 posObjetivoDer;
 
+    [System.Serializable]
+    public class DialogueData
+    {
+        public Sprite spriteGuia;
+        [TextArea(2, 4)] public string texto;
+    }
+
     void Start()
     {
-        // Guardamos las posiciones iniciales
         posOriginalIzq = collarIzquierda.anchoredPosition;
         posOriginalDer = collarDerecha.anchoredPosition;
-
-        // Calculamos el centro de la pantalla (0,0 en UI)
         posObjetivoIzq = new Vector2(0, posOriginalIzq.y);
         posObjetivoDer = new Vector2(0, posOriginalDer.y);
 
         collarFinal.SetActive(false);
 
-        // Conectar los botones
         botonIzquierda.onClick.AddListener(() => PresionarBoton(true));
         botonDerecha.onClick.AddListener(() => PresionarBoton(false));
+
+        // Mostrar el primer diálogo (Tutorial)
+        indiceDialogoActual = 0;
+        MostrarDialogo(indiceDialogoActual);
 
         ElegirSiguienteBoton();
     }
@@ -56,14 +75,12 @@ public class CollarManager : MonoBehaviour
     {
         if (juegoTerminado) return;
 
-        // Lógica aleatoria: 50% Izquierda, 50% Derecha
         esperandoIzquierda = Random.value > 0.5f;
 
         if (esperandoIzquierda)
         {
             fondoBotonIzquierda.color = colorResaltado;
             fondoBotonDerecha.color = colorNormal;
-            // Efecto de escala opcional para que llame más la atención
             botonIzquierda.transform.localScale = Vector3.one * 1.1f;
             botonDerecha.transform.localScale = Vector3.one;
         }
@@ -80,40 +97,46 @@ public class CollarManager : MonoBehaviour
     {
         if (juegoTerminado) return;
 
-        // Si presionó el botón correcto
         if (esIzquierda == esperandoIzquierda)
         {
             toquesActuales++;
 
-            // Apagar visualmente los botones mientras se mueve
             fondoBotonIzquierda.color = colorNormal;
             fondoBotonDerecha.color = colorNormal;
 
             MoverCollares();
 
-            if (toquesActuales >= toquesParaCombinar)
+            // Si NO es el último toque, comprobamos si toca cambiar el diálogo
+            if (toquesActuales < toquesParaCombinar)
             {
-                TerminarJuego();
+                // Si los toques actuales son múltiplos de "aciertosPorMensaje"
+                if (toquesActuales % aciertosPorMensaje == 0)
+                {
+                    indiceDialogoActual++;
+                    // Evitar que el índice se salga del array antes de tiempo
+                    if (indiceDialogoActual >= dialogos.Length - 1)
+                        indiceDialogoActual = dialogos.Length - 2; // Deja el último reservado para la victoria
+
+                    MostrarDialogo(indiceDialogoActual);
+                }
+
+                Invoke(nameof(ElegirSiguienteBoton), 0.3f);
             }
             else
             {
-                // Preparar el siguiente botón tras un pequeño delay
-                Invoke(nameof(ElegirSiguienteBoton), 0.3f);
+                // Es el último toque, terminamos el juego
+                TerminarJuego();
             }
         }
         else
         {
-            // Feedback de error (opcional): Hacer que el botón equivocado parpadee en rojo
             StartCoroutine(FeedbackError(esIzquierda ? fondoBotonIzquierda : fondoBotonDerecha));
         }
     }
 
     void MoverCollares()
     {
-        // Calculamos cuánto avanzar en cada toque
         float porcentaje = (float)toquesActuales / toquesParaCombinar;
-
-        // Interpolamos las posiciones (Lerp)
         collarIzquierda.anchoredPosition = Vector2.Lerp(posOriginalIzq, posObjetivoIzq, porcentaje);
         collarDerecha.anchoredPosition = Vector2.Lerp(posOriginalDer, posObjetivoDer, porcentaje);
     }
@@ -122,40 +145,67 @@ public class CollarManager : MonoBehaviour
     {
         juegoTerminado = true;
 
-        // Efecto: Ocultar mitades y mostrar el collar final
         collarIzquierda.gameObject.SetActive(false);
         collarDerecha.gameObject.SetActive(false);
         collarFinal.SetActive(true);
 
-        // Aquí puedes hacer una pequeña animación de escala para el collar final
+        // Forzar el último diálogo (el de la celebración) al ganar
+        MostrarDialogo(dialogos.Length - 1);
+
         StartCoroutine(AnimacionAparicionFinal());
     }
+
+    // ==================== SISTEMA DE DIÁLOGOS ====================
+
+    void MostrarDialogo(int indice)
+    {
+        if (dialogos == null || indice >= dialogos.Length || indice < 0) return;
+
+        if (imagenGuia != null && dialogos[indice].spriteGuia != null)
+            imagenGuia.sprite = dialogos[indice].spriteGuia;
+
+        if (textoGuia != null)
+        {
+            if (corrutinaTipeo != null) StopCoroutine(corrutinaTipeo);
+            corrutinaTipeo = StartCoroutine(EfectoTipeo(dialogos[indice].texto));
+        }
+    }
+
+    IEnumerator EfectoTipeo(string texto)
+    {
+        textoGuia.text = texto;
+        textoGuia.ForceMeshUpdate();
+        textoGuia.maxVisibleCharacters = 0;
+
+        int total = textoGuia.textInfo.characterCount;
+        for (int i = 0; i <= total; i++)
+        {
+            textoGuia.maxVisibleCharacters = i;
+            yield return new WaitForSeconds(0.03f);
+        }
+        corrutinaTipeo = null;
+    }
+
+    // ==================== EXTRAS ====================
+
     IEnumerator AnimacionAparicionFinal()
     {
-        // Guardamos la escala original que tiene en el Inspector
         Vector3 escalaOriginal = collarFinal.transform.localScale;
-
         collarFinal.transform.localScale = Vector3.zero;
         float t = 0;
         while (t < 0.3f)
         {
             t += Time.deltaTime;
-            // Crece hasta un 20% más de su tamaño original
             collarFinal.transform.localScale = Vector3.Lerp(Vector3.zero, escalaOriginal * 1.2f, t / 0.3f);
             yield return null;
         }
-
-        // Vuelve a su tamaño original exacto
         collarFinal.transform.localScale = escalaOriginal;
-
-        // Aquí puedes activar tu panel de victoria después de un delay
-        // Invoke(nameof(MostrarPanelVictoria), 1f); 
     }
 
     IEnumerator FeedbackError(Image boton)
     {
         boton.color = Color.red;
         yield return new WaitForSeconds(0.2f);
-        ElegirSiguienteBoton(); // Vuelve a mostrar el botón correcto
+        ElegirSiguienteBoton();
     }
 }
