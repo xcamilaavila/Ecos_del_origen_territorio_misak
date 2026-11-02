@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 using System.Collections;
+using System.Collections.Generic;
 using TMPro;
 
 public class CollarManager : MonoBehaviour
@@ -17,26 +18,27 @@ public class CollarManager : MonoBehaviour
     public Image fondoBotonDerecha;
 
     [Header("Colores de los Botones")]
-    public Color colorResaltado = Color.yellow;
-    public Color colorNormal = Color.white;
+    public Color colorResaltado = Color.yellow; // Cuando la máquina o el jugador presiona
+    public Color colorNormal = Color.white;     // En reposo
+    public Color colorError = Color.red;        // Si el jugador falla
 
-    [Header("Configuración del Juego")]
-    public int toquesParaCombinar = 10;
-    public float velocidadMovimiento = 0.2f;
+    [Header("Configuración Simón Dice")]
+    public int totalRondas = 3;
+    public int longitudSecuenciaInicial = 4;
+    public float tiempoEncendido = 0.5f;  // Cuánto dura iluminado
+    public float tiempoApagado = 0.2f;    // Pausa entre luces
 
     [Header("Guía y Diálogos")]
     public Image imagenGuia;
     public TextMeshProUGUI textoGuia;
-    [Tooltip("Cada cuántos aciertos el guía cambia su diálogo")]
-    public int aciertosPorMensaje = 3;
-
-    [Tooltip("El índice 0 es el inicio. Los demás se mostrarán según la frecuencia.")]
     public DialogueData[] dialogos;
 
     // Variables internas
-    private int toquesActuales = 0;
-    private int indiceDialogoActual = 0;
-    private bool esperandoIzquierda = false;
+    private int rondaActual = 0;
+    private List<bool> secuenciaActual = new List<bool>(); // true = Izquierda, false = Derecha
+    private int indiceJugador = 0;
+
+    private bool aceptandoInput = false;
     private bool juegoTerminado = false;
     private Coroutine corrutinaTipeo;
 
@@ -64,81 +66,129 @@ public class CollarManager : MonoBehaviour
         botonIzquierda.onClick.AddListener(() => PresionarBoton(true));
         botonDerecha.onClick.AddListener(() => PresionarBoton(false));
 
-        // Mostrar el primer diálogo (Tutorial)
-        indiceDialogoActual = 0;
-        MostrarDialogo(indiceDialogoActual);
-
-        ElegirSiguienteBoton();
+        // Iniciar el juego
+        IniciarRonda();
     }
 
-    void ElegirSiguienteBoton()
+    // ==================== FLUJO DEL JUEGO ====================
+
+    void IniciarRonda()
     {
         if (juegoTerminado) return;
 
-        esperandoIzquierda = Random.value > 0.5f;
+        aceptandoInput = false;
+        indiceJugador = 0;
+        secuenciaActual.Clear();
 
-        if (esperandoIzquierda)
+        // Actualizar diálogo del guía según la ronda
+        MostrarDialogo(rondaActual);
+
+        // Generar nueva secuencia (aumenta en 1 cada ronda)
+        int longitud = longitudSecuenciaInicial + rondaActual;
+        for (int i = 0; i < longitud; i++)
         {
-            fondoBotonIzquierda.color = colorResaltado;
-            fondoBotonDerecha.color = colorNormal;
-            botonIzquierda.transform.localScale = Vector3.one * 1.1f;
-            botonDerecha.transform.localScale = Vector3.one;
+            secuenciaActual.Add(Random.value > 0.5f);
         }
-        else
+
+        // Empezar a mostrar la secuencia
+        StartCoroutine(ReproducirSecuencia());
+    }
+
+    IEnumerator ReproducirSecuencia()
+    {
+        // Pequeña pausa antes de empezar
+        yield return new WaitForSeconds(0.5f);
+
+        foreach (bool esIzquierda in secuenciaActual)
         {
-            fondoBotonIzquierda.color = colorNormal;
-            fondoBotonDerecha.color = colorResaltado;
-            botonIzquierda.transform.localScale = Vector3.one;
-            botonDerecha.transform.localScale = Vector3.one * 1.1f;
+            // Iluminar
+            Image boton = esIzquierda ? fondoBotonIzquierda : fondoBotonDerecha;
+            boton.color = colorResaltado;
+
+            yield return new WaitForSeconds(tiempoEncendido);
+
+            // Apagar
+            boton.color = colorNormal;
+
+            yield return new WaitForSeconds(tiempoApagado);
         }
+
+        // Terminó la reproducción, ahora le toca al jugador
+        aceptandoInput = true;
     }
 
     public void PresionarBoton(bool esIzquierda)
     {
-        if (juegoTerminado) return;
+        if (!aceptandoInput || juegoTerminado) return;
 
-        if (esIzquierda == esperandoIzquierda)
+        // Efecto visual al presionar el jugador
+        Image botonPresionado = esIzquierda ? fondoBotonIzquierda : fondoBotonDerecha;
+        StartCoroutine(FeedbackVisualJugador(botonPresionado));
+
+        // Comprobar si acertó
+        if (esIzquierda == secuenciaActual[indiceJugador])
         {
-            toquesActuales++;
+            indiceJugador++;
 
-            fondoBotonIzquierda.color = colorNormal;
-            fondoBotonDerecha.color = colorNormal;
-
-            MoverCollares();
-
-            // Si NO es el último toque, comprobamos si toca cambiar el diálogo
-            if (toquesActuales < toquesParaCombinar)
+            // Si completó toda la secuencia
+            if (indiceJugador >= secuenciaActual.Count)
             {
-                // Si los toques actuales son múltiplos de "aciertosPorMensaje"
-                if (toquesActuales % aciertosPorMensaje == 0)
-                {
-                    indiceDialogoActual++;
-                    // Evitar que el índice se salga del array antes de tiempo
-                    if (indiceDialogoActual >= dialogos.Length - 1)
-                        indiceDialogoActual = dialogos.Length - 2; // Deja el último reservado para la victoria
-
-                    MostrarDialogo(indiceDialogoActual);
-                }
-
-                Invoke(nameof(ElegirSiguienteBoton), 0.3f);
-            }
-            else
-            {
-                // Es el último toque, terminamos el juego
-                TerminarJuego();
+                aceptandoInput = false;
+                RondaCompletada();
             }
         }
         else
         {
-            StartCoroutine(FeedbackError(esIzquierda ? fondoBotonIzquierda : fondoBotonDerecha));
+            // Falló
+            aceptandoInput = false;
+            StartCoroutine(FalloRonda(botonPresionado));
         }
     }
 
+    void RondaCompletada()
+    {
+        rondaActual++;
+
+        // Mover los collares un poco más cerca
+        MoverCollares();
+
+        // Comprobar si ya ganó
+        if (rondaActual >= totalRondas)
+        {
+            TerminarJuego();
+        }
+        else
+        {
+            // Preparar la siguiente ronda tras una pausa
+            Invoke(nameof(IniciarRonda), 1.5f);
+        }
+    }
+
+    IEnumerator FalloRonda(Image boton)
+    {
+        boton.color = colorError;
+        yield return new WaitForSeconds(0.5f);
+        boton.color = colorNormal;
+
+        // Reiniciar la misma ronda (misma longitud)
+        Invoke(nameof(IniciarRonda), 1f);
+    }
+
+    // ==================== VISUALES Y EXTRAS ====================
+
     void MoverCollares()
     {
-        float porcentaje = (float)toquesActuales / toquesParaCombinar;
+        // Se mueven según el porcentaje de rondas completadas
+        float porcentaje = (float)rondaActual / totalRondas;
         collarIzquierda.anchoredPosition = Vector2.Lerp(posOriginalIzq, posObjetivoIzq, porcentaje);
         collarDerecha.anchoredPosition = Vector2.Lerp(posOriginalDer, posObjetivoDer, porcentaje);
+    }
+
+    IEnumerator FeedbackVisualJugador(Image boton)
+    {
+        boton.color = colorResaltado;
+        yield return new WaitForSeconds(0.15f);
+        if (aceptandoInput) boton.color = colorNormal; // Solo apagar si no falló
     }
 
     void TerminarJuego()
@@ -149,10 +199,24 @@ public class CollarManager : MonoBehaviour
         collarDerecha.gameObject.SetActive(false);
         collarFinal.SetActive(true);
 
-        // Forzar el último diálogo (el de la celebración) al ganar
+        // Forzar el último diálogo (el de la victoria)
         MostrarDialogo(dialogos.Length - 1);
 
         StartCoroutine(AnimacionAparicionFinal());
+    }
+
+    IEnumerator AnimacionAparicionFinal()
+    {
+        Vector3 escalaOriginal = collarFinal.transform.localScale;
+        collarFinal.transform.localScale = Vector3.zero;
+        float t = 0;
+        while (t < 0.3f)
+        {
+            t += Time.deltaTime;
+            collarFinal.transform.localScale = Vector3.Lerp(Vector3.zero, escalaOriginal * 1.2f, t / 0.3f);
+            yield return null;
+        }
+        collarFinal.transform.localScale = escalaOriginal;
     }
 
     // ==================== SISTEMA DE DIÁLOGOS ====================
@@ -184,28 +248,5 @@ public class CollarManager : MonoBehaviour
             yield return new WaitForSeconds(0.03f);
         }
         corrutinaTipeo = null;
-    }
-
-    // ==================== EXTRAS ====================
-
-    IEnumerator AnimacionAparicionFinal()
-    {
-        Vector3 escalaOriginal = collarFinal.transform.localScale;
-        collarFinal.transform.localScale = Vector3.zero;
-        float t = 0;
-        while (t < 0.3f)
-        {
-            t += Time.deltaTime;
-            collarFinal.transform.localScale = Vector3.Lerp(Vector3.zero, escalaOriginal * 1.2f, t / 0.3f);
-            yield return null;
-        }
-        collarFinal.transform.localScale = escalaOriginal;
-    }
-
-    IEnumerator FeedbackError(Image boton)
-    {
-        boton.color = Color.red;
-        yield return new WaitForSeconds(0.2f);
-        ElegirSiguienteBoton();
     }
 }
