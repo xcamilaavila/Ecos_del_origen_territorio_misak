@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using System.Collections;
 using System.Collections.Generic;
+using UnityEngine.SceneManagement;
 using TMPro;
 
 public class CollarManager : MonoBehaviour
@@ -18,29 +19,52 @@ public class CollarManager : MonoBehaviour
     public Image fondoBotonDerecha;
 
     [Header("Colores de los Botones")]
-    public Color colorResaltado = Color.yellow; // Cuando la máquina o el jugador presiona
-    public Color colorNormal = Color.white;     // En reposo
-    public Color colorError = Color.red;        // Si el jugador falla
+    public Color colorResaltado = Color.yellow;
+    public Color colorNormal = Color.white;
+    public Color colorError = Color.red;
 
     [Header("Configuración Simón Dice")]
     public int totalRondas = 3;
     public int longitudSecuenciaInicial = 4;
-    public float tiempoEncendido = 0.5f;  // Cuánto dura iluminado
-    public float tiempoApagado = 0.2f;    // Pausa entre luces
+    public float tiempoEncendido = 0.5f;
+    public float tiempoApagado = 0.2f;
+
+    [Header("Sistema de Errores y Paneles")]
+    public TextMeshProUGUI textoErrores; // El texto en pantalla
+    public GameObject panelDerrota;      // Panel cuando pierde
+    public GameObject panelVictoria;     // Panel cuando gana
+    public float delayPanelVictoria = 2.5f; // Segundos de espera antes de mostrar el panel de victoria
+
+    private int erroresActuales = 0;
+    private int maxErrores = 3;
 
     [Header("Guía y Diálogos")]
     public Image imagenGuia;
     public TextMeshProUGUI textoGuia;
     public DialogueData[] dialogos;
 
+    [Header("Música de Fondo")]
+    public AudioSource fuenteMusica;
+    public AudioClip clipMusicaFondo;
+
+    [Header("Sonidos")]
+    public AudioSource audioSource;
+    public AudioClip sonidoSecuencia;
+    public AudioClip sonidoAcierto;
+    public AudioClip sonidoError;
+    public AudioClip sonidoRondaCompletada;
+
     // Variables internas
     private int rondaActual = 0;
-    private List<bool> secuenciaActual = new List<bool>(); // true = Izquierda, false = Derecha
+    private List<bool> secuenciaActual = new List<bool>();
     private int indiceJugador = 0;
 
     private bool aceptandoInput = false;
     private bool juegoTerminado = false;
     private Coroutine corrutinaTipeo;
+    private Coroutine delayedStartCoroutine;
+
+    private bool esperandoInicio = true;
 
     private Vector2 posOriginalIzq;
     private Vector2 posOriginalDer;
@@ -63,14 +87,70 @@ public class CollarManager : MonoBehaviour
 
         collarFinal.SetActive(false);
 
+        // Aseguramos que los paneles estén ocultos al inicio
+        if (panelDerrota != null) panelDerrota.SetActive(false);
+        if (panelVictoria != null) panelVictoria.SetActive(false);
+
+        // Inicializar contador de errores
+        erroresActuales = 0;
+        ActualizarTextoErrores();
+
         botonIzquierda.onClick.AddListener(() => PresionarBoton(true));
         botonDerecha.onClick.AddListener(() => PresionarBoton(false));
 
-        // Iniciar el juego
-        IniciarRonda();
+        esperandoInicio = true;
+        MostrarDialogo(0);
+
+                // Iniciar música de fondo
+        if (fuenteMusica != null && clipMusicaFondo != null)
+        {
+            fuenteMusica.clip = clipMusicaFondo;
+            fuenteMusica.loop = true; // Para que se repita infinitamente
+            fuenteMusica.Play();
+        }
+    }
+
+    void Update()
+    {
+        if (!esperandoInicio || juegoTerminado) return;
+
+        bool tap = Input.GetMouseButtonDown(0) || (Input.touchCount > 0 && Input.GetTouch(0).phase == TouchPhase.Began);
+
+        if (tap)
+        {
+            if (corrutinaTipeo != null)
+            {
+                StopCoroutine(corrutinaTipeo);
+                corrutinaTipeo = null;
+                textoGuia.maxVisibleCharacters = textoGuia.textInfo.characterCount;
+
+                if (delayedStartCoroutine == null)
+                    delayedStartCoroutine = StartCoroutine(IniciarSecuenciaConDelay(0.5f));
+            }
+            else
+            {
+                if (delayedStartCoroutine != null) StopCoroutine(delayedStartCoroutine);
+                EmpezarJuego();
+            }
+        }
     }
 
     // ==================== FLUJO DEL JUEGO ====================
+
+    void EmpezarJuego()
+    {
+        esperandoInicio = false;
+        IniciarRonda();
+    }
+
+    IEnumerator IniciarSecuenciaConDelay(float delay)
+    {
+        yield return new WaitForSeconds(delay);
+        if (esperandoInicio)
+        {
+            EmpezarJuego();
+        }
+    }
 
     void IniciarRonda()
     {
@@ -80,40 +160,33 @@ public class CollarManager : MonoBehaviour
         indiceJugador = 0;
         secuenciaActual.Clear();
 
-        // Actualizar diálogo del guía según la ronda
-        MostrarDialogo(rondaActual);
-
-        // Generar nueva secuencia (aumenta en 1 cada ronda)
         int longitud = longitudSecuenciaInicial + rondaActual;
         for (int i = 0; i < longitud; i++)
         {
             secuenciaActual.Add(Random.value > 0.5f);
         }
 
-        // Empezar a mostrar la secuencia
         StartCoroutine(ReproducirSecuencia());
     }
 
     IEnumerator ReproducirSecuencia()
     {
-        // Pequeña pausa antes de empezar
         yield return new WaitForSeconds(0.5f);
 
         foreach (bool esIzquierda in secuenciaActual)
         {
-            // Iluminar
             Image boton = esIzquierda ? fondoBotonIzquierda : fondoBotonDerecha;
-            boton.color = colorResaltado;
 
+            if (audioSource != null && sonidoSecuencia != null)
+                audioSource.PlayOneShot(sonidoSecuencia);
+
+            boton.color = colorResaltado;
             yield return new WaitForSeconds(tiempoEncendido);
 
-            // Apagar
             boton.color = colorNormal;
-
             yield return new WaitForSeconds(tiempoApagado);
         }
 
-        // Terminó la reproducción, ahora le toca al jugador
         aceptandoInput = true;
     }
 
@@ -121,16 +194,17 @@ public class CollarManager : MonoBehaviour
     {
         if (!aceptandoInput || juegoTerminado) return;
 
-        // Efecto visual al presionar el jugador
         Image botonPresionado = esIzquierda ? fondoBotonIzquierda : fondoBotonDerecha;
-        StartCoroutine(FeedbackVisualJugador(botonPresionado));
 
-        // Comprobar si acertó
         if (esIzquierda == secuenciaActual[indiceJugador])
         {
+            if (audioSource != null && sonidoAcierto != null)
+                audioSource.PlayOneShot(sonidoAcierto);
+
+            StartCoroutine(FeedbackBotonExitoso(botonPresionado));
+
             indiceJugador++;
 
-            // Si completó toda la secuencia
             if (indiceJugador >= secuenciaActual.Count)
             {
                 aceptandoInput = false;
@@ -139,27 +213,41 @@ public class CollarManager : MonoBehaviour
         }
         else
         {
-            // Falló
+            if (audioSource != null && sonidoError != null)
+                audioSource.PlayOneShot(sonidoError);
+
             aceptandoInput = false;
-            StartCoroutine(FalloRonda(botonPresionado));
+
+            // AUMENTAR CONTADOR DE ERRORES
+            erroresActuales++;
+            ActualizarTextoErrores();
+
+            if (erroresActuales >= maxErrores)
+            {
+                StartCoroutine(GameOver());
+            }
+            else
+            {
+                StartCoroutine(FalloRonda(botonPresionado));
+            }
         }
     }
 
     void RondaCompletada()
     {
-        rondaActual++;
+        if (audioSource != null && sonidoRondaCompletada != null)
+            audioSource.PlayOneShot(sonidoRondaCompletada);
 
-        // Mover los collares un poco más cerca
+        rondaActual++;
         MoverCollares();
 
-        // Comprobar si ya ganó
         if (rondaActual >= totalRondas)
         {
             TerminarJuego();
         }
         else
         {
-            // Preparar la siguiente ronda tras una pausa
+            MostrarDialogo(rondaActual);
             Invoke(nameof(IniciarRonda), 1.5f);
         }
     }
@@ -170,25 +258,71 @@ public class CollarManager : MonoBehaviour
         yield return new WaitForSeconds(0.5f);
         boton.color = colorNormal;
 
-        // Reiniciar la misma ronda (misma longitud)
         Invoke(nameof(IniciarRonda), 1f);
+    }
+
+    IEnumerator GameOver()
+    {
+        Image boton = fondoBotonIzquierda; // No importa cuál, usaremos ambos
+        fondoBotonIzquierda.color = colorError;
+        fondoBotonDerecha.color = colorError;
+
+        juegoTerminado = true;
+        yield return new WaitForSeconds(1f); // Pequeña pausa para que se asimile el error
+
+        if (panelDerrota != null) panelDerrota.SetActive(true);
+
+        // --- DETENER MÚSICA ---
+        StartCoroutine(FadeOutMusica(1f)); // Un poco más rápido porque es derrota
+
+        fondoBotonIzquierda.color = colorError;
+        fondoBotonDerecha.color = colorError;
+
+        juegoTerminado = true;
+        yield return new WaitForSeconds(1f);
+
+        if (panelDerrota != null) panelDerrota.SetActive(true);
     }
 
     // ==================== VISUALES Y EXTRAS ====================
 
+
+    IEnumerator FadeOutMusica(float duracion)
+    {
+        if (fuenteMusica == null) yield break;
+
+        float volumenInicial = fuenteMusica.volume;
+        float t = 0;
+
+        while (t < duracion)
+        {
+            t += Time.deltaTime;
+            fuenteMusica.volume = Mathf.Lerp(volumenInicial, 0f, t / duracion);
+            yield return null;
+        }
+
+        fuenteMusica.Stop();
+        fuenteMusica.volume = volumenInicial; // Restaurar el volumen por si reinician el nivel
+    }
+
+    void ActualizarTextoErrores()
+    {
+        if (textoErrores != null)
+            textoErrores.text = $"Movimientos erróneos: {erroresActuales}/{maxErrores}";
+    }
+
     void MoverCollares()
     {
-        // Se mueven según el porcentaje de rondas completadas
         float porcentaje = (float)rondaActual / totalRondas;
         collarIzquierda.anchoredPosition = Vector2.Lerp(posOriginalIzq, posObjetivoIzq, porcentaje);
         collarDerecha.anchoredPosition = Vector2.Lerp(posOriginalDer, posObjetivoDer, porcentaje);
     }
 
-    IEnumerator FeedbackVisualJugador(Image boton)
+    IEnumerator FeedbackBotonExitoso(Image boton)
     {
         boton.color = colorResaltado;
         yield return new WaitForSeconds(0.15f);
-        if (aceptandoInput) boton.color = colorNormal; // Solo apagar si no falló
+        boton.color = colorNormal;
     }
 
     void TerminarJuego()
@@ -199,10 +333,30 @@ public class CollarManager : MonoBehaviour
         collarDerecha.gameObject.SetActive(false);
         collarFinal.SetActive(true);
 
-        // Forzar el último diálogo (el de la victoria)
         MostrarDialogo(dialogos.Length - 1);
-
         StartCoroutine(AnimacionAparicionFinal());
+
+        // Invocar el panel de victoria con delay
+        Invoke(nameof(MostrarPanelVictoria), delayPanelVictoria);
+
+        // --- DETENER MÚSICA ---
+        StartCoroutine(FadeOutMusica(1.5f)); // Se desvanece en 1.5 segundos
+
+        collarIzquierda.gameObject.SetActive(false);
+        collarDerecha.gameObject.SetActive(false);
+        collarFinal.SetActive(true);
+
+        MostrarDialogo(dialogos.Length - 1);
+        StartCoroutine(AnimacionAparicionFinal());
+
+        Invoke(nameof(MostrarPanelVictoria), delayPanelVictoria);
+
+
+    }
+
+    void MostrarPanelVictoria()
+    {
+        if (panelVictoria != null) panelVictoria.SetActive(true);
     }
 
     IEnumerator AnimacionAparicionFinal()
@@ -247,6 +401,22 @@ public class CollarManager : MonoBehaviour
             textoGuia.maxVisibleCharacters = i;
             yield return new WaitForSeconds(0.03f);
         }
+
         corrutinaTipeo = null;
+
+        if (esperandoInicio)
+        {
+            if (delayedStartCoroutine == null)
+                delayedStartCoroutine = StartCoroutine(IniciarSecuenciaConDelay(1f));
+        }
+    }
+
+    public void ReintentarNivel()
+    {
+        // Recarga la escena actual usando su índice en el Build Settings
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+
+        // Opcional: Si usas un sistema de pausa en tu juego, reiniciamos el tiempo
+        Time.timeScale = 1f;
     }
 }
