@@ -37,7 +37,7 @@ public class SecuenciaPaneles : MonoBehaviour
 
     void Start()
     {
-        // que todos esten apagados al inicio
+        // que todos estén apagados al inicio
 
         for (int i = 0; i < paneles.Length; i++)
             paneles[i].SetActive(false);
@@ -49,7 +49,7 @@ public class SecuenciaPaneles : MonoBehaviour
     {
         paneles[index].SetActive(true);
 
-        // botón de saltar si esta en ese panel
+        // botón de saltar si está en ese panel
         botonSaltarActual = BuscarBotonSaltar(paneles[index]);
         if (botonSaltarActual != null)
         {
@@ -121,9 +121,16 @@ public class SecuenciaPaneles : MonoBehaviour
 
         escribiendoTexto = false;
 
-        // si es el último panel, o uno que espera clic, no avanza solo
-        if (panelActualIndex == paneles.Length - 1 || EsperaClic(panelActualIndex))
+        // si es un panel que espera clic, no avanza solo
+        if (EsperaClic(panelActualIndex))
             yield break;
+
+        // si es el último panel, pasa directo a la siguiente escena apenas termina el diálogo
+        if (panelActualIndex == paneles.Length - 1)
+        {
+            SiguientePanel();
+            yield break;
+        }
 
         yield return new WaitForSeconds(esperaAntesDeAvanzar);
         SiguientePanel();
@@ -131,15 +138,22 @@ public class SecuenciaPaneles : MonoBehaviour
 
     IEnumerator EsperarYAvanzar()
     {
-        // si es el último panel, o uno que espera clic, no avanza solo
-        if (panelActualIndex == paneles.Length - 1 || EsperaClic(panelActualIndex))
+        // si es un panel que espera clic, no avanza solo
+        if (EsperaClic(panelActualIndex))
             yield break;
+
+        // si es el último panel, pasa directo a la siguiente escena
+        if (panelActualIndex == paneles.Length - 1)
+        {
+            SiguientePanel();
+            yield break;
+        }
 
         yield return new WaitForSeconds(esperaAntesDeAvanzar);
         SiguientePanel();
     }
 
-    // llamado cuando el jugador porime el boton 
+    // llamado cuando el jugador presiona el botón
     void OnClicSaltar()
     {
         if (audioSourceClicBoton != null && sonidoClicBoton != null)
@@ -149,7 +163,7 @@ public class SecuenciaPaneles : MonoBehaviour
 
         if (escribiendoTexto && texto != null)
         {
-            // completa el texto de inmediato cuando le de clic
+            // completa el texto de inmediato cuando le dé clic
             StopCoroutine(coroutineActual);
             texto.maxVisibleCharacters = texto.text.Length;
             escribiendoTexto = false;
@@ -178,4 +192,3 @@ public class SecuenciaPaneles : MonoBehaviour
         }
     }
 }
-

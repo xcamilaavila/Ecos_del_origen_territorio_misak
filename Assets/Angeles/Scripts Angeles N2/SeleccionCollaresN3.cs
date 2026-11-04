@@ -5,9 +5,10 @@ using UnityEngine.UI;
 
 /// <summary>
 /// Va en el objeto "Intro 3".
-/// - Toca un collar incorrecto (rojo/verde) -> se activa "Intro incorrecto".
+/// - Toca un collar incorrecto (rojo/verde) -> suena, se sacude y se activa "Intro incorrecto".
 /// - Botón Reintentar -> se oculta "Intro incorrecto" y se puede volver a elegir.
-/// - Toca todos los collares correctos (blanco y azul) -> se activa "Intro correcto".
+/// - Toca un collar correcto (blanco/azul) -> suena, salta y queda más grande.
+/// - Toca todos los correctos -> se activa "Intro correcto" y luego pasa a Intro 4.
 /// Los collares son Images con el script CollarClickable (sin Button).
 /// </summary>
 public class SeleccionCollaresN3 : MonoBehaviour
@@ -22,8 +23,19 @@ public class SeleccionCollaresN3 : MonoBehaviour
     [Header("Botón Reintentar (está dentro de Intro incorrecto)")]
     [SerializeField] private Button botonReintentar;
 
+    [Header("Secuencia de paneles (objeto 'Secuencia')")]
+    [SerializeField] private SecuenciaPaneles secuencia;
+
     [Header("Opcional")]
     [SerializeField] private float retrasoPanelCorrecto = 0.6f;
+    [SerializeField] private float duracionPanelCorrecto = 4f;
+    [SerializeField] private float retrasoPanelIncorrecto = 0.5f; // tiempo para ver la sacudida
+
+    [Header("Sonidos")]
+    [SerializeField] private AudioSource audioSourceEfectos;
+    [SerializeField] private AudioClip sonidoCorrecto;   // blanco o azul
+    [SerializeField] private AudioClip sonidoIncorrecto; // rojo o verde
+    [SerializeField] private AudioClip sonidoExito;      // opcional: al acertar los dos
 
     private readonly HashSet<CollarClickable> seleccionados = new HashSet<CollarClickable>();
     private int totalCorrectos;
@@ -31,7 +43,6 @@ public class SeleccionCollaresN3 : MonoBehaviour
 
     private void Awake()
     {
-        // Validaciones: avisan exactamente qué falta asignar en el Inspector
         if (collares == null || collares.Length == 0)
         {
             Debug.LogError("[SeleccionCollaresN3] El arreglo 'Collares' está vacío.", this);
@@ -48,10 +59,14 @@ public class SeleccionCollaresN3 : MonoBehaviour
                 return;
             }
             if (collares[i].esCorrecto) totalCorrectos++;
+
+            if (collares[i].GetComponent<AnimacionCollar>() == null)
+                Debug.LogWarning($"[SeleccionCollaresN3] El collar '{collares[i].name}' no tiene AnimacionCollar.", collares[i]);
         }
 
         if (introIncorrecto == null) Debug.LogError("[SeleccionCollaresN3] Falta asignar 'Intro Incorrecto'.", this);
         if (introCorrecto == null) Debug.LogError("[SeleccionCollaresN3] Falta asignar 'Intro Correcto'.", this);
+        if (secuencia == null) Debug.LogError("[SeleccionCollaresN3] Falta asignar 'Secuencia'.", this);
 
         if (botonReintentar == null)
             Debug.LogError("[SeleccionCollaresN3] Falta asignar 'Boton Reintentar'.", this);
@@ -70,17 +85,23 @@ public class SeleccionCollaresN3 : MonoBehaviour
     {
         if (bloqueado) return;
 
+        AnimacionCollar anim = collar.GetComponent<AnimacionCollar>();
+
         if (!collar.esCorrecto)
         {
             bloqueado = true;
             SetCollaresInteractuables(false);
-            introIncorrecto.SetActive(true);
+            Reproducir(sonidoIncorrecto);
+            if (anim != null) anim.Sacudir();
+            StartCoroutine(MostrarIncorrecto());
             return;
         }
 
         if (!seleccionados.Add(collar)) return; // ya estaba elegido
 
         collar.MostrarBrillo(true);
+        Reproducir(sonidoCorrecto);
+        if (anim != null) anim.Saltar();
 
         if (seleccionados.Count >= totalCorrectos)
         {
@@ -89,11 +110,31 @@ public class SeleccionCollaresN3 : MonoBehaviour
         }
     }
 
+    private IEnumerator MostrarIncorrecto()
+    {
+        yield return new WaitForSeconds(retrasoPanelIncorrecto);
+        introIncorrecto.SetActive(true);
+    }
+
     private IEnumerator MostrarCorrecto()
     {
         SetCollaresInteractuables(false);
         yield return new WaitForSeconds(retrasoPanelCorrecto);
         introCorrecto.SetActive(true);
+        Reproducir(sonidoExito);
+
+        // deja visible "Intro correcto" un momento y luego pasa a Intro 4
+        yield return new WaitForSeconds(duracionPanelCorrecto);
+        ContinuarDesdeCorrecto();
+    }
+
+    // También se puede llamar desde un botón (On Click) dentro de "Intro correcto"
+    public void ContinuarDesdeCorrecto()
+    {
+        introCorrecto.SetActive(false);
+
+        if (secuencia != null)
+            secuencia.AvanzarDesdePin(); // cierra Intro 3 y muestra Intro 4
     }
 
     private void ReiniciarEstado()
@@ -106,7 +147,12 @@ public class SeleccionCollaresN3 : MonoBehaviour
         introCorrecto.SetActive(false);
 
         foreach (var c in collares)
+        {
             c.MostrarBrillo(false);
+
+            AnimacionCollar anim = c.GetComponent<AnimacionCollar>();
+            if (anim != null) anim.ResetearVisual();
+        }
 
         SetCollaresInteractuables(true);
     }
@@ -115,5 +161,11 @@ public class SeleccionCollaresN3 : MonoBehaviour
     {
         foreach (var c in collares)
             c.interactuable = valor;
+    }
+
+    private void Reproducir(AudioClip clip)
+    {
+        if (audioSourceEfectos != null && clip != null)
+            audioSourceEfectos.PlayOneShot(clip);
     }
 }
