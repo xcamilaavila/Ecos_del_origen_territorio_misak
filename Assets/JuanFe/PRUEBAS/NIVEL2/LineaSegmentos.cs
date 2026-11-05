@@ -75,8 +75,8 @@ public class LineaSegmentos : MonoBehaviour
             }
         }
 
-        // 2. INPUT (Bloqueado durante el tutorial)
-        if (manager != null && manager.TutorialActivo) return;
+        // 2. INPUT (Bloqueado durante el tutorial o si el juego terminó)
+        if (manager != null && (manager.TutorialActivo || manager.JuegoTerminado)) return;
 
         bool down = false, held = false, up = false;
         Vector2 screenPos = Vector2.zero;
@@ -144,6 +144,9 @@ public class LineaSegmentos : MonoBehaviour
 
     void Cancelar()
     {
+        // Avisar al manager que se falló
+        if (manager != null) manager.RegistrarError();
+
         foreach (var s in segmentos) if (s) s.Reaparecer();
         indiceActual = 0;
         iniciada = false;

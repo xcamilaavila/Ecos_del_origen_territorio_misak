@@ -38,6 +38,14 @@ public class GameManagerOveja : MonoBehaviour
     [Header("HUD")]
     public HUDOveja hud;
 
+    [Header("Sistema de Errores")]
+    public TextMeshProUGUI textoErrores;
+    public GameObject panelDerrota;
+    public int maxErrores = 3;
+
+    private int erroresActuales = 0;
+    private bool juegoPerdido = false;
+
     [Header("Panel de victoria")]
     public GameObject panelVictoria;
     public float delayPanel = 1.5f;
@@ -49,19 +57,12 @@ public class GameManagerOveja : MonoBehaviour
     [Header("Siguiente escena")]
     public string nombreSiguienteEscena = "";
 
-    // ==================== MÚSICA GAMEPLAY ====================
-    [Header("Música del Gameplay")]
-    public AudioSource audioGameplay;
-    public AudioClip musicaGameplay;
-    [Range(0f, 1f)] public float volumenGameplay = 0.5f;
-
     // ==================== TUTORIAL ====================
     [Header("=== TUTORIAL ===")]
-    [Tooltip("Si está desactivado, el tutorial no se ejecuta y el juego empieza directo")]
     public bool ejecutarTutorial = true;
 
     [Header("Tutorial - Objetos a ocultar durante el tutorial")]
-    [Tooltip("Líneas, tijeras, HUD, etc. Se desactivan al inicio y se reactivan al terminar el tutorial")]
+    [Tooltip("Líneas, tijeras, HUD, etc. NO pongas la Oveja aquí.")]
     public GameObject[] objetosOcultosDuranteTutorial;
 
     [Header("Tutorial - Panel")]
@@ -95,9 +96,7 @@ public class GameManagerOveja : MonoBehaviour
     public float pausaPuntuacion = 0.25f;
 
     [Header("Tutorial - Oveja")]
-    [Tooltip("La oveja que aparece durante el tutorial (Image de UI)")]
     public Image ovejaTutorialRenderer;
-    [Tooltip("SpriteRenderer de referencia del que se toma el sprite por defecto de la oveja tutorial")]
     public SpriteRenderer spriteDefaultOvejaTutorial;
 
     // ==================== ESTADO INTERNO ====================
@@ -115,6 +114,7 @@ public class GameManagerOveja : MonoBehaviour
     private Coroutine corrutinaCrossfade;
 
     public bool TutorialActivo => tutorialActivo;
+    public bool JuegoTerminado => terminado || juegoPerdido;
 
     // ==================== START ====================
     void Start()
@@ -123,12 +123,20 @@ public class GameManagerOveja : MonoBehaviour
         terminado = false;
         juegoIniciado = false;
 
+        // Reiniciar sistema de errores
+        erroresActuales = 0;
+        juegoPerdido = false;
+        if (panelDerrota != null) panelDerrota.SetActive(false);
         if (panelVictoria != null) panelVictoria.SetActive(false);
+        ActualizarTextoErrores();
 
+        // Ocultar oveja de gameplay al inicio
         if (ovejaRenderer != null) ovejaRenderer.gameObject.SetActive(false);
 
+        // Ocultar objetos del gameplay (líneas, tijeras, HUD, etc.)
         OcultarObjetosGameplay();
 
+        // Iniciar Tutorial o Juego directo
         if (ejecutarTutorial && dialogosTutorial != null && dialogosTutorial.Length > 0)
             IniciarTutorial();
         else
@@ -164,18 +172,10 @@ public class GameManagerOveja : MonoBehaviour
 
     void SiguienteDialogoTutorial()
     {
-        if (dialogosTutorial == null || dialogosTutorial.Length == 0)
-        {
-            TerminarTutorial();
-            return;
-        }
+        if (dialogosTutorial == null || dialogosTutorial.Length == 0) { TerminarTutorial(); return; }
 
         indiceTutorial++;
-        if (indiceTutorial >= dialogosTutorial.Length)
-        {
-            TerminarTutorial();
-            return;
-        }
+        if (indiceTutorial >= dialogosTutorial.Length) { TerminarTutorial(); return; }
 
         MostrarLineaTutorial(dialogosTutorial[indiceTutorial]);
     }
@@ -223,11 +223,7 @@ public class GameManagerOveja : MonoBehaviour
         float aspectSprite = sprite.rect.width / sprite.rect.height;
         float alto = guiaAlturaObjetivo;
         float ancho = alto * aspectSprite;
-        if (ancho > guiaAnchoMaximo)
-        {
-            ancho = guiaAnchoMaximo;
-            alto = ancho / aspectSprite;
-        }
+        if (ancho > guiaAnchoMaximo) { ancho = guiaAnchoMaximo; alto = ancho / aspectSprite; }
         imagenGuiaTutorial.preserveAspect = guiaPreserveAspect;
         imagenGuiaTutorial.rectTransform.sizeDelta = new Vector2(ancho, alto);
     }
@@ -240,17 +236,9 @@ public class GameManagerOveja : MonoBehaviour
     void ActualizarTutorial()
     {
         if (enTransicionFondo) return;
-
         bool tap = Input.GetMouseButtonDown(0) || (Input.touchCount > 0 && Input.GetTouch(0).phase == TouchPhase.Began);
-
         if (!tap) return;
-
-        if (estaEscribiendo)
-        {
-            CompletarTipeo();
-            return;
-        }
-
+        if (estaEscribiendo) { CompletarTipeo(); return; }
         SiguienteDialogoTutorial();
     }
 
@@ -276,7 +264,6 @@ public class GameManagerOveja : MonoBehaviour
     {
         if (audioTutorialA == null || audioTutorialB == null) return;
         if (fuenteActiva != null && fuenteActiva.clip == nuevoClip && fuenteActiva.isPlaying) return;
-
         if (corrutinaCrossfade != null) { StopCoroutine(corrutinaCrossfade); corrutinaCrossfade = null; }
         corrutinaCrossfade = StartCoroutine(CrossfadeMusica(nuevoClip));
     }
@@ -315,12 +302,7 @@ public class GameManagerOveja : MonoBehaviour
         if (fuente == null) yield break;
         float t = 0f;
         fuente.volume = desde;
-        while (t < duracion)
-        {
-            t += Time.deltaTime;
-            fuente.volume = Mathf.Lerp(desde, hasta, t / duracion);
-            yield return null;
-        }
+        while (t < duracion) { t += Time.deltaTime; fuente.volume = Mathf.Lerp(desde, hasta, t / duracion); yield return null; }
         fuente.volume = hasta;
     }
 
@@ -341,10 +323,12 @@ public class GameManagerOveja : MonoBehaviour
         if (tmp == null) yield break;
         tmp.ForceMeshUpdate();
         int totalCaracteres = tmp.textInfo.characterCount;
+
         for (int i = 0; i <= totalCaracteres; i++)
         {
             tmp.maxVisibleCharacters = i;
             tmp.ForceMeshUpdate();
+
             if (i < totalCaracteres)
             {
                 char c = tmp.textInfo.characterInfo[i].character;
@@ -356,6 +340,7 @@ public class GameManagerOveja : MonoBehaviour
             }
             yield return new WaitForSeconds(velocidadTipeo);
         }
+
         tmp.maxVisibleCharacters = totalCaracteres;
         estaEscribiendo = false;
         corrutinaTipeo = null;
@@ -364,11 +349,7 @@ public class GameManagerOveja : MonoBehaviour
     void CompletarTipeo()
     {
         if (corrutinaTipeo != null) { StopCoroutine(corrutinaTipeo); corrutinaTipeo = null; }
-        if (textoActualTMP != null)
-        {
-            textoActualTMP.ForceMeshUpdate();
-            textoActualTMP.maxVisibleCharacters = textoActualTMP.textInfo.characterCount;
-        }
+        if (textoActualTMP != null) { textoActualTMP.ForceMeshUpdate(); textoActualTMP.maxVisibleCharacters = textoActualTMP.textInfo.characterCount; }
         estaEscribiendo = false;
     }
 
@@ -385,24 +366,12 @@ public class GameManagerOveja : MonoBehaviour
         enTransicionFondo = true;
         float t = 0f;
         Color c = imagenFondoTutorial.color;
-        while (t < duracionFadeFondo)
-        {
-            t += Time.deltaTime;
-            c.a = Mathf.Lerp(1f, 0f, t / duracionFadeFondo);
-            imagenFondoTutorial.color = c;
-            yield return null;
-        }
+        while (t < duracionFadeFondo) { t += Time.deltaTime; c.a = Mathf.Lerp(1f, 0f, t / duracionFadeFondo); imagenFondoTutorial.color = c; yield return null; }
         c.a = 0f; imagenFondoTutorial.color = c;
         imagenFondoTutorial.sprite = nuevoFondo;
 
         t = 0f;
-        while (t < duracionFadeFondo)
-        {
-            t += Time.deltaTime;
-            c.a = Mathf.Lerp(0f, 1f, t / duracionFadeFondo);
-            imagenFondoTutorial.color = c;
-            yield return null;
-        }
+        while (t < duracionFadeFondo) { t += Time.deltaTime; c.a = Mathf.Lerp(0f, 1f, t / duracionFadeFondo); imagenFondoTutorial.color = c; yield return null; }
         c.a = 1f; imagenFondoTutorial.color = c;
         enTransicionFondo = false;
     }
@@ -411,22 +380,19 @@ public class GameManagerOveja : MonoBehaviour
     void TerminarTutorial()
     {
         tutorialActivo = false;
-
-        StopAllCoroutines();
-
+        DetenerTipeo();
         if (panelTutorial != null) panelTutorial.SetActive(false);
         if (ovejaTutorialRenderer != null) ovejaTutorialRenderer.gameObject.SetActive(false);
-
         IniciarJuego();
     }
 
     public void SaltarTutorial()
     {
         if (!tutorialActivo) return;
+        StopAllCoroutines();
         TerminarTutorial();
     }
 
-    // ==================== INICIAR JUEGO ====================
     // ==================== INICIAR JUEGO ====================
     void IniciarJuego()
     {
@@ -435,34 +401,22 @@ public class GameManagerOveja : MonoBehaviour
 
         lineasCompletadas = 0;
         terminado = false;
+        juegoPerdido = false;
 
-        // CORTE TOTAL Y ABSOLUTO DE LA MÚSICA DEL TUTORIAL
-        if (audioTutorialA != null)
-        {
-            audioTutorialA.Stop();
-            audioTutorialA.volume = 0f;
-            audioTutorialA.clip = null; // Quitamos el audio para que no pueda sonar
-            audioTutorialA.enabled = false; // Apagamos el componente
-        }
-        if (audioTutorialB != null)
-        {
-            audioTutorialB.Stop();
-            audioTutorialB.volume = 0f;
-            audioTutorialB.clip = null;
-            audioTutorialB.enabled = false;
-        }
+        // Ocultar paneles estrictamente (sin importar si están en la lista)
+        if (panelTutorial != null) panelTutorial.SetActive(false);
+        if (panelDerrota != null) panelDerrota.SetActive(false);
+        if (panelVictoria != null) panelVictoria.SetActive(false);
 
-        // Iniciamos la música del gameplay bruscamente
-        if (audioGameplay != null && musicaGameplay != null)
-        {
-            audioGameplay.clip = musicaGameplay;
-            audioGameplay.volume = volumenGameplay;
-            audioGameplay.loop = true;
-            audioGameplay.Play();
-        }
-
+        // Reactivar objetos del gameplay
         MostrarObjetosGameplay();
 
+        // ¡AQUÍ ESTÁ EL TRUCO! Nos aseguramos de apagar los paneles OTRA VEZ
+        // Por si el MostrarObjetosGameplay los encendió por error
+        if (panelDerrota != null) panelDerrota.SetActive(false);
+        if (panelVictoria != null) panelVictoria.SetActive(false);
+
+        // Encender la oveja del juego
         if (ovejaRenderer != null)
         {
             ovejaRenderer.gameObject.SetActive(true);
@@ -470,13 +424,12 @@ public class GameManagerOveja : MonoBehaviour
         }
 
         if (hud) hud.Actualizar(0);
-        if (panelVictoria != null) panelVictoria.SetActive(false);
+        ActualizarTextoErrores();
     }
-
-    // ==================== GAMEPLAY ====================
+    // ==================== GAMEPLAY Y ERRORES ====================
     public void LineaCompletada(LineaSegmentos l)
     {
-        if (!juegoIniciado || terminado) return;
+        if (!juegoIniciado || JuegoTerminado) return;
 
         lineasCompletadas++;
         if (hud) hud.Actualizar(lineasCompletadas);
@@ -484,31 +437,54 @@ public class GameManagerOveja : MonoBehaviour
         if (lineasCompletadas >= lineas.Length)
         {
             terminado = true;
-            if (ovejaRenderer && ovejaPelona)
-                ovejaRenderer.sprite = ovejaPelona;
+
+            if (ovejaRenderer)
+            {
+                if (ovejaPelona) ovejaRenderer.sprite = ovejaPelona;
+
+                // ¡AQUÍ ESTÁ LA MAGIA!
+                // Le devolvemos el orden a 0 para que el PanelVictoria la tape
+                ovejaRenderer.sortingOrder = 0;
+            }
+
             Invoke(nameof(MostrarPanel), delayPanel);
         }
     }
 
     void MostrarPanel()
     {
-        if (audioGameplay != null && audioGameplay.isPlaying)
-        {
-            audioGameplay.Stop();
-        }
-
         if (panelVictoria) panelVictoria.SetActive(true);
-        if (sonidoVictoria)
-            AudioSource.PlayClipAtPoint(sonidoVictoria, Camera.main.transform.position, volumenVictoria);
+        if (sonidoVictoria) AudioSource.PlayClipAtPoint(sonidoVictoria, Camera.main.transform.position, volumenVictoria);
+    }
+
+    public void RegistrarError()
+    {
+        if (JuegoTerminado) return;
+
+        erroresActuales++;
+        ActualizarTextoErrores();
+
+        if (erroresActuales >= maxErrores)
+        {
+            juegoPerdido = true;
+            if (panelDerrota != null) panelDerrota.SetActive(true);
+        }
+    }
+
+    void ActualizarTextoErrores()
+    {
+        if (textoErrores != null)
+            textoErrores.text = $"Errores: {erroresActuales}/{maxErrores}";
+    }
+
+    public void ReintentarNivel()
+    {
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 
     public void IrASiguienteEscena()
     {
-        if (string.IsNullOrEmpty(nombreSiguienteEscena))
-        {
-            Debug.LogWarning("No se configuró la siguiente escena.");
-            return;
-        }
+        if (string.IsNullOrEmpty(nombreSiguienteEscena)) return;
         SceneManager.LoadScene(nombreSiguienteEscena);
     }
 }
