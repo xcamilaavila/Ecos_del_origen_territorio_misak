@@ -3,12 +3,15 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using Santiago.Voces;
 
 namespace EcosDelOrigen.Santiago.Hilado
 {
     public class HiladoGameManager : MonoBehaviour
     {
         [SerializeField] private HiladoAudioController audioNivel;
+        [SerializeField] private RemediosVozGuia vozGuia;
+        private DialogoGuia dialogoDerrota;
         [Header("Conexion y UI")]
         [SerializeField] private HiladoTutorialManager tutorial;
         [SerializeField] private RectTransform areaBotones;
@@ -288,6 +291,7 @@ namespace EcosDelOrigen.Santiago.Hilado
 
         private void ResolverBoton(BotonTemporal temporal, bool acierto)
         {
+            if (global::Santiago.Pausa.PausaGlobal.Suspendido) return;
             // Retirar primero evita contar dos veces un toque o un boton vencido.
             if (estado != Estado.Jugando || !botones.Remove(temporal)) return;
             temporal.boton.interactable = false;
@@ -367,12 +371,15 @@ namespace EcosDelOrigen.Santiago.Hilado
             textoReintentar.maxVisibleCharacters = int.MaxValue;
             panelPerdiste.transform.SetAsLastSibling();
             panelPerdiste.SetActive(true);
+            if (vozGuia != null) dialogoDerrota = vozGuia.Mostrar(textoMensajeDerrota, mensajeDerrota, 8);
             if (audioNivel != null) audioNivel.Perder();
         }
 
         public void Reintentar()
         {
+            if (global::Santiago.Pausa.PausaGlobal.Suspendido) return;
             if (estado != Estado.Terminado || panelPerdiste == null || !panelPerdiste.activeSelf) return;
+            if (vozGuia != null) vozGuia.Detener(dialogoDerrota);
             panelPerdiste.SetActive(false);
             RestaurarGuia();
             estado = Estado.Inactivo;
@@ -409,6 +416,7 @@ namespace EcosDelOrigen.Santiago.Hilado
 
         private void OnDisable()
         {
+            if (vozGuia != null) vozGuia.Detener(dialogoDerrota);
             RestaurarRotacionHuso();
             if (!EnCurso && (panelPerdiste == null || !panelPerdiste.activeSelf)) return;
             if (audioNivel != null) audioNivel.DetenerHilado();

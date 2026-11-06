@@ -3,12 +3,16 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
+using Santiago.Voces;
 
 namespace EcosDelOrigen.Santiago.Hilado
 {
     public class TintadoLanaManager : MonoBehaviour
     {
         [SerializeField] private HiladoAudioController audioNivel;
+        [SerializeField] private RemediosVozGuia vozGuia;
+        [SerializeField] private HiladoTutorialManager controladorHilado;
+        private DialogoGuia dialogoVoz;
         [Header("UI de tintado")]
         [SerializeField] private TMP_Text textoDialogo;
         [SerializeField] private Button botonSaltar;
@@ -40,7 +44,8 @@ namespace EcosDelOrigen.Santiago.Hilado
         private Coroutine escritura;
         private Coroutine avance;
         public bool PuedeArrastrarTinte => isActiveAndEnabled && inicializado && estado == Estado.Pintando;
-        public bool PuedeContinuar => inicializado && estado == Estado.Preparadas && !escribiendo;
+        public bool PuedeContinuar => inicializado && estado == Estado.Preparadas &&
+            (vozGuia != null ? dialogoVoz != null && dialogoVoz.PuedeContinuar : !escribiendo);
 
         private void Awake()
         {
@@ -65,14 +70,19 @@ namespace EcosDelOrigen.Santiago.Hilado
             lanaParaPintar.sprite = lanaBlanca;
             lanaParaPintar.gameObject.SetActive(false);
             lanasPreparadas.SetActive(false);
-            MostrarDialogo(dialogoIntroduccion);
+            MostrarDialogo(dialogoIntroduccion, 9);
             ActualizarSaltar();
             avance = StartCoroutine(AvanzarTrasDialogo());
         }
 
-        private void MostrarDialogo(string contenido)
+        private void MostrarDialogo(string contenido, int numero)
         {
             CompletarTexto();
+            if (vozGuia != null)
+            {
+                dialogoVoz = vozGuia.Mostrar(textoDialogo, contenido, numero, segundosPorLetra);
+                return;
+            }
             textoDialogo.text = contenido;
             textoDialogo.maxVisibleCharacters = 0;
             textoDialogo.ForceMeshUpdate();
@@ -106,15 +116,33 @@ namespace EcosDelOrigen.Santiago.Hilado
         private IEnumerator AvanzarTrasDialogo()
         {
             while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
-            while (escribiendo) yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
-            yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSecondsRealtime(pausaTrasDialogo));
+            if (vozGuia != null)
+                yield return global::Santiago.Pausa.PausaGlobal.Esperar(vozGuia.Esperar(dialogoVoz));
+            else
+            {
+                while (escribiendo) yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
+                yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSecondsRealtime(pausaTrasDialogo));
+            }
             avance = null;
             Avanzar();
         }
 
         public void Saltar()
         {
+            if (global::Santiago.Pausa.PausaGlobal.Suspendido) return;
             if (!isActiveAndEnabled || estado == Estado.Pintando) return;
+            if (vozGuia != null)
+            {
+                if (vozGuia.IntentarSaltar(dialogoVoz, out bool avanzar) && avanzar)
+                {
+                    if (estado == Estado.Preparadas)
+                    {
+                        if (controladorHilado != null) controladorHilado.CambiarAEscenaSiguiente();
+                    }
+                    else Avanzar();
+                }
+                return;
+            }
             if (escribiendo) { CompletarTexto(); return; }
             Avanzar();
         }
@@ -128,21 +156,24 @@ namespace EcosDelOrigen.Santiago.Hilado
             {
                 estado = Estado.Pintando;
                 lanaParaPintar.gameObject.SetActive(true);
-                MostrarDialogo(dialogoInteraccion);
+                MostrarDialogo(dialogoInteraccion, 10);
             }
             else
             {
                 estado = Estado.Preparadas;
                 lanaParaPintar.gameObject.SetActive(false);
                 lanasPreparadas.SetActive(true);
-                MostrarDialogo(dialogoLanasPreparadas);
+                MostrarDialogo(dialogoLanasPreparadas, 12);
                 alPrepararLanas.Invoke();
+                if (vozGuia != null && controladorHilado != null)
+                    avance = StartCoroutine(ContinuarTrasLanasPreparadas());
             }
             ActualizarSaltar();
         }
 
         public bool IntentarAplicarTinte(Vector2 posicionPantalla, Camera camaraEvento)
         {
+            if (global::Santiago.Pausa.PausaGlobal.Suspendido) return false;
             if (!PuedeArrastrarTinte || !lanaParaPintar.gameObject.activeInHierarchy ||
                 !RectTransformUtility.RectangleContainsScreenPoint(lanaParaPintar.rectTransform,
                     posicionPantalla, camaraEvento)) return false;
@@ -150,7 +181,7 @@ namespace EcosDelOrigen.Santiago.Hilado
             if (audioNivel != null) audioNivel.PintarLana();
             lanaParaPintar.sprite = lanaRoja;
             tinte.gameObject.SetActive(false);
-            MostrarDialogo(dialogoFelicitacion);
+            MostrarDialogo(dialogoFelicitacion, 11);
             ActualizarSaltar();
             avance = StartCoroutine(AvanzarTrasDialogo());
             return true;
@@ -167,8 +198,16 @@ namespace EcosDelOrigen.Santiago.Hilado
             botonSaltar.gameObject.SetActive(estado != Estado.Pintando);
         }
 
+        private IEnumerator ContinuarTrasLanasPreparadas()
+        {
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(vozGuia.Esperar(dialogoVoz));
+            avance = null;
+            controladorHilado.CambiarAEscenaSiguiente();
+        }
+
         private void OnDisable()
         {
+            if (vozGuia != null) vozGuia.Detener(dialogoVoz);
             if (avance != null) StopCoroutine(avance);
             avance = null;
             CompletarTexto();

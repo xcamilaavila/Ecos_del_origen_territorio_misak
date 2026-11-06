@@ -1,0 +1,18 @@
+[
+    {
+        "Path":  "Assets/Scenes/Nivel 2 - escenas/4- Santiago.unity",
+        "Sha256":  "AF37AB576F7B7B93DB13294D120D60A945A91E8502E6CB4CE3DA2906D98A3D5A"
+    },
+    {
+        "Path":  "Assets/Santiago/Scripts/HiladoTutorialManager.cs",
+        "Sha256":  "6C1007EDEBF8881DB069BA2D41F15F1081C6802B07A6E230C3BD71E394F7014C"
+    },
+    {
+        "Path":  "Assets/Santiago/Scripts/HiladoGameManager.cs",
+        "Sha256":  "D1D0EDAEB63D3EEFE32B91FF7F03C3DF8EA94AD98A1DD9E3DB3319E5FEB24935"
+    },
+    {
+        "Path":  "Assets/Santiago/Scripts/TintadoLanaManager.cs",
+        "Sha256":  "A0FCF9BB4B24CD378CD7ED6E6821405DDABCDD6C6A6A090246B09083DFF71A5D"
+    }
+]

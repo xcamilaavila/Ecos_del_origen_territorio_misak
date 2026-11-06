@@ -5,12 +5,16 @@ using UnityEngine.Serialization;
 using UnityEngine.UI;
 using UnityEngine.Events;
 using UnityEngine.SceneManagement;
+using Santiago.Voces;
 
 namespace EcosDelOrigen.Santiago.Hilado
 {
     public class HiladoTutorialManager : MonoBehaviour
     {
         [SerializeField] private HiladoAudioController audioNivel;
+        [SerializeField] private RemediosVozGuia vozGuia;
+        private DialogoGuia dialogoVoz;
+        private Coroutine avanceTintado;
         [Header("Pantallas")]
         [SerializeField] private GameObject panelTablero;
         [SerializeField] private GameObject panelSeleccion;
@@ -183,15 +187,14 @@ namespace EcosDelOrigen.Santiago.Hilado
         private void Start()
         {
             if (!enabled) return;
-            MostrarDialogo(textoDialogoTablero, dialogoTablero);
+            MostrarDialogo(textoDialogoTablero, dialogoTablero, 1);
             avanceTablero = StartCoroutine(AvanzarTrasDialogoTablero());
         }
 
         private IEnumerator AvanzarTrasDialogoTablero()
         {
             while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
-            while (escribiendo) yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
-            yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSecondsRealtime(pausaTrasTablero));
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(EsperarDialogo(pausaTrasTablero));
             while (minijuegoActivo) yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
 
             avanceTablero = null;
@@ -200,6 +203,7 @@ namespace EcosDelOrigen.Santiago.Hilado
 
         private void Saltar()
         {
+            if (global::Santiago.Pausa.PausaGlobal.Suspendido) return;
             if (panelSiguienteSeccion != null && panelSiguienteSeccion.activeInHierarchy)
             {
                 var tintado = panelSiguienteSeccion.GetComponent<TintadoLanaManager>();
@@ -212,7 +216,12 @@ namespace EcosDelOrigen.Santiago.Hilado
             }
             if (!isActiveAndEnabled || minijuegoActivo || estado == Estado.Seleccion) return;
 
-            if (escribiendo)
+            if (vozGuia != null)
+            {
+                if (!vozGuia.IntentarSaltar(dialogoVoz, out bool avanzar) || !avanzar) return;
+            }
+
+            if (vozGuia == null && escribiendo)
             {
                 CompletarTexto();
                 return;
@@ -227,6 +236,7 @@ namespace EcosDelOrigen.Santiago.Hilado
 
         public void CambiarAEscenaSiguiente()
         {
+            if (global::Santiago.Pausa.PausaGlobal.Suspendido) return;
             if (cambiandoEscena || minijuegoActivo || estado != Estado.Finalizado || !trabajandoCafe) return;
             if (panelSiguienteSeccion == null || !panelSiguienteSeccion.activeInHierarchy) return;
             var tintado = panelSiguienteSeccion.GetComponent<TintadoLanaManager>();
@@ -259,13 +269,18 @@ namespace EcosDelOrigen.Santiago.Hilado
             panelSeleccion.SetActive(true);
             ActualizarBotonesSaltar();
             botonLana.interactable = true;
-            MostrarDialogo(textoDialogoSeleccion, dialogoSeleccion);
+            MostrarDialogo(textoDialogoSeleccion, dialogoSeleccion, 2);
         }
 
-        private void MostrarDialogo(TMP_Text texto, string contenido)
+        private void MostrarDialogo(TMP_Text texto, string contenido, int numero)
         {
             CompletarTexto();
             textoActual = texto;
+            if (vozGuia != null)
+            {
+                dialogoVoz = vozGuia.Mostrar(texto, contenido, numero, segundosPorLetra);
+                return;
+            }
             textoActual.text = contenido;
             textoActual.maxVisibleCharacters = 0;
             textoActual.ForceMeshUpdate();
@@ -305,6 +320,7 @@ namespace EcosDelOrigen.Santiago.Hilado
 
         public bool IntentarEntregarLana(Vector2 posicionPantalla, Camera camaraEvento)
         {
+            if (global::Santiago.Pausa.PausaGlobal.Suspendido) return false;
             if (!PuedeArrastrarLana || !zonaHuso.gameObject.activeInHierarchy ||
                 !RectTransformUtility.RectangleContainsScreenPoint(
                     zonaHuso, posicionPantalla, camaraEvento)) return false;
@@ -315,7 +331,7 @@ namespace EcosDelOrigen.Santiago.Hilado
             botonLana.GetComponent<RectTransform>().position = zonaHuso.position;
             botonLana.interactable = false;
             if (recuadroExplicacion != null) recuadroExplicacion.SetActive(false);
-            MostrarDialogo(textoDialogoSeleccion, dialogoFelicitacion);
+            MostrarDialogo(textoDialogoSeleccion, dialogoFelicitacion, 3);
             secuenciaTrasEntrega = StartCoroutine(MostrarExplicacionTrasFelicitacion());
             return true;
         }
@@ -328,8 +344,7 @@ namespace EcosDelOrigen.Santiago.Hilado
         private IEnumerator MostrarExplicacionTrasFelicitacion()
         {
             while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
-            while (escribiendo) yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
-            yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSecondsRealtime(pausaTrasFelicitacion));
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(EsperarDialogo(pausaTrasFelicitacion));
             while (minijuegoActivo) yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
 
             secuenciaTrasEntrega = null;
@@ -344,7 +359,7 @@ namespace EcosDelOrigen.Santiago.Hilado
             estado = Estado.Explicacion;
             ActualizarBotonesSaltar();
             if (recuadroExplicacion != null) recuadroExplicacion.SetActive(true);
-            MostrarDialogo(textoDialogoSeleccion, dialogoExplicacion);
+            MostrarDialogo(textoDialogoSeleccion, dialogoExplicacion, 4);
             if (minijuego != null)
                 avanceExplicacion = StartCoroutine(AvanzarTrasExplicacion());
         }
@@ -352,8 +367,7 @@ namespace EcosDelOrigen.Santiago.Hilado
         private IEnumerator AvanzarTrasExplicacion()
         {
             while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
-            while (escribiendo) yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
-            yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSecondsRealtime(pausaTrasExplicacion));
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(EsperarDialogo(pausaTrasExplicacion));
             avanceExplicacion = null;
             ComenzarPartida();
         }
@@ -373,6 +387,7 @@ namespace EcosDelOrigen.Santiago.Hilado
 
         public void IniciarMinijuego()
         {
+            if (vozGuia != null) vozGuia.Detener(dialogoVoz);
             estado = Estado.Jugando;
             minijuegoActivo = true;
             ActualizarBotonesSaltar();
@@ -391,19 +406,42 @@ namespace EcosDelOrigen.Santiago.Hilado
             if (!trabajandoCafe && minijuegoCafe != null)
             {
                 estado = Estado.VictoriaBlanca;
-                MostrarDialogo(textoDialogoSeleccion, dialogoVictoriaBlanca);
+                MostrarDialogo(textoDialogoSeleccion, dialogoVictoriaBlanca, 5);
                 ActualizarBotonesSaltar();
                 avanceLanaCafe = StartCoroutine(AvanzarALanaCafe());
                 return;
             }
             estado = Estado.Finalizado;
-            MostrarDialogo(textoDialogoSeleccion, trabajandoCafe ? dialogoVictoriaCafe : dialogoVictoria);
+            MostrarDialogo(textoDialogoSeleccion, trabajandoCafe ? dialogoVictoriaCafe : dialogoVictoria, trabajandoCafe ? 7 : 13);
             ActualizarBotonesSaltar();
+            if (vozGuia != null && trabajandoCafe)
+                avanceTintado = StartCoroutine(ContinuarTrasDialogoFinal());
+        }
+
+        private IEnumerator EsperarDialogo(float pausaSinVoz)
+        {
+            if (vozGuia != null)
+                yield return global::Santiago.Pausa.PausaGlobal.Esperar(vozGuia.Esperar(dialogoVoz));
+            else
+            {
+                while (escribiendo) yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
+                yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSecondsRealtime(pausaSinVoz));
+            }
+        }
+
+        private IEnumerator ContinuarTrasDialogoFinal()
+        {
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(vozGuia.Esperar(dialogoVoz));
+            avanceTintado = null;
+            ContinuarTrasLanas();
         }
 
         private void ContinuarTrasLanas()
         {
             if (estado != Estado.Finalizado || !trabajandoCafe || continuacionEmitida) return;
+            if (avanceTintado != null) StopCoroutine(avanceTintado);
+            avanceTintado = null;
+            if (vozGuia != null) vozGuia.Detener(dialogoVoz);
             continuacionEmitida = true;
             if (panelSiguienteSeccion != null)
             {
@@ -419,8 +457,7 @@ namespace EcosDelOrigen.Santiago.Hilado
         private IEnumerator AvanzarALanaCafe()
         {
             while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
-            while (escribiendo) yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
-            yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSecondsRealtime(pausaTrasFelicitacion));
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(EsperarDialogo(pausaTrasFelicitacion));
             avanceLanaCafe = null;
             MostrarSeleccionCafe();
         }
@@ -457,7 +494,7 @@ namespace EcosDelOrigen.Santiago.Hilado
             botonLana.interactable = true;
             recuadroExplicacion.SetActive(false);
             ActualizarBotonesSaltar();
-            MostrarDialogo(textoDialogoSeleccion, dialogoSeleccionCafe);
+            MostrarDialogo(textoDialogoSeleccion, dialogoSeleccionCafe, 6);
         }
 
         private void ActualizarBotonesSaltar()
@@ -481,6 +518,9 @@ namespace EcosDelOrigen.Santiago.Hilado
 
         private void OnDisable()
         {
+            if (vozGuia != null) vozGuia.Detener(dialogoVoz);
+            if (avanceTintado != null) StopCoroutine(avanceTintado);
+            avanceTintado = null;
             Canvas.preWillRenderCanvases -= AjustarFondos;
             ConfigurarBotonSaltar(botonSaltar, false);
             ConfigurarBotonSaltar(botonSaltarSeleccion, false);

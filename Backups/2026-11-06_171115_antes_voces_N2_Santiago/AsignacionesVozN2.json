@@ -1,0 +1,86 @@
+[
+    {
+        "Numero":  1,
+        "Momento":  "Explicación del volante de huso:",
+        "Texto":  "Para poder volver la isikwan (lana) en hilos, necesitaremos el volante de huso para poder hacer el proceso de hilado",
+        "Audio":  "Assets/OST/Audios Voz Guia/Nivel 2 Audios/Santiago audios/VOZ_M_N2hil_01.mp3",
+        "Guid":  "8382e5936380bc04ab883a3beae9a1b0"
+    },
+    {
+        "Numero":  2,
+        "Momento":  "Selección de la primera lana:",
+        "Texto":  "Selecciona la lana que vas a trabajar y empieza a hilar la lana",
+        "Audio":  "Assets/OST/Audios Voz Guia/Nivel 2 Audios/Santiago audios/VOZ_M_N2hil_02.mp3",
+        "Guid":  "0edd752edd11b5b49b2990e888230273"
+    },
+    {
+        "Numero":  3,
+        "Momento":  "Al colocar la lana en el huso — se utiliza tanto con la blanca como con la café:",
+        "Texto":  "¡Muy bien! Ya colocaste la lana en el volante de huso.",
+        "Audio":  "Assets/OST/Audios Voz Guia/Nivel 2 Audios/Santiago audios/VOZ_M_N2hil_03.mp3",
+        "Guid":  "22d045eadc654c045aa26a05e780f062"
+    },
+    {
+        "Numero":  4,
+        "Momento":  "Explicación del minijuego — compartida por ambas lanas:",
+        "Texto":  "Presiona los botones antes de que desaparezcan para hilar la lana. Cada acierto suma al contador y cada botón perdido cuenta como fallo.",
+        "Audio":  "Assets/OST/Audios Voz Guia/Nivel 2 Audios/Santiago audios/VOZ_M_N2hil_04.mp3",
+        "Guid":  "c019f00883d24124781a199dc933e61b"
+    },
+    {
+        "Numero":  5,
+        "Momento":  "Al completar la lana blanca:",
+        "Texto":  "¡Muy bien! Lograste hilar la lana blanca. Ahora vamos a hacerlo con la lana café.",
+        "Audio":  "Assets/OST/Audios Voz Guia/Nivel 2 Audios/Santiago audios/VOZ_M_N2hil_05.mp3",
+        "Guid":  "ce09e3d969952074386e59fcd77bfda1"
+    },
+    {
+        "Numero":  6,
+        "Momento":  "Selección de la lana café:",
+        "Texto":  "Selecciona la lana café y arrástrala hacia el volante de huso para empezar a hilarla.",
+        "Audio":  "Assets/OST/Audios Voz Guia/Nivel 2 Audios/Santiago audios/VOZ_M_N2hil_06.mp3",
+        "Guid":  "33064d8650ee109478c37ee89f5d1370"
+    },
+    {
+        "Numero":  7,
+        "Momento":  "Al completar la lana café: esta es la frase que quedó guardada en la escena.",
+        "Texto":  "¡Bien hecho! Lo hiciste muy bien. Pintaste todas las lanas del color café.",
+        "Audio":  "Assets/OST/Audios Voz Guia/Nivel 2 Audios/Santiago audios/VOZ_M_N2hil_07.mp3",
+        "Guid":  "86d4b48c1ca3f6f4fa5de449ec0a57b6"
+    },
+    {
+        "Numero":  8,
+        "Momento":  "Al perder el minijuego — compartido por ambas rondas:",
+        "Texto":  "Se perdieron 7 botones. Vuelve a intentarlo para hilar la lana.",
+        "Audio":  "Assets/OST/Audios Voz Guia/Nivel 2 Audios/Santiago audios/VOZ_M_N2hil_08.mp3",
+        "Guid":  "f0fcc79f06da0cc46bbec6e636821646"
+    },
+    {
+        "Numero":  9,
+        "Momento":  "Introducción al tintado:",
+        "Texto":  "Ahora aqui tienes el colorante rosa para asi empezar con la siguiente fase que es el pintar la isikwan (lana)",
+        "Audio":  "Assets/OST/Audios Voz Guia/Nivel 2 Audios/Santiago audios/VOZ_M_N2hil_09.mp3",
+        "Guid":  "90be90dbb08feb949924161ff309412a"
+    },
+    {
+        "Numero":  10,
+        "Momento":  "Instrucción para aplicar el tinte:",
+        "Texto":  "Agarra el colorante y arrastralo sobre la lana blanca. Sueltalo encima de la lana para pintarla.",
+        "Audio":  "Assets/OST/Audios Voz Guia/Nivel 2 Audios/Santiago audios/VOZ_M_N2hil_10.mp3",
+        "Guid":  "2472f0c9a515f7a47a7539b815b9fd10"
+    },
+    {
+        "Numero":  11,
+        "Momento":  "Después de pintar la lana:",
+        "Texto":  "¡Muy bien! Pintaste la lana. Ya podemos continuar con las tres lanas preparadas.",
+        "Audio":  "Assets/OST/Audios Voz Guia/Nivel 2 Audios/Santiago audios/VOZ_M_N2hil_11.mp3",
+        "Guid":  "f93db42f86d16484689353f383a24c91"
+    },
+    {
+        "Numero":  12,
+        "Momento":  "Con las tres lanas preparadas:",
+        "Texto":  "En esta seccion vas a realizar un minijuego llamado tejer la mochila. Para ello vamos a utilizar las lanas blanca, cafe y roja.",
+        "Audio":  "Assets/OST/Audios Voz Guia/Nivel 2 Audios/Santiago audios/VOZ_M_N2hil_12.mp3",
+        "Guid":  "2b0ca046f9aa9594198d83638ff56737"
+    }
+]
