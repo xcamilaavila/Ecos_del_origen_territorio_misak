@@ -30,13 +30,17 @@ public class CollarManager : MonoBehaviour
     public float tiempoApagado = 0.2f;
 
     [Header("Sistema de Errores y Paneles")]
-    public TextMeshProUGUI textoErrores; // El texto en pantalla
-    public GameObject panelDerrota;      // Panel cuando pierde
-    public GameObject panelVictoria;     // Panel cuando gana
-    public float delayPanelVictoria = 2.5f; // Segundos de espera antes de mostrar el panel de victoria
+    public TextMeshProUGUI textoErrores;
+    public GameObject panelDerrota;
+    public GameObject panelVictoria;
+    public float delayPanelVictoria = 2.5f;
 
     private int erroresActuales = 0;
     private int maxErrores = 3;
+
+    [Header("Siguiente Escena")]
+    public string nombreSiguienteEscena = "";
+    public float delaySiguienteEscena = 3f;
 
     [Header("Guía y Diálogos")]
     public Image imagenGuia;
@@ -47,12 +51,20 @@ public class CollarManager : MonoBehaviour
     public AudioSource fuenteMusica;
     public AudioClip clipMusicaFondo;
 
-    [Header("Sonidos")]
-    public AudioSource audioSource;
+    [Header("Sonidos de Interfaz")]
+    public AudioSource audioSource; // Para los sonidos de los botones
     public AudioClip sonidoSecuencia;
     public AudioClip sonidoAcierto;
     public AudioClip sonidoError;
     public AudioClip sonidoRondaCompletada;
+
+    [Header("Voz de los Diálogos y Paneles")]
+    [Tooltip("AudioSource exclusivo para las voces. No poner en Loop.")]
+    public AudioSource audioVozSource;
+
+    [Header("Voces de Fin de Juego")]
+    public AudioClip vozVictoria;
+    public AudioClip vozDerrota;
 
     // Variables internas
     private int rondaActual = 0;
@@ -61,10 +73,19 @@ public class CollarManager : MonoBehaviour
 
     private bool aceptandoInput = false;
     private bool juegoTerminado = false;
-    private Coroutine corrutinaTipeo;
-    private Coroutine delayedStartCoroutine;
 
-    private bool esperandoInicio = true;
+    // Control de diálogos y voces
+    private enum EstadoDialogo { Ninguno, Intro, Ronda, Final }
+    private EstadoDialogo estadoActualDialogo = EstadoDialogo.Ninguno;
+    private bool mostrandoDialogo = false;
+    private bool audioReproduciendo = false;
+    private bool esperandoAvanceAuto = false;
+
+    private Coroutine corrutinaTipeo;
+    private Coroutine corrutinaEsperaAuto;
+    private TextMeshProUGUI textoActualTMP;
+
+    private bool estaEscribiendo = false;
 
     private Vector2 posOriginalIzq;
     private Vector2 posOriginalDer;
@@ -76,6 +97,9 @@ public class CollarManager : MonoBehaviour
     {
         public Sprite spriteGuia;
         [TextArea(2, 4)] public string texto;
+
+        [Header("Voz del Guía")]
+        public AudioClip audioVoz;
     }
 
     void Start()
@@ -87,72 +111,80 @@ public class CollarManager : MonoBehaviour
 
         collarFinal.SetActive(false);
 
-        // Aseguramos que los paneles estén ocultos al inicio
         if (panelDerrota != null) panelDerrota.SetActive(false);
         if (panelVictoria != null) panelVictoria.SetActive(false);
 
-        // Inicializar contador de errores
         erroresActuales = 0;
         ActualizarTextoErrores();
 
         botonIzquierda.onClick.AddListener(() => PresionarBoton(true));
         botonDerecha.onClick.AddListener(() => PresionarBoton(false));
 
-        esperandoInicio = true;
-        MostrarDialogo(0);
-
-                // Iniciar música de fondo
         if (fuenteMusica != null && clipMusicaFondo != null)
         {
             fuenteMusica.clip = clipMusicaFondo;
-            fuenteMusica.loop = true; // Para que se repita infinitamente
+            fuenteMusica.loop = true;
             fuenteMusica.Play();
         }
+
+        if (audioVozSource != null)
+        {
+            audioVozSource.loop = false;
+            audioVozSource.playOnAwake = false;
+        }
+
+        MostrarDialogo(0, EstadoDialogo.Intro);
     }
 
     void Update()
     {
-        if (global::Santiago.Pausa.PausaGlobal.Suspendido) return;
-        if (!esperandoInicio || juegoTerminado) return;
+        if (global::Santiago.Pausa.PausaGlobal.Suspendido)
+        {
+            if (audioVozSource != null && audioVozSource.isPlaying) audioVozSource.Pause();
+            return;
+        }
+        else
+        {
+            if (audioVozSource != null && audioReproduciendo && !audioVozSource.isPlaying) audioVozSource.UnPause();
+        }
 
         bool tap = Input.GetMouseButtonDown(0) || (Input.touchCount > 0 && Input.GetTouch(0).phase == TouchPhase.Began);
+        if (!tap) return;
 
-        if (tap)
+        if (mostrandoDialogo)
         {
-            if (corrutinaTipeo != null)
+            if (estaEscribiendo)
             {
-                StopCoroutine(corrutinaTipeo);
-                corrutinaTipeo = null;
-                textoGuia.maxVisibleCharacters = textoGuia.textInfo.characterCount;
-
-                if (delayedStartCoroutine == null)
-                    delayedStartCoroutine = StartCoroutine(IniciarSecuenciaConDelay(0.5f));
+                CompletarTipeo();
+                DetenerVoz();
+                if (!esperandoAvanceAuto) IniciarEsperaAuto();
+            }
+            else if (audioReproduciendo)
+            {
+                DetenerVoz();
+                CancelarEsperaAuto();
+                FinalizarDialogoActual();
+            }
+            else if (esperandoAvanceAuto)
+            {
+                CancelarEsperaAuto();
+                FinalizarDialogoActual();
             }
             else
             {
-                if (delayedStartCoroutine != null) StopCoroutine(delayedStartCoroutine);
-                EmpezarJuego();
+                FinalizarDialogoActual();
             }
+            return;
+        }
+
+        if (juegoTerminado && panelVictoria != null && panelVictoria.activeSelf)
+        {
+            panelVictoria.SetActive(false);
+            IrASiguienteEscena();
         }
     }
 
     // ==================== FLUJO DEL JUEGO ====================
-
-    void EmpezarJuego()
-    {
-        esperandoInicio = false;
-        IniciarRonda();
-    }
-
-    IEnumerator IniciarSecuenciaConDelay(float delay)
-    {
-        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
-        yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSeconds(delay));
-        if (esperandoInicio)
-        {
-            EmpezarJuego();
-        }
-    }
 
     void IniciarRonda()
     {
@@ -221,7 +253,6 @@ public class CollarManager : MonoBehaviour
 
             aceptandoInput = false;
 
-            // AUMENTAR CONTADOR DE ERRORES
             erroresActuales++;
             ActualizarTextoErrores();
 
@@ -250,8 +281,7 @@ public class CollarManager : MonoBehaviour
         }
         else
         {
-            MostrarDialogo(rondaActual);
-            Invoke(nameof(IniciarRonda), 1.5f);
+            MostrarDialogo(rondaActual, EstadoDialogo.Ronda);
         }
     }
 
@@ -268,17 +298,6 @@ public class CollarManager : MonoBehaviour
     IEnumerator GameOver()
     {
         while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
-        Image boton = fondoBotonIzquierda; // No importa cuál, usaremos ambos
-        fondoBotonIzquierda.color = colorError;
-        fondoBotonDerecha.color = colorError;
-
-        juegoTerminado = true;
-        yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSeconds(1f)); // Pequeña pausa para que se asimile el error
-
-        if (panelDerrota != null) panelDerrota.SetActive(true);
-
-        // --- DETENER MÚSICA ---
-        StartCoroutine(FadeOutMusica(1f)); // Un poco más rápido porque es derrota
 
         fondoBotonIzquierda.color = colorError;
         fondoBotonDerecha.color = colorError;
@@ -287,10 +306,190 @@ public class CollarManager : MonoBehaviour
         yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSeconds(1f));
 
         if (panelDerrota != null) panelDerrota.SetActive(true);
+
+        StartCoroutine(FadeOutMusica(1f));
+
+        // --- VOZ DE DERROTA ---
+        if (vozDerrota != null && audioVozSource != null)
+        {
+            audioVozSource.clip = vozDerrota;
+            audioVozSource.Play();
+        }
+    }
+
+    // ==================== SISTEMA DE DIÁLOGOS ====================
+
+    void MostrarDialogo(int indice, EstadoDialogo nuevoEstado)
+    {
+        if (dialogos == null || indice >= dialogos.Length || indice < 0) return;
+
+        estadoActualDialogo = nuevoEstado;
+        mostrandoDialogo = true;
+
+        DetenerTipeo();
+        DetenerVoz();
+        CancelarEsperaAuto();
+
+        if (imagenGuia != null && dialogos[indice].spriteGuia != null)
+            imagenGuia.sprite = dialogos[indice].spriteGuia;
+
+        if (dialogos[indice].audioVoz != null && audioVozSource != null)
+        {
+            audioVozSource.clip = dialogos[indice].audioVoz;
+            audioVozSource.Play();
+            audioReproduciendo = true;
+        }
+
+        if (textoGuia != null)
+            IniciarTipeo(textoGuia, dialogos[indice].texto);
+
+        StartCoroutine(EsperarFinVozYTexto());
+    }
+
+    void FinalizarDialogoActual()
+    {
+        mostrandoDialogo = false;
+        EstadoDialogo estadoTemp = estadoActualDialogo;
+        estadoActualDialogo = EstadoDialogo.Ninguno;
+
+        if (estadoTemp == EstadoDialogo.Intro || estadoTemp == EstadoDialogo.Ronda)
+        {
+            IniciarRonda();
+        }
+        else if (estadoTemp == EstadoDialogo.Final)
+        {
+            // Cuando termina el último diálogo, esperamos el delay y mostramos el panel
+            Invoke(nameof(MostrarPanelVictoria), delayPanelVictoria);
+        }
+    }
+
+    // ==================== LÓGICA DE VOZ Y ESPERA ====================
+
+    void DetenerVoz()
+    {
+        if (audioVozSource != null) audioVozSource.Stop();
+        audioReproduciendo = false;
+    }
+
+    void IniciarEsperaAuto()
+    {
+        CancelarEsperaAuto();
+        corrutinaEsperaAuto = StartCoroutine(EsperarYAvanzar());
+    }
+
+    void CancelarEsperaAuto()
+    {
+        esperandoAvanceAuto = false;
+        if (corrutinaEsperaAuto != null)
+        {
+            StopCoroutine(corrutinaEsperaAuto);
+            corrutinaEsperaAuto = null;
+        }
+    }
+
+    IEnumerator EsperarFinVozYTexto()
+    {
+        float tiempoSeguridad = 30f;
+        float tiempoTranscurrido = 0f;
+
+        while ((estaEscribiendo || audioReproduciendo) && tiempoTranscurrido < tiempoSeguridad)
+        {
+            if (global::Santiago.Pausa.PausaGlobal.Suspendido)
+            {
+                yield return null;
+                continue;
+            }
+
+            if (audioReproduciendo)
+            {
+                if (audioVozSource == null || !audioVozSource.isPlaying)
+                {
+                    audioReproduciendo = false;
+                }
+            }
+
+            tiempoTranscurrido += Time.deltaTime;
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
+        }
+
+        audioReproduciendo = false;
+        estaEscribiendo = false;
+
+        if (!esperandoAvanceAuto && mostrandoDialogo)
+        {
+            IniciarEsperaAuto();
+        }
+    }
+
+    IEnumerator EsperarYAvanzar()
+    {
+        esperandoAvanceAuto = true;
+        yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSeconds(2f));
+
+        if (esperandoAvanceAuto)
+        {
+            esperandoAvanceAuto = false;
+            FinalizarDialogoActual();
+        }
+    }
+
+    // ==================== TIPEO ====================
+
+    void IniciarTipeo(TextMeshProUGUI tmp, string texto)
+    {
+        if (tmp == null) return;
+        textoActualTMP = tmp;
+        tmp.text = texto;
+        tmp.ForceMeshUpdate();
+        tmp.maxVisibleCharacters = 0;
+        estaEscribiendo = true;
+        corrutinaTipeo = StartCoroutine(EfectoTipeo(tmp));
+    }
+
+    IEnumerator EfectoTipeo(TextMeshProUGUI tmp)
+    {
+        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
+        if (tmp == null) yield break;
+
+        tmp.ForceMeshUpdate();
+        int totalCaracteres = tmp.textInfo.characterCount;
+
+        for (int i = 0; i <= totalCaracteres; i++)
+        {
+            tmp.maxVisibleCharacters = i;
+            tmp.ForceMeshUpdate();
+
+            if (i < totalCaracteres)
+            {
+                char c = tmp.textInfo.characterInfo[i].character;
+                if (c == '.' || c == '!' || c == '?' || c == '…')
+                {
+                    yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSeconds(0.03f + 0.25f));
+                    continue;
+                }
+            }
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSeconds(0.03f));
+        }
+
+        tmp.maxVisibleCharacters = totalCaracteres;
+        estaEscribiendo = false;
+        corrutinaTipeo = null;
+    }
+
+    void CompletarTipeo()
+    {
+        if (corrutinaTipeo != null) { StopCoroutine(corrutinaTipeo); corrutinaTipeo = null; }
+        if (textoActualTMP != null) { textoActualTMP.ForceMeshUpdate(); textoActualTMP.maxVisibleCharacters = textoActualTMP.textInfo.characterCount; }
+        estaEscribiendo = false;
+    }
+
+    void DetenerTipeo()
+    {
+        if (corrutinaTipeo != null) { StopCoroutine(corrutinaTipeo); corrutinaTipeo = null; }
+        estaEscribiendo = false;
     }
 
     // ==================== VISUALES Y EXTRAS ====================
-
 
     IEnumerator FadeOutMusica(float duracion)
     {
@@ -308,7 +507,7 @@ public class CollarManager : MonoBehaviour
         }
 
         fuenteMusica.Stop();
-        fuenteMusica.volume = volumenInicial; // Restaurar el volumen por si reinician el nivel
+        fuenteMusica.volume = volumenInicial;
     }
 
     void ActualizarTextoErrores()
@@ -340,30 +539,24 @@ public class CollarManager : MonoBehaviour
         collarDerecha.gameObject.SetActive(false);
         collarFinal.SetActive(true);
 
-        MostrarDialogo(dialogos.Length - 1);
+        // 1. Mostramos el último diálogo. 
+        // (El panel NO se muestra aquí, se muestra cuando este diálogo termine)
+        MostrarDialogo(dialogos.Length - 1, EstadoDialogo.Final);
+
         StartCoroutine(AnimacionAparicionFinal());
-
-        // Invocar el panel de victoria con delay
-        Invoke(nameof(MostrarPanelVictoria), delayPanelVictoria);
-
-        // --- DETENER MÚSICA ---
-        StartCoroutine(FadeOutMusica(1.5f)); // Se desvanece en 1.5 segundos
-
-        collarIzquierda.gameObject.SetActive(false);
-        collarDerecha.gameObject.SetActive(false);
-        collarFinal.SetActive(true);
-
-        MostrarDialogo(dialogos.Length - 1);
-        StartCoroutine(AnimacionAparicionFinal());
-
-        Invoke(nameof(MostrarPanelVictoria), delayPanelVictoria);
-
-
+        StartCoroutine(FadeOutMusica(1.5f));
     }
 
     void MostrarPanelVictoria()
     {
         if (panelVictoria != null) panelVictoria.SetActive(true);
+
+        // 2. Aquí suena la voz de victoria, justo cuando aparece el panel
+        if (vozVictoria != null && audioVozSource != null)
+        {
+            audioVozSource.clip = vozVictoria;
+            audioVozSource.Play();
+        }
     }
 
     IEnumerator AnimacionAparicionFinal()
@@ -375,57 +568,23 @@ public class CollarManager : MonoBehaviour
         while (t < 0.3f)
         {
             t += Time.deltaTime;
+            collarFinal.transform.localScale = Mathf.Lerp(0f, escalaOriginal.x * 1.2f, t / 0.3f) * Vector3.one; // Ajuste para escalar uniformemente
             collarFinal.transform.localScale = Vector3.Lerp(Vector3.zero, escalaOriginal * 1.2f, t / 0.3f);
             yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
         }
         collarFinal.transform.localScale = escalaOriginal;
     }
 
-    // ==================== SISTEMA DE DIÁLOGOS ====================
-
-    void MostrarDialogo(int indice)
-    {
-        if (dialogos == null || indice >= dialogos.Length || indice < 0) return;
-
-        if (imagenGuia != null && dialogos[indice].spriteGuia != null)
-            imagenGuia.sprite = dialogos[indice].spriteGuia;
-
-        if (textoGuia != null)
-        {
-            if (corrutinaTipeo != null) StopCoroutine(corrutinaTipeo);
-            corrutinaTipeo = StartCoroutine(EfectoTipeo(dialogos[indice].texto));
-        }
-    }
-
-    IEnumerator EfectoTipeo(string texto)
-    {
-        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
-        textoGuia.text = texto;
-        textoGuia.ForceMeshUpdate();
-        textoGuia.maxVisibleCharacters = 0;
-
-        int total = textoGuia.textInfo.characterCount;
-        for (int i = 0; i <= total; i++)
-        {
-            textoGuia.maxVisibleCharacters = i;
-            yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSeconds(0.03f));
-        }
-
-        corrutinaTipeo = null;
-
-        if (esperandoInicio)
-        {
-            if (delayedStartCoroutine == null)
-                delayedStartCoroutine = StartCoroutine(IniciarSecuenciaConDelay(1f));
-        }
-    }
-
     public void ReintentarNivel()
     {
-        // Recarga la escena actual usando su índice en el Build Settings
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
-
-        // Opcional: Si usas un sistema de pausa en tu juego, reiniciamos el tiempo
         Time.timeScale = 1f;
+    }
+
+    public void IrASiguienteEscena()
+    {
+        if (global::Santiago.Pausa.PausaGlobal.Suspendido) return;
+        if (string.IsNullOrEmpty(nombreSiguienteEscena)) return;
+        SceneManager.LoadScene(nombreSiguienteEscena);
     }
 }

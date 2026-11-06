@@ -1634,7 +1634,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &569892433
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1974,7 +1974,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: -0.28359413, y: 0, z: -0.28354073, w: 0}
+  m_margin: {x: 4.869377, y: 1.8276234, z: 4.837021, w: -0.7251158}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -1997,7 +1997,7 @@ RectTransform:
   m_GameObject: {fileID: 836930115}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.2363198, y: 0.2363198, z: 0.2363198}
+  m_LocalScale: {x: 0.27876773, y: 0.27876773, z: 0.27876773}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1967445952}
@@ -2219,6 +2219,135 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1172208204}
   m_CullTransparentMesh: 1
+--- !u!1 &1270550908
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1270550910}
+  - component: {fileID: 1270550909}
+  m_Layer: 0
+  m_Name: VozGuia
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!82 &1270550909
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1270550908}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 1
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+--- !u!4 &1270550910
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1270550908}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 831.1714, y: 475.6296, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1369009965
 GameObject:
   m_ObjectHideFlags: 0
@@ -2490,19 +2619,25 @@ MonoBehaviour:
   textoErrores: {fileID: 1162650986}
   panelDerrota: {fileID: 672151723}
   panelVictoria: {fileID: 402334663}
-  delayPanelVictoria: 2.5
+  delayPanelVictoria: 1
+  nombreSiguienteEscena: N3 - 5Camila
+  delaySiguienteEscena: 2.5
   imagenGuia: {fileID: 198931714}
   textoGuia: {fileID: 836930116}
   dialogos:
   - spriteGuia: {fileID: 21300000, guid: 37d8d9ea527a4404db966fe401211eb7, type: 3}
     texto: Sigue el ritmo de los botones para juntar las hileras y poder hacer el
       Pawei
+    audioVoz: {fileID: 8300000, guid: 8def610c5528c384aaab9961c5877acb, type: 3}
   - spriteGuia: {fileID: 21300000, guid: a1a1d0ebedd12384097fcbae8ac57114, type: 3}
     texto: Lo estas haciendo bien!
+    audioVoz: {fileID: 8300000, guid: cbff40a319c38e44b9704cdf47ee09c5, type: 3}
   - spriteGuia: {fileID: 21300000, guid: 6782accf314090548ae698ddacca5b41, type: 3}
     texto: Sigue asi!
+    audioVoz: {fileID: 8300000, guid: 82a44bd131b414442b10e2f8f1a24910, type: 3}
   - spriteGuia: {fileID: 21300000, guid: ef006affc4265d549b87fa96992aa524, type: 3}
     texto: "Muy bien! Qued\xF3 excelente!"
+    audioVoz: {fileID: 8300000, guid: dabe55e33c3339c4a9f4a2eb04ffbc35, type: 3}
   fuenteMusica: {fileID: 251194476}
   clipMusicaFondo: {fileID: 8300000, guid: 50b6c8275196a69438f71618e5783f10, type: 3}
   audioSource: {fileID: 1903763492}
@@ -2510,6 +2645,9 @@ MonoBehaviour:
   sonidoAcierto: {fileID: 8300000, guid: 01b22358528ea1c44b01056aa83df6ca, type: 3}
   sonidoError: {fileID: 8300000, guid: bdf0f85598622bb4c8ffaf7606c26af2, type: 3}
   sonidoRondaCompletada: {fileID: 8300000, guid: e4b524541e105ad429ad7acb9b59f276, type: 3}
+  audioVozSource: {fileID: 1270550909}
+  vozVictoria: {fileID: 8300000, guid: 5cf76189a6a8bde4eb4dc6f06fba2d9c, type: 3}
+  vozDerrota: {fileID: 8300000, guid: f8ff9a1f3d61f5b41a7b0c091a7c41ff, type: 3}
 --- !u!4 &1822573428
 Transform:
   m_ObjectHideFlags: 0
@@ -4224,3 +4362,4 @@ SceneRoots:
   - {fileID: 1903763493}
   - {fileID: 251194477}
   - {fileID: 2170000002}
+  - {fileID: 1270550910}

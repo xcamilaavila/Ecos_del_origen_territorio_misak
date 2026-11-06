@@ -6149,6 +6149,8 @@ MonoBehaviour:
   delayPanel: 0
   sonidoVictoria: {fileID: 8300000, guid: 3a63583b9aa4342429e6acd737796d2a, type: 3}
   volumenVictoria: 0.528
+  vozVictoria: {fileID: 8300000, guid: 162eac71c221bc24c8ed30648ea1c7a9, type: 3}
+  vozDerrota: {fileID: 8300000, guid: f2a0316ed92b6ba409c95d9765703714, type: 3}
   nombreSiguienteEscena: 4- Santiago
   ejecutarTutorial: 1
   objetosOcultosDuranteTutorial:
@@ -6173,27 +6175,32 @@ MonoBehaviour:
   musicaInicialTutorial: {fileID: 8300000, guid: fca44c28506c0b84bb13bb76898f4ce2, type: 3}
   duracionCrossfade: 0.1
   volumenMusica: 0.669
+  audioVozSource: {fileID: 1642883415}
   dialogosTutorial:
   - text: Ahora continuemos con el siguiente paso!
     guiaSprite: {fileID: 21300000, guid: 0ef16326851261e4c813071b64794056, type: 3}
+    audioVoz: {fileID: 8300000, guid: 127c0687cdfc6694f9fcb0ee851f88de, type: 3}
     fondoEscena: {fileID: 0}
     musicaEscena: {fileID: 0}
     mostrarOveja: 0
     spriteOveja: {fileID: 0}
   - text: Con las tijeras, sigue el trazo punteado sobre la lana de la oveja.
     guiaSprite: {fileID: 21300000, guid: 0ef16326851261e4c813071b64794056, type: 3}
+    audioVoz: {fileID: 0}
     fondoEscena: {fileID: 0}
     musicaEscena: {fileID: 0}
     mostrarOveja: 1
     spriteOveja: {fileID: 21300000, guid: c9c4a26e990073f49971688994a5d222, type: 3}
   - text: "Intenta seguir los trazos con precisi\xF3n para completar la tarea."
     guiaSprite: {fileID: 21300000, guid: 0ef16326851261e4c813071b64794056, type: 3}
+    audioVoz: {fileID: 0}
     fondoEscena: {fileID: 0}
     musicaEscena: {fileID: 0}
     mostrarOveja: 1
     spriteOveja: {fileID: 21300000, guid: f60ffa8b95f734440b02d43ac6b0a04d, type: 3}
   - text: "\xA1Adelante! Es tu turno de esquilar a la oveja."
     guiaSprite: {fileID: 21300000, guid: 0ef16326851261e4c813071b64794056, type: 3}
+    audioVoz: {fileID: 8300000, guid: 8b20e8ecd2df2864585341bdae6bdff8, type: 3}
     fondoEscena: {fileID: 0}
     musicaEscena: {fileID: 0}
     mostrarOveja: 0
@@ -8360,6 +8367,139 @@ RectTransform:
   m_AnchoredPosition: {x: -10.799988, y: -211}
   m_SizeDelta: {x: 0, y: -497.36218}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!1 &1642883414
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1642883416}
+  - component: {fileID: 1642883415}
+  m_Layer: 5
+  m_Name: VozGuia
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!82 &1642883415
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1642883414}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 1
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+--- !u!224 &1642883416
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1642883414}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 90}
+  m_LocalScale: {x: 0.009259259, y: 0.009259259, z: 0.009259259}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 100, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1688673960
 GameObject:
   m_ObjectHideFlags: 0
@@ -10136,8 +10276,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "Felicidades, has recortado la lana de forma impecable, eres todo un experto,
-    sigamos el \xFAltimo proceso"
+  m_text: "Felicidades, recortaste la lana de forma impecable, lo hiciste como alguien
+    con experiencia, sigamos con el \xFAltimo paso"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 9580ee5219d5d7b40bb14d4c62eca422, type: 2}
   m_sharedMaterial: {fileID: -1063187847607286675, guid: 9580ee5219d5d7b40bb14d4c62eca422, type: 2}
@@ -10167,7 +10307,7 @@ MonoBehaviour:
   m_fontSize: 36
   m_fontSizeBase: 36
   m_fontWeight: 400
-  m_enableAutoSizing: 0
+  m_enableAutoSizing: 1
   m_fontSizeMin: 18
   m_fontSizeMax: 72
   m_fontStyle: 1
@@ -12491,5 +12631,6 @@ SceneRoots:
   - {fileID: 1388545793}
   - {fileID: 1056982349}
   - {fileID: 1249589781}
+  - {fileID: 1642883416}
   - {fileID: 1574595}
   - {fileID: 2170000002}

@@ -15,6 +15,10 @@ public class DialogueLine
     [Header("Guía")]
     public Sprite guiaSprite;
 
+    [Header("Voz del Guía")]
+    [Tooltip("Arrastra aquí el audio de la voz para esta línea. Si está vacío, solo se mostrará el texto.")]
+    public AudioClip audioVoz; // <-- NUEVO CAMPO
+
     [Header("Fondo y música")]
     public Sprite fondoEscena;
     [Tooltip("Si está vacío, la música actual sigue sonando")]
@@ -44,21 +48,20 @@ public class CinematicManager : MonoBehaviour
     [SerializeField] private Image imagenGuia;
 
     [Header("Tamaño del sprite del guía")]
-    [Tooltip("Altura visual del guía en píxeles de UI. Todos los sprites se verán de esta altura")]
     [SerializeField] private float guiaAlturaObjetivo = 900f;
-    [Tooltip("Ancho máximo permitido (por si un sprite es muy ancho, para que no se salga de pantalla)")]
     [SerializeField] private float guiaAnchoMaximo = 700f;
-    [Tooltip("Recomendado activado. Mantiene la proporción del sprite sin deformar")]
     [SerializeField] private bool guiaPreserveAspect = true;
 
     [Header("Música")]
-    [Tooltip("Opcional. Dejar vacío si no hay música en esta escena")]
     [SerializeField] private AudioSource audioSourceA;
     [SerializeField] private AudioSource audioSourceB;
     [SerializeField] private AudioClip musicaInicial;
     [SerializeField] private float duracionCrossfade = 1.5f;
-    [Range(0f, 1f)]
-    [SerializeField] private float volumenMusica = 0.6f;
+    [Range(0f, 1f)][SerializeField] private float volumenMusica = 0.6f;
+
+    [Header("Voz de los Diálogos")]
+    [Tooltip("AudioSource exclusivo para las voces. No poner en Loop.")]
+    public AudioSource audioVozSource; // <-- NUEVO AUDIO SOURCE
 
     [Header("Diálogos")]
     [SerializeField] private DialogueLine[] dialogos;
@@ -79,6 +82,11 @@ public class CinematicManager : MonoBehaviour
     private bool estaEscribiendo = false;
     private Coroutine corrutinaTipeo;
     private TextMeshProUGUI textoActualTMP;
+
+    // Estados para la voz y espera
+    private bool audioReproduciendo = false;
+    private bool esperandoAvanceAuto = false;
+    private Coroutine corrutinaEsperaAuto;
 
     // Control de música
     private AudioSource fuenteActiva;
@@ -103,7 +111,18 @@ public class CinematicManager : MonoBehaviour
     // ----- Update (input tap/click) -----
     void Update()
     {
-        if (global::Santiago.Pausa.PausaGlobal.Suspendido) return;
+        // Manejo de Pausa Global
+        if (global::Santiago.Pausa.PausaGlobal.Suspendido)
+        {
+            if (audioVozSource != null && audioVozSource.isPlaying) audioVozSource.Pause();
+            return;
+        }
+        else
+        {
+            // Reanudar voz si el juego se despausó
+            if (audioVozSource != null && audioReproduciendo && !audioVozSource.isPlaying) audioVozSource.UnPause();
+        }
+
         if (!activa) return;
         if (enTransicionFondo) return;
 
@@ -113,13 +132,33 @@ public class CinematicManager : MonoBehaviour
 
         if (!tap) return;
 
+        // LÓGICA DE SALTAR (TOUCH)
         if (estaEscribiendo)
         {
+            // Toque 1: Completar texto, detener voz e iniciar la espera
             CompletarTipeo();
-            return;
-        }
+            DetenerVoz();
 
-        SiguienteDialogo();
+            if (!esperandoAvanceAuto) IniciarEsperaAuto();
+        }
+        else if (audioReproduciendo)
+        {
+            // Texto ya terminó, pero la voz sigue: Detener voz y avanzar inmediatamente
+            DetenerVoz();
+            CancelarEsperaAuto();
+            SiguienteDialogo();
+        }
+        else if (esperandoAvanceAuto)
+        {
+            // Toque 2: Avanzar inmediatamente saltándose los 2 segundos
+            CancelarEsperaAuto();
+            SiguienteDialogo();
+        }
+        else
+        {
+            // Avance normal por toque
+            SiguienteDialogo();
+        }
     }
 
     // ----- Avanzar diálogo -----
@@ -146,6 +185,8 @@ public class CinematicManager : MonoBehaviour
     void MostrarLinea(DialogueLine linea)
     {
         DetenerTipeo();
+        DetenerVoz(); // Asegura que no se superpongan voces
+        CancelarEsperaAuto();
 
         // 1) Fondo
         if (linea.fondoEscena != null && imagenFondo != null)
@@ -170,7 +211,10 @@ public class CinematicManager : MonoBehaviour
                 if (tipeoEnUsuario)
                     IniciarTipeo(textoUsuario, linea.text);
                 else
+                {
                     textoUsuario.text = linea.text;
+                    textoUsuario.ForceMeshUpdate();
+                }
             }
         }
         else // Guia
@@ -184,14 +228,28 @@ public class CinematicManager : MonoBehaviour
                 AplicarTamañoGuia();
             }
 
+            // Reproducir voz
+            if (linea.audioVoz != null && audioVozSource != null)
+            {
+                audioVozSource.clip = linea.audioVoz;
+                audioVozSource.Play();
+                audioReproduciendo = true;
+            }
+
             if (textoGuia != null)
             {
                 if (tipeoEnGuia)
                     IniciarTipeo(textoGuia, linea.text);
                 else
+                {
                     textoGuia.text = linea.text;
+                    textoGuia.ForceMeshUpdate();
+                }
             }
         }
+
+        // Iniciar la comprobación de que ambos (texto y voz) terminen
+        StartCoroutine(EsperarFinVozYTexto());
     }
 
     // ----- Tamaño proporcional del guía -----
@@ -215,15 +273,76 @@ public class CinematicManager : MonoBehaviour
         imagenGuia.rectTransform.sizeDelta = new Vector2(ancho, alto);
     }
 
+    // ==================== LÓGICA DE VOZ Y ESPERA ====================
+
+    void DetenerVoz()
+    {
+        if (audioVozSource != null) audioVozSource.Stop();
+        audioReproduciendo = false;
+    }
+
+    void IniciarEsperaAuto()
+    {
+        CancelarEsperaAuto();
+        corrutinaEsperaAuto = StartCoroutine(EsperarYAvanzar());
+    }
+
+    void CancelarEsperaAuto()
+    {
+        esperandoAvanceAuto = false;
+        if (corrutinaEsperaAuto != null)
+        {
+            StopCoroutine(corrutinaEsperaAuto);
+            corrutinaEsperaAuto = null;
+        }
+    }
+
+    IEnumerator EsperarFinVozYTexto()
+    {
+        // El bucle se ejecuta mientras el texto se esté escribiendo O el audio esté sonando
+        while (estaEscribiendo || audioReproduciendo)
+        {
+            if (global::Santiago.Pausa.PausaGlobal.Suspendido)
+            {
+                yield return null;
+                continue;
+            }
+
+            // Si el audio terminó de forma natural (no fue interrumpido)
+            if (audioReproduciendo && audioVozSource != null && !audioVozSource.isPlaying)
+            {
+                audioReproduciendo = false;
+            }
+
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
+        }
+
+        // Si no se ha iniciado la espera por un toque del jugador, la iniciamos
+        if (!esperandoAvanceAuto && activa)
+        {
+            IniciarEsperaAuto();
+        }
+    }
+
+    IEnumerator EsperarYAvanzar()
+    {
+        esperandoAvanceAuto = true;
+
+        // Espera de 2 segundos respetando la pausa global
+        yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSeconds(2f));
+
+        if (esperandoAvanceAuto)
+        {
+            esperandoAvanceAuto = false;
+            SiguienteDialogo();
+        }
+    }
+
     // ==================== MÚSICA ====================
 
     void IniciarMusica()
     {
-        if (audioSourceA == null || audioSourceB == null)
-        {
-            // No hay música en esta escena: no hacemos nada
-            return;
-        }
+        if (audioSourceA == null || audioSourceB == null) return;
 
         audioSourceA.volume = 0f;
         audioSourceB.volume = 0f;
@@ -244,9 +363,7 @@ public class CinematicManager : MonoBehaviour
     void CambiarMusica(AudioClip nuevoClip)
     {
         if (audioSourceA == null || audioSourceB == null) return;
-
-        if (fuenteActiva != null && fuenteActiva.clip == nuevoClip && fuenteActiva.isPlaying)
-            return;
+        if (fuenteActiva != null && fuenteActiva.clip == nuevoClip && fuenteActiva.isPlaying) return;
 
         if (corrutinaCrossfade != null)
         {
@@ -260,6 +377,7 @@ public class CinematicManager : MonoBehaviour
     IEnumerator CrossfadeMusica(AudioClip nuevoClip)
     {
         while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
+
         AudioSource saliente = fuenteActiva;
         AudioSource entrante = fuenteInactiva;
 
@@ -271,15 +389,14 @@ public class CinematicManager : MonoBehaviour
         entrante.Play();
 
         float volumenSaliente = saliente != null ? saliente.volume : 0f;
-
         float t = 0f;
+
         while (t < duracionCrossfade)
         {
             t += Time.deltaTime;
             float p = t / duracionCrossfade;
 
-            if (saliente != null)
-                saliente.volume = Mathf.Lerp(volumenSaliente, 0f, p);
+            if (saliente != null) saliente.volume = Mathf.Lerp(volumenSaliente, 0f, p);
             entrante.volume = Mathf.Lerp(0f, volumenMusica, p);
 
             yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
@@ -429,6 +546,7 @@ public class CinematicManager : MonoBehaviour
     void TerminarCinematica()
     {
         activa = false;
+        DetenerVoz();
 
         if (!string.IsNullOrEmpty(nombreEscenaJuego))
             SceneManager.LoadScene(nombreEscenaJuego);
