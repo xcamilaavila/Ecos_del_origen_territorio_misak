@@ -5,6 +5,7 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using Santiago.Voces;
 
 namespace EcosDelOrigen.Remedios
 {
@@ -22,6 +23,8 @@ namespace EcosDelOrigen.Remedios
         [Header("Paneles del cierre, en orden")]
         [SerializeField] private Momento[] momentos = new Momento[2];
         [SerializeField] private Button botonSaltar;
+        [SerializeField] private RemediosVozGuia vozGuia;
+        private DialogoGuia dialogoVoz;
         [Header("Panel antiguo (se mantiene oculto)")]
         [SerializeField] private GameObject panelTrofeo;
 
@@ -74,6 +77,15 @@ namespace EcosDelOrigen.Remedios
             foreach (Momento momento in momentos) momento.panel.SetActive(false);
             Momento actual = momentos[indice];
             actual.panel.SetActive(true);
+            if (vozGuia != null)
+            {
+                dialogoVoz = vozGuia.Mostrar(actual.texto, actual.dialogo, 32 + indice, segundosPorLetra);
+                botonSaltar.gameObject.SetActive(false);
+                botonSaltar.interactable = false;
+                escritura = StartCoroutine(Escribir(actual.texto));
+                StartCoroutine(MostrarBoton());
+                return;
+            }
             actual.texto.text = actual.dialogo;
             actual.texto.maxVisibleCharacters = 0;
             actual.texto.ForceMeshUpdate();
@@ -87,6 +99,13 @@ namespace EcosDelOrigen.Remedios
         private IEnumerator Escribir(TMP_Text texto)
         {
             while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
+            if (vozGuia != null)
+            {
+                yield return global::Santiago.Pausa.PausaGlobal.Esperar(vozGuia.Esperar(dialogoVoz));
+                escritura = null;
+                Avanzar();
+                yield break;
+            }
             int total = texto.textInfo.characterCount;
             for (int i = 1; i <= total; i++)
             {
@@ -109,7 +128,13 @@ namespace EcosDelOrigen.Remedios
 
         private void Saltar()
         {
+            if (global::Santiago.Pausa.PausaGlobal.Suspendido) return;
             if (!iniciado || terminado || !botonSaltar.isActiveAndEnabled || !botonSaltar.interactable) return;
+            if (vozGuia != null)
+            {
+                if (vozGuia.IntentarSaltar(dialogoVoz, out bool avanzar) && avanzar) Avanzar();
+                return;
+            }
             // Primer clic durante la escritura: revela el texto sin cambiar de panel.
             if (escribiendo)
             {
@@ -119,13 +144,19 @@ namespace EcosDelOrigen.Remedios
                 escribiendo = false;
                 return;
             }
+            Avanzar();
+        }
+
+        private void Avanzar()
+        {
+            if (vozGuia != null) vozGuia.Detener(dialogoVoz);
             if (indice + 1 < momentos.Length)
             {
                 indice++;
                 MostrarMomento();
                 return;
             }
-            // Solo carga la escena despues de leer el ultimo dialogo y pulsar Saltar.
+            // Con voz, tambien se llega aqui al terminar ambos y esperar dos segundos.
             string destino = siguienteEscena == null ? "" : siguienteEscena.Trim();
             if (cargandoEscena) return;
             if (string.IsNullOrEmpty(destino) || !Application.CanStreamedLevelBeLoaded(destino))
@@ -164,6 +195,7 @@ namespace EcosDelOrigen.Remedios
 
         private void OnDestroy()
         {
+            if (vozGuia != null) vozGuia.Detener(dialogoVoz);
             if (botonSaltar != null) botonSaltar.onClick.RemoveListener(Saltar);
 
         }

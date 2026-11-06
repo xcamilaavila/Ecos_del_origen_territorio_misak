@@ -1,0 +1,26 @@
+[
+    {
+        "Path":  "Assets/Scenes/Nivel 1 - escenas/N1 - 5 Camila-Santiago.unity",
+        "Sha256":  "160B510C77D3E9DF56902BEE4E3656B82342C9DDE1A4FBD482ECB99494500DB9"
+    },
+    {
+        "Path":  "Assets/Scripts/Plantas y batir/RemediosIntroduccion.cs",
+        "Sha256":  "2FDF908B4963BD3F9196044C6B20E5BF89D318A7BF25E60D2DA30BB6F7911E33"
+    },
+    {
+        "Path":  "Assets/Scripts/Plantas y batir/Agua_Controller/RemediosAguaController.cs",
+        "Sha256":  "0A6ACAED78B9D8FB0BA4A07AD5D9406F22CBB5D1ADC85B1DE0D4DDDAB8FE15BB"
+    },
+    {
+        "Path":  "Assets/Scripts/Plantas y batir/Calendula_controller/RemediosCalendulaController.cs",
+        "Sha256":  "3F8E13DA2077CD97658B7AFEC48E729998D588614A8B0D133ADEE72056A9833E"
+    },
+    {
+        "Path":  "Assets/Scripts/Plantas y batir/RemediosBatidoController.cs",
+        "Sha256":  "B30BDDFEDA351B4B8CD02DD5F1676AA3D65ED48F8091F42C99FE1FD5E6D4A947"
+    },
+    {
+        "Path":  "Assets/Scripts/Parte 2 Nivel 1/RemediosCierreController.cs",
+        "Sha256":  "649AFC59A7645BEDA8A5285038FFFCE95852F6A444370F8D74F39FD277318A20"
+    }
+]

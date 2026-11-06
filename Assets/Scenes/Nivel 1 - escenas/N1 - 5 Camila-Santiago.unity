@@ -154,7 +154,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 640, y: 420}
+  m_AnchoredPosition: {x: 537, y: 420}
   m_SizeDelta: {x: 540, y: 180}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &18355893
@@ -491,7 +491,7 @@ RectTransform:
   m_Father: {fileID: 337668422}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 10, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -2405,6 +2405,7 @@ MonoBehaviour:
     dialogo: "Un dato un tanto curioso, \xBFno crees?. Ahora si, \xA1pasemos al siguiente
       nivel!"
   botonSaltar: {fileID: 1153910012}
+  vozGuia: {fileID: 2190000004}
   panelTrofeo: {fileID: 222559100}
   siguienteEscena: N1- 6Juanfe (desbloqueo trofeo)
   segundosPorLetra: 0.03
@@ -2444,6 +2445,7 @@ MonoBehaviour:
   controladorAgua: {fileID: 531229438}
   panelAgua: {fileID: 1627586744}
   botonSaltar: {fileID: 1153910012}
+  vozGuia: {fileID: 2190000004}
   panelSeleccion: {fileID: 1462537499}
   textoSeleccion: {fileID: 490858767}
   botonBolsa: {fileID: 556209291}
@@ -2784,6 +2786,7 @@ MonoBehaviour:
   - {fileID: 1088588862}
   - {fileID: 462555529}
   textoGuia: {fileID: 107776368}
+  vozGuia: {fileID: 2190000004}
   vasoVacio: {fileID: 6456011052298001237, guid: 47ad05a1576903f4e9efb124ff4991f4, type: 3}
   vasoConAgua: {fileID: -9181187531539148449, guid: 36ac447dd383f914888f85951c259534, type: 3}
   ajustarTamanoConAgua: 1
@@ -3322,7 +3325,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &588135166
 RectTransform:
   m_ObjectHideFlags: 0
@@ -3527,6 +3530,7 @@ MonoBehaviour:
       sobre cada vaso. Despu\xE9s agregaremos las plantas"
   botonSaltar: {fileID: 1153910012}
   panelJuego: {fileID: 1627586744}
+  vozGuia: {fileID: 2190000004}
   segundosPorLetra: 0.03
   pausaTrasTexto: 3.3
   retrasoBotonSaltar: 1
@@ -6326,7 +6330,7 @@ RectTransform:
   m_Father: {fileID: 894562543}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 10, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -8010,6 +8014,8 @@ MonoBehaviour:
   - {fileID: 2109668995}
   aguasPreparadas: []
   textoGuia: {fileID: 1115184797}
+  vozGuia: {fileID: 2190000004}
+  textoGuiaDerrota: {fileID: 908281591}
   globoDialogo: {fileID: 1426419152}
   ocultarDuranteMensajes:
   - {fileID: 1240075960}
@@ -11684,6 +11690,309 @@ MonoBehaviour:
   botonMenuPrincipal: {fileID: 2170000040}
   escenaMenuPrincipal: N1 - 1Juanfe
   panelMenuPrincipal: {fileID: 0}
+--- !u!1 &2190000001
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2190000002}
+  - component: {fileID: 2190000003}
+  - component: {fileID: 2190000004}
+  m_Layer: 0
+  m_Name: VozGuiaRemedios
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2190000002
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2190000001}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!82 &2190000003
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2190000001}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 0
+  m_Volume: 0.9
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 268.30835
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+--- !u!114 &2190000004
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2190000001}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 00dab53c829f4460a711905674f5cc12, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  fuenteVoz: {fileID: 2190000003}
+  grabaciones:
+  - numero: 1
+    momento: "Introducci\xF3n:"
+    textoReferencia: "\xA1Muy bien! Ya tienes todas las plantas cosechadas. Ahora
+      prepararemos los remedios. Te acompa\xF1ar\xE9 paso a paso"
+    audio: {fileID: 8300000, guid: b148ec8444ec8234299818d906a00bef, type: 3}
+  - numero: 2
+    momento: "Explicaci\xF3n inicial:"
+    textoReferencia: "Primero pondremos agua en los tres vasos. Arrastra el jarr\xF3n
+      y su\xE9ltalo sobre cada vaso. Despu\xE9s agregaremos las plantas"
+    audio: {fileID: 8300000, guid: 1fd9ee9fbdcb99749b020a49bc1c5d8f, type: 3}
+  - numero: 3
+    momento: 'Al comenzar a llenar los vasos:'
+    textoReferencia: "Arrastra el jarr\xF3n y su\xE9ltalo sobre un vaso para llenarlo.
+      (0/3)"
+    audio: {fileID: 8300000, guid: bc99e049a2ba9b34ea2ec9973c43b19e, type: 3}
+  - numero: 4
+    momento: 'Si intentas llenar un vaso que ya tiene agua:'
+    textoReferencia: "Ese vaso ya tiene agua. Prueba con uno vac\xEDo."
+    audio: {fileID: 8300000, guid: 2c556b3ea83c0774686832ffea2b7f0f, type: 3}
+  - numero: 5
+    momento: 'Al llenar el primer vaso:'
+    textoReferencia: "\xA1Bien! Arrastra el jarr\xF3n a otro vaso vac\xEDo. (1/3)"
+    audio: {fileID: 8300000, guid: 8a9be9dc3d75c00499c371714ee9c33d, type: 3}
+  - numero: 6
+    momento: 'Al llenar el segundo vaso:'
+    textoReferencia: "\xA1Bien! Arrastra el jarr\xF3n a otro vaso vac\xEDo. (2/3)"
+    audio: {fileID: 8300000, guid: 8a9be9dc3d75c00499c371714ee9c33d, type: 3}
+  - numero: 7
+    momento: 'Al completar los tres vasos:'
+    textoReferencia: "\xA1Perfecto! Los tres vasos tienen agua. Ahora prepararemos
+      las plantas."
+    audio: {fileID: 8300000, guid: aed89e7c469447a4ca3fa4be03770d0c, type: 3}
+  - numero: 8
+    momento: "Selecci\xF3n de cal\xE9ndula:"
+    textoReferencia: "\xA1Listo! Ahora agregaremos primero la cal\xE9ndula. Toca
+      la bolsa para tomarla y despu\xE9s toca un vaso."
+    audio: {fileID: 8300000, guid: 9b8e022b8ced773418fe2d9c22315a83, type: 3}
+  - numero: 9
+    momento: "Al tomar la cal\xE9ndula:"
+    textoReferencia: "Arrastra la cal\xE9ndula y su\xE9ltala sobre un vaso libre."
+    audio: {fileID: 8300000, guid: 9628c58856b777a46ac461d2efa99193, type: 3}
+  - numero: 10
+    momento: "Si cancelas el arrastre de la cal\xE9ndula:"
+    textoReferencia: "Vuelve a tomar la cal\xE9ndula de la bolsa y su\xE9ltala sobre
+      un vaso libre."
+    audio: {fileID: 8300000, guid: 5e46684e2d606f94ea398df1e2906dfc, type: 3}
+  - numero: 11
+    momento: "Al colocar la cal\xE9ndula:"
+    textoReferencia: "\xA1Muy bien! Ya colocaste la cal\xE9ndula en el vaso."
+    audio: {fileID: 8300000, guid: c3a3096b5b6759748a93418c9d80b95c, type: 3}
+  - numero: 12
+    momento: "Beneficios de la cal\xE9ndula:"
+    textoReferencia: "Los beneficios que tiene el agua de cal\xE9ndula son para desinflamar
+      y cicatrizar heridas."
+    audio: {fileID: 8300000, guid: 9ddd1eb0813a07645b029d332d689b61, type: 3}
+  - numero: 13
+    momento: "Antes de revolver la cal\xE9ndula:"
+    textoReferencia: Antes de seguir a la siguiente planta tienes que sacudir la
+      pantalla para revolver el vaso.
+    audio: {fileID: 8300000, guid: 726b794370ad36e4296f055d3ebde13d, type: 3}
+  - numero: 14
+    momento: "Selecci\xF3n de menta:"
+    textoReferencia: "\xA1Listo! Ahora agregaremos la menta. Toca la bolsa para tomarla
+      y despu\xE9s toca un vaso."
+    audio: {fileID: 8300000, guid: bdc8bcb7d32bf93418cfb0474cfa3a70, type: 3}
+  - numero: 15
+    momento: 'Al tomar la menta:'
+    textoReferencia: "Arrastra la Menta y su\xE9ltala sobre un vaso libre."
+    audio: {fileID: 8300000, guid: 4381cd32ca835864b9ba910469ed5cc2, type: 3}
+  - numero: 16
+    momento: 'Si cancelas el arrastre de la menta:'
+    textoReferencia: "Vuelve a tomar la Menta de la bolsa y su\xE9ltala sobre un
+      vaso libre."
+    audio: {fileID: 8300000, guid: cd0a303a32a6a2047acf189a93c2deb7, type: 3}
+  - numero: 17
+    momento: 'Al colocar la menta:'
+    textoReferencia: "\xA1Muy bien! Ya colocaste la menta en el vaso."
+    audio: {fileID: 8300000, guid: a9f3f482245ae6c49a64e20c021dc81e, type: 3}
+  - numero: 18
+    momento: 'Beneficios de la menta:'
+    textoReferencia: Los beneficios de la menta (agua de menta) son que ayuda a aliviar
+      el dolor de garganta y apoyar la higiene bucal.
+    audio: {fileID: 8300000, guid: b3ab88a9f8586794caf9d800a3897d76, type: 3}
+  - numero: 19
+    momento: "Antes de revolver la menta \u2014 mismo texto que en cal\xE9ndula:"
+    textoReferencia: Antes de seguir a la siguiente planta tienes que sacudir la
+      pantalla para revolver el vaso.
+    audio: {fileID: 8300000, guid: 726b794370ad36e4296f055d3ebde13d, type: 3}
+  - numero: 20
+    momento: "Selecci\xF3n de siempreviva:"
+    textoReferencia: "\xA1Listo! Por ultimo agregaremos la siempreviva. Toca la bolsa
+      para tomarla y despu\xE9s toca un vaso."
+    audio: {fileID: 8300000, guid: ed7b152118272fc45878927e55973e64, type: 3}
+  - numero: 21
+    momento: 'Al tomar la siempreviva:'
+    textoReferencia: "Arrastra la siempreviva y su\xE9ltala sobre un vaso libre."
+    audio: {fileID: 8300000, guid: 642bad2799a2d724ea0404c6184d25d6, type: 3}
+  - numero: 22
+    momento: 'Si cancelas el arrastre de la siempreviva:'
+    textoReferencia: "Vuelve a tomar la siempreviva de la bolsa y su\xE9ltala sobre
+      un vaso libre."
+    audio: {fileID: 8300000, guid: c311aaea8e63be1438434a9d9a5afe8b, type: 3}
+  - numero: 23
+    momento: 'Al colocar la siempreviva:'
+    textoReferencia: "\xA1Muy bien! Ya colocaste la siempreviva en el vaso."
+    audio: {fileID: 8300000, guid: 159e3e74904f9e547ad9b2f41d3ca967, type: 3}
+  - numero: 24
+    momento: 'Beneficios de la siempreviva:'
+    textoReferencia: "Los beneficios de la Siempreviva (agua de siempreviva) son
+      que se usan para ayudar a reducir la fiebre y aportar armon\xEDa al cuerpo."
+    audio: {fileID: 8300000, guid: 4d54d333c2107994d8ac450ee8797051, type: 3}
+  - numero: 25
+    momento: 'Antes de revolver la siempreviva:'
+    textoReferencia: Antes de terminar la fase de las aguas medicinales tienes que
+      sacudir la pantalla para revolver el vaso.
+    audio: {fileID: 8300000, guid: 185054c9294dedc499fda990e4b65461, type: 3}
+  - numero: 26
+    momento: 'Si colocas cualquier planta en un vaso ocupado:'
+    textoReferencia: "Ese vaso ya tiene una planta. Elige un vaso que est\xE9 libre."
+    audio: {fileID: 8300000, guid: ef7fc380bd5eb364f8f8ca34fac64f1c, type: 3}
+  - numero: 27
+    momento: "Instrucci\xF3n alternativa de batido: est\xE1 configurada como respaldo;
+      se utiliza si no se recibe el aviso espec\xEDfico de la planta."
+    textoReferencia: "\xA1Sacude tu dispositivo de lado a lado para revolver el vaso
+      y llenar la barra antes de que se acabe el tiempo!"
+    audio: {fileID: 8300000, guid: d4abee16d9540f440924fcec02ebb3f4, type: 3}
+  - numero: 28
+    momento: "Al ganar el batido \u2014 se repite para cada planta:"
+    textoReferencia: "\xA1Muy bien! Revolviste el vaso a tiempo."
+    audio: {fileID: 8300000, guid: 912adeb7a24387b46aea195b8269cc81, type: 3}
+  - numero: 29
+    momento: 'Mensaje de derrota configurado en el controlador de batido:'
+    textoReferencia: "Vaya, no completaste la misi\xF3n antes de que se acabara el
+      tiempo. \xA1Vuelve a intentarlo!"
+    audio: {fileID: 8300000, guid: dc71e478823e4e14a8f41f834e2ffe98, type: 3}
+  - numero: 30
+    momento: 'Variante escrita en el cuadro del panel de derrota:'
+    textoReferencia: "Vaya, no completaste la misi\xF3n antes de que se acabara el
+      tiempo, vuelve a intentarlo"
+    audio: {fileID: 8300000, guid: dc71e478823e4e14a8f41f834e2ffe98, type: 3}
+  - numero: 31
+    momento: 'Al terminar las tres aguas medicinales:'
+    textoReferencia: "\xA1Excelente! Lograste preparar todas las aguas medicinales
+      y ahora sabes para qu\xE9 las usan los misak."
+    audio: {fileID: 8300000, guid: 4dc3f637379ba854db2606a871db20be, type: 3}
+  - numero: 32
+    momento: "Dato final sobre la cal\xE9ndula:"
+    textoReferencia: "Sabias que respecto a la cal\xE9ndula y su nombre, su nombre
+      viene del lat\xEDn calendae, que significa \"primer d\xEDa del mes\", porque
+      florece pr\xE1cticamente todos los meses del a\xF1o. Seg\xFAn el Vadem\xE9cum
+      Colombiano de Plantas Medicinales, la cal\xE9ndula tiene propiedades antiinflamatorias,
+      antis\xE9pticas, antibacterianas y cicatrizantes."
+    audio: {fileID: 8300000, guid: 0e7e0d5bb8a73c14ab951898ffb20585, type: 3}
+  - numero: 33
+    momento: 'Despedida del nivel:'
+    textoReferencia: "Un dato un tanto curioso, \xBFno crees?. Ahora si, \xA1pasemos
+      al siguiente nivel!"
+    audio: {fileID: 8300000, guid: 1e29d967eb0f3d04bb579d6d27bd67c0, type: 3}
+  pausaTrasDialogo: 2
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -11693,3 +12002,4 @@ SceneRoots:
   - {fileID: 1379569108}
   - {fileID: 1046934146}
   - {fileID: 2170000002}
+  - {fileID: 2190000002}

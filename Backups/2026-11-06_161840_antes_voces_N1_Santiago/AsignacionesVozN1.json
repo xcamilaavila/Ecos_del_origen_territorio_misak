@@ -1,0 +1,200 @@
+[
+    {
+        "Numero":  1,
+        "Momento":  "Introducción:",
+        "Audio":  "Assets/OST/Audios Voz Guia/Nivel 1 Audios/Santiago audios/VOZ_H_N1rem_01.mp3",
+        "Texto":  "¡Muy bien! Ya tienes todas las plantas cosechadas. Ahora prepararemos los remedios. Te acompañaré paso a paso"
+    },
+    {
+        "Numero":  2,
+        "Momento":  "Explicación inicial:",
+        "Audio":  "Assets/OST/Audios Voz Guia/Nivel 1 Audios/Santiago audios/VOZ_H_N1rem_02.mp3",
+        "Texto":  "Primero pondremos agua en los tres vasos. Arrastra el jarrón y suéltalo sobre cada vaso. Después agregaremos las plantas"
+    },
+    {
+        "Numero":  3,
+        "Momento":  "Al comenzar a llenar los vasos:",
+        "Audio":  "Assets/OST/Audios Voz Guia/Nivel 1 Audios/Santiago audios/VOZ_H_N1rem_03.mp3",
+        "Texto":  "Arrastra el jarrón y suéltalo sobre un vaso para llenarlo. (0/3)"
+    },
+    {
+        "Numero":  4,
+        "Momento":  "Si intentas llenar un vaso que ya tiene agua:",
+        "Audio":  "Assets/OST/Audios Voz Guia/Nivel 1 Audios/Santiago audios/VOZ_H_N1rem_04.mp3",
+        "Texto":  "Ese vaso ya tiene agua. Prueba con uno vacío."
+    },
+    {
+        "Numero":  5,
+        "Momento":  "Al llenar el primer vaso:",
+        "Audio":  "Assets/OST/Audios Voz Guia/Nivel 1 Audios/Santiago audios/VOZ_H_N1rem_05.mp3",
+        "Texto":  "¡Bien! Arrastra el jarrón a otro vaso vacío. (1/3)"
+    },
+    {
+        "Numero":  6,
+        "Momento":  "Al llenar el segundo vaso:",
+        "Audio":  "",
+        "Texto":  "¡Bien! Arrastra el jarrón a otro vaso vacío. (2/3)"
+    },
+    {
+        "Numero":  7,
+        "Momento":  "Al completar los tres vasos:",
+        "Audio":  "Assets/OST/Audios Voz Guia/Nivel 1 Audios/Santiago audios/VOZ_H_N1rem_07.mp3",
+        "Texto":  "¡Perfecto! Los tres vasos tienen agua. Ahora prepararemos las plantas."
+    },
+    {
+        "Numero":  8,
+        "Momento":  "Selección de caléndula:",
+        "Audio":  "Assets/OST/Audios Voz Guia/Nivel 1 Audios/Santiago audios/VOZ_H_N1rem_08.mp3",
+        "Texto":  "¡Listo! Ahora agregaremos primero la caléndula. Toca la bolsa para tomarla y después toca un vaso."
+    },
+    {
+        "Numero":  9,
+        "Momento":  "Al tomar la caléndula:",
+        "Audio":  "Assets/OST/Audios Voz Guia/Nivel 1 Audios/Santiago audios/VOZ_H_N1rem_09.mp3",
+        "Texto":  "Arrastra la caléndula y suéltala sobre un vaso libre."
+    },
+    {
+        "Numero":  10,
+        "Momento":  "Si cancelas el arrastre de la caléndula:",
+        "Audio":  "Assets/OST/Audios Voz Guia/Nivel 1 Audios/Santiago audios/VOZ_H_N1rem_10.mp3",
+        "Texto":  "Vuelve a tomar la caléndula de la bolsa y suéltala sobre un vaso libre."
+    },
+    {
+        "Numero":  11,
+        "Momento":  "Al colocar la caléndula:",
+        "Audio":  "Assets/OST/Audios Voz Guia/Nivel 1 Audios/Santiago audios/VOZ_H_N1rem_11.mp3",
+        "Texto":  "¡Muy bien! Ya colocaste la caléndula en el vaso."
+    },
+    {
+        "Numero":  12,
+        "Momento":  "Beneficios de la caléndula:",
+        "Audio":  "Assets/OST/Audios Voz Guia/Nivel 1 Audios/Santiago audios/VOZ_H_N1rem_12.mp3",
+        "Texto":  "Los beneficios que tiene el agua de caléndula son para desinflamar y cicatrizar heridas."
+    },
+    {
+        "Numero":  13,
+        "Momento":  "Antes de revolver la caléndula:",
+        "Audio":  "Assets/OST/Audios Voz Guia/Nivel 1 Audios/Santiago audios/VOZ_H_N1rem_13.mp3",
+        "Texto":  "Antes de seguir a la siguiente planta tienes que sacudir la pantalla para revolver el vaso."
+    },
+    {
+        "Numero":  14,
+        "Momento":  "Selección de menta:",
+        "Audio":  "Assets/OST/Audios Voz Guia/Nivel 1 Audios/Santiago audios/VOZ_H_N1rem_14.mp3",
+        "Texto":  "¡Listo! Ahora agregaremos la menta. Toca la bolsa para tomarla y después toca un vaso."
+    },
+    {
+        "Numero":  15,
+        "Momento":  "Al tomar la menta:",
+        "Audio":  "Assets/OST/Audios Voz Guia/Nivel 1 Audios/Santiago audios/VOZ_H_N1rem_15.mp3",
+        "Texto":  "Arrastra la Menta y suéltala sobre un vaso libre."
+    },
+    {
+        "Numero":  16,
+        "Momento":  "Si cancelas el arrastre de la menta:",
+        "Audio":  "Assets/OST/Audios Voz Guia/Nivel 1 Audios/Santiago audios/VOZ_H_N1rem_16.mp3",
+        "Texto":  "Vuelve a tomar la Menta de la bolsa y suéltala sobre un vaso libre."
+    },
+    {
+        "Numero":  17,
+        "Momento":  "Al colocar la menta:",
+        "Audio":  "Assets/OST/Audios Voz Guia/Nivel 1 Audios/Santiago audios/VOZ_H_N1rem_17.mp3",
+        "Texto":  "¡Muy bien! Ya colocaste la menta en el vaso."
+    },
+    {
+        "Numero":  18,
+        "Momento":  "Beneficios de la menta:",
+        "Audio":  "Assets/OST/Audios Voz Guia/Nivel 1 Audios/Santiago audios/VOZ_H_N1rem_18.mp3",
+        "Texto":  "Los beneficios de la menta (agua de menta) son que ayuda a aliviar el dolor de garganta y apoyar la higiene bucal."
+    },
+    {
+        "Numero":  19,
+        "Momento":  "Antes de revolver la menta — mismo texto que en caléndula:",
+        "Audio":  "Assets/OST/Audios Voz Guia/Nivel 1 Audios/Santiago audios/VOZ_H_N1rem_13.mp3",
+        "Texto":  "Antes de seguir a la siguiente planta tienes que sacudir la pantalla para revolver el vaso."
+    },
+    {
+        "Numero":  20,
+        "Momento":  "Selección de siempreviva:",
+        "Audio":  "Assets/OST/Audios Voz Guia/Nivel 1 Audios/Santiago audios/VOZ_H_N1rem_20.mp3",
+        "Texto":  "¡Listo! Por ultimo agregaremos la siempreviva. Toca la bolsa para tomarla y después toca un vaso."
+    },
+    {
+        "Numero":  21,
+        "Momento":  "Al tomar la siempreviva:",
+        "Audio":  "Assets/OST/Audios Voz Guia/Nivel 1 Audios/Santiago audios/VOZ_H_N1rem_21.mp3",
+        "Texto":  "Arrastra la siempreviva y suéltala sobre un vaso libre."
+    },
+    {
+        "Numero":  22,
+        "Momento":  "Si cancelas el arrastre de la siempreviva:",
+        "Audio":  "Assets/OST/Audios Voz Guia/Nivel 1 Audios/Santiago audios/VOZ_H_N1rem_22.mp3",
+        "Texto":  "Vuelve a tomar la siempreviva de la bolsa y suéltala sobre un vaso libre."
+    },
+    {
+        "Numero":  23,
+        "Momento":  "Al colocar la siempreviva:",
+        "Audio":  "Assets/OST/Audios Voz Guia/Nivel 1 Audios/Santiago audios/VOZ_H_N1rem_23.mp3",
+        "Texto":  "¡Muy bien! Ya colocaste la siempreviva en el vaso."
+    },
+    {
+        "Numero":  24,
+        "Momento":  "Beneficios de la siempreviva:",
+        "Audio":  "Assets/OST/Audios Voz Guia/Nivel 1 Audios/Santiago audios/VOZ_H_N1rem_24.mp3",
+        "Texto":  "Los beneficios de la Siempreviva (agua de siempreviva) son que se usan para ayudar a reducir la fiebre y aportar armonía al cuerpo."
+    },
+    {
+        "Numero":  25,
+        "Momento":  "Antes de revolver la siempreviva:",
+        "Audio":  "Assets/OST/Audios Voz Guia/Nivel 1 Audios/Santiago audios/VOZ_H_N1rem_25.mp3",
+        "Texto":  "Antes de terminar la fase de las aguas medicinales tienes que sacudir la pantalla para revolver el vaso."
+    },
+    {
+        "Numero":  26,
+        "Momento":  "Si colocas cualquier planta en un vaso ocupado:",
+        "Audio":  "Assets/OST/Audios Voz Guia/Nivel 1 Audios/Santiago audios/VOZ_H_N1rem_26.mp3",
+        "Texto":  "Ese vaso ya tiene una planta. Elige un vaso que esté libre."
+    },
+    {
+        "Numero":  27,
+        "Momento":  "Instrucción alternativa de batido: está configurada como respaldo; se utiliza si no se recibe el aviso específico de la planta.",
+        "Audio":  "Assets/OST/Audios Voz Guia/Nivel 1 Audios/Santiago audios/VOZ_H_N1rem_27.mp3",
+        "Texto":  "¡Sacude tu dispositivo de lado a lado para revolver el vaso y llenar la barra antes de que se acabe el tiempo!"
+    },
+    {
+        "Numero":  28,
+        "Momento":  "Al ganar el batido — se repite para cada planta:",
+        "Audio":  "Assets/OST/Audios Voz Guia/Nivel 1 Audios/Santiago audios/VOZ_H_N1rem_28.mp3",
+        "Texto":  "¡Muy bien! Revolviste el vaso a tiempo."
+    },
+    {
+        "Numero":  29,
+        "Momento":  "Mensaje de derrota configurado en el controlador de batido:",
+        "Audio":  "Assets/OST/Audios Voz Guia/Nivel 1 Audios/Santiago audios/VOZ_H_N1rem_29.mp3",
+        "Texto":  "Vaya, no completaste la misión antes de que se acabara el tiempo. ¡Vuelve a intentarlo!"
+    },
+    {
+        "Numero":  30,
+        "Momento":  "Variante escrita en el cuadro del panel de derrota:",
+        "Audio":  "Assets/OST/Audios Voz Guia/Nivel 1 Audios/Santiago audios/VOZ_H_N1rem_29.mp3",
+        "Texto":  "Vaya, no completaste la misión antes de que se acabara el tiempo, vuelve a intentarlo"
+    },
+    {
+        "Numero":  31,
+        "Momento":  "Al terminar las tres aguas medicinales:",
+        "Audio":  "Assets/OST/Audios Voz Guia/Nivel 1 Audios/Santiago audios/VOZ_H_N1rem_31.mp3",
+        "Texto":  "¡Excelente! Lograste preparar todas las aguas medicinales y ahora sabes para qué las usan los misak."
+    },
+    {
+        "Numero":  32,
+        "Momento":  "Dato final sobre la caléndula:",
+        "Audio":  "Assets/OST/Audios Voz Guia/Nivel 1 Audios/Santiago audios/VOZ_H_N1rem_32.mp3",
+        "Texto":  "Sabias que respecto a la caléndula y su nombre, su nombre viene del latín calendae, que significa \"primer día del mes\", porque florece prácticamente todos los meses del año. Según el Vademécum Colombiano de Plantas Medicinales, la caléndula tiene propiedades antiinflamatorias, antisépticas, antibacterianas y cicatrizantes."
+    },
+    {
+        "Numero":  33,
+        "Momento":  "Despedida del nivel:",
+        "Audio":  "Assets/OST/Audios Voz Guia/Nivel 1 Audios/Santiago audios/VOZ_H_N1rem_33.mp3",
+        "Texto":  "Un dato un tanto curioso, ¿no crees?. Ahora si, ¡pasemos al siguiente nivel!"
+    }
+]

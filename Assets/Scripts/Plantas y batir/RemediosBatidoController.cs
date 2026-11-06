@@ -4,6 +4,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
+using Santiago.Voces;
 #if ENABLE_INPUT_SYSTEM
 using UnityEngine.InputSystem;
 #endif
@@ -31,6 +32,12 @@ namespace EcosDelOrigen.Remedios
                  "posicion, escala y ancho. Si esta vacio, el script crea la imagen solo.")]
         [SerializeField] private Image[] aguasPreparadas = new Image[0];
         [SerializeField] private TMP_Text textoGuia;
+        [SerializeField] private RemediosVozGuia vozGuia;
+        [Tooltip("Texto del globo dentro del panel de derrota, sin incluir el cartel grande.")]
+        [SerializeField] private TMP_Text textoGuiaDerrota;
+        private DialogoGuia dialogoVoz;
+        private string mensajeDerrotaVisible;
+        private int numeroAviso;
         [Tooltip("El globo de dialogo completo (ej. 'Dialogo' del Momento5). Se oculta mientras " +
                  "se ven los mensajes de ganar/perder. Si esta vacio, se oculta solo el texto.")]
         [SerializeField] private GameObject globoDialogo;
@@ -131,6 +138,7 @@ namespace EcosDelOrigen.Remedios
 
         private void Awake()
         {
+            if (textoGuiaDerrota != null) mensajeDerrotaVisible = textoGuiaDerrota.text;
             if (panelBatido == null || textoGuia == null || barraProgreso == null || barraTiempo == null ||
                 bannerComienza == null || bannerGanaste == null || bannerPerdiste == null ||
                 botonReintentar == null || transform.IsChildOf(panelBatido.transform) || !VasosValidos())
@@ -183,7 +191,7 @@ namespace EcosDelOrigen.Remedios
 
         // opacidad y escala: ajustes de ESTA planta, multiplicados por lo que pusiste en el Inspector.
         public void Iniciar(int indiceVaso, Sprite aguaFinal, Sprite flor, string aviso, Action alTerminar,
-                            float opacidad, float escala)
+                            float opacidad, float escala, int numeroDeAviso = 0)
         {
             GuardarValoresBase();
             // Avisa en la Console por que no pudo empezar, en vez de quedarse callado.
@@ -209,6 +217,7 @@ namespace EcosDelOrigen.Remedios
             vasoActual = vaso;
             alfaVaso = alfaBaseVasos[indiceVaso];
             avisoActual = string.IsNullOrEmpty(aviso) ? instruccion : aviso;
+            numeroAviso = string.IsNullOrEmpty(aviso) || numeroDeAviso == 0 ? 27 : numeroDeAviso;
 
             // Solo se ve la flor del vaso elegido.
             plantaActual = null;
@@ -259,17 +268,23 @@ namespace EcosDelOrigen.Remedios
             if (conInstruccion)
             {
                 MostrarDialogo(true);
-                textoGuia.text = avisoActual;
+                if (vozGuia != null) dialogoVoz = vozGuia.Mostrar(textoGuia, avisoActual, numeroAviso);
+                else textoGuia.text = avisoActual;
 
                 // Mientras el guia habla, Saltar se puede usar para no esperar.
                 saltoPedido = false;
                 esperandoAviso = true;
                 MostrarSaltar(true);
-                float espera = 0f;
-                while (espera < pausaInstruccion && !saltoPedido)
+                if (vozGuia != null)
+                    yield return global::Santiago.Pausa.PausaGlobal.Esperar(vozGuia.Esperar(dialogoVoz));
+                else
                 {
-                    espera += global::Santiago.Pausa.PausaGlobal.DeltaTime;
-                    yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
+                    float espera = 0f;
+                    while (espera < pausaInstruccion && !saltoPedido)
+                    {
+                        espera += global::Santiago.Pausa.PausaGlobal.DeltaTime;
+                        yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
+                    }
                 }
                 esperandoAviso = false;
             }
@@ -466,6 +481,15 @@ namespace EcosDelOrigen.Remedios
             // El acercamiento se queda visible con el vaso ya preparado y vuelve el guia.
             textoGuia.text = textoGanaste;
             MostrarDialogo(true);
+            if (vozGuia != null)
+            {
+                dialogoVoz = vozGuia.Mostrar(textoGuia, textoGanaste, 28);
+                esperandoAviso = true;
+                MostrarSaltar(true);
+                yield return global::Santiago.Pausa.PausaGlobal.Esperar(vozGuia.Esperar(dialogoVoz));
+                esperandoAviso = false;
+                MostrarSaltar(false);
+            }
             estado = Estado.Inactivo;
             secuencia = null;
 
@@ -483,13 +507,21 @@ namespace EcosDelOrigen.Remedios
             textoGuia.text = textoPerdiste;
             MostrarDialogo(false);
             bannerPerdiste.SetActive(true);
+            if (vozGuia != null)
+            {
+                TMP_Text destino = textoGuiaDerrota != null ? textoGuiaDerrota : textoGuia;
+                string mensaje = string.IsNullOrEmpty(mensajeDerrotaVisible) ? textoPerdiste : mensajeDerrotaVisible;
+                dialogoVoz = vozGuia.Mostrar(destino, mensaje, textoGuiaDerrota != null ? 30 : 29);
+            }
             CallarBatir();
             Sonar(sonidoPerder);
         }
 
         private void Reintentar()
         {
+            if (global::Santiago.Pausa.PausaGlobal.Suspendido) return;
             if (estado != Estado.Terminado || !bannerPerdiste.activeSelf) return;
+            if (vozGuia != null) vozGuia.Detener(dialogoVoz);
             bannerPerdiste.SetActive(false);
             Reiniciar();
             if (secuencia != null) StopCoroutine(secuencia);
@@ -618,6 +650,13 @@ namespace EcosDelOrigen.Remedios
 
         private void SaltarAviso()
         {
+            if (global::Santiago.Pausa.PausaGlobal.Suspendido) return;
+            if (vozGuia != null)
+            {
+                if (esperandoAviso && botonSaltar != null && botonSaltar.isActiveAndEnabled && botonSaltar.interactable)
+                    vozGuia.IntentarSaltar(dialogoVoz, out _);
+                return;
+            }
             if (esperandoAviso) saltoPedido = true;
         }
 
@@ -676,7 +715,11 @@ namespace EcosDelOrigen.Remedios
             if (fuenteAudio != null && clip != null) fuenteAudio.PlayOneShot(clip);
         }
 
-        private void OnDisable() => CallarBatir();
+        private void OnDisable()
+        {
+            if (vozGuia != null) vozGuia.Detener(dialogoVoz);
+            CallarBatir();
+        }
 
         private void OnDestroy()
         {

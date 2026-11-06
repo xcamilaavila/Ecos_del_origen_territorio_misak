@@ -3,6 +3,7 @@ using System.Collections;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using Santiago.Voces;
 
 namespace EcosDelOrigen.Remedios
 {
@@ -23,6 +24,8 @@ namespace EcosDelOrigen.Remedios
         [SerializeField] private Button botonSaltar;
         [Tooltip("Contenedor de toda la UI jugable y de ControladorAgua.")]
         [SerializeField] private GameObject panelJuego;
+        [SerializeField] private RemediosVozGuia vozGuia;
+        private DialogoGuia dialogoVoz;
 
         [Header("Ritmo del dialogo")]
         [SerializeField, Min(0)] private float segundosPorLetra = 0.03f;
@@ -99,6 +102,13 @@ namespace EcosDelOrigen.Remedios
             botonSaltar.interactable = false;
             Momento momento = momentos[indice];
             momento.panel.SetActive(true);
+            if (vozGuia != null)
+            {
+                dialogoVoz = vozGuia.Mostrar(momento.texto, momento.dialogo, indice + 1, segundosPorLetra);
+                aparicionBoton = StartCoroutine(MostrarBotonConRetraso());
+                secuencia = StartCoroutine(RevelarTexto(momento.texto));
+                return;
+            }
             momento.texto.text = momento.dialogo;
             momento.texto.maxVisibleCharacters = 0;
             momento.texto.ForceMeshUpdate();
@@ -126,6 +136,13 @@ namespace EcosDelOrigen.Remedios
         private IEnumerator RevelarTexto(TMP_Text texto)
         {
             while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
+            if (vozGuia != null)
+            {
+                yield return global::Santiago.Pausa.PausaGlobal.Esperar(vozGuia.Esperar(dialogoVoz));
+                secuencia = null;
+                Avanzar();
+                yield break;
+            }
             // characterCount evita contar las etiquetas de formato como letras visibles.
             int total = texto.textInfo.characterCount;
             for (int i = 1; i <= total; i++)
@@ -141,8 +158,19 @@ namespace EcosDelOrigen.Remedios
 
         private void Saltar()
         {
+            if (global::Santiago.Pausa.PausaGlobal.Suspendido) return;
             if (!preparada || terminada || !botonSaltar.isActiveAndEnabled ||
                 !botonSaltar.interactable) return;
+            if (vozGuia != null)
+            {
+                if (vozGuia.IntentarSaltar(dialogoVoz, out bool avanzar) && avanzar)
+                {
+                    if (secuencia != null) StopCoroutine(secuencia);
+                    secuencia = null;
+                    Avanzar();
+                }
+                return;
+            }
             if (secuencia != null) StopCoroutine(secuencia);
             secuencia = null;
 
@@ -162,6 +190,7 @@ namespace EcosDelOrigen.Remedios
         private void Avanzar()
         {
             if (terminada) return;
+            if (vozGuia != null) vozGuia.Detener(dialogoVoz);
             OcultarMomentos();
             indice++;
             if (indice < momentos.Length)
@@ -189,6 +218,7 @@ namespace EcosDelOrigen.Remedios
 
         private void OnDestroy()
         {
+            if (vozGuia != null) vozGuia.Detener(dialogoVoz);
             if (botonSaltar != null) botonSaltar.onClick.RemoveListener(Saltar);
         }
     }

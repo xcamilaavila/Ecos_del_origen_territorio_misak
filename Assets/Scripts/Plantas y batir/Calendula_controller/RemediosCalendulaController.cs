@@ -5,6 +5,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
+using Santiago.Voces;
 
 namespace EcosDelOrigen.Remedios
 {
@@ -45,6 +46,8 @@ namespace EcosDelOrigen.Remedios
         [SerializeField] private RemediosAguaController controladorAgua;
         [SerializeField] private GameObject panelAgua;
         [SerializeField] private Button botonSaltar;
+        [SerializeField] private RemediosVozGuia vozGuia;
+        private DialogoGuia dialogoVoz;
 
         [Header("Momento 3: seleccionar y colocar la planta")]
         [SerializeField] private GameObject panelSeleccion;
@@ -257,7 +260,9 @@ namespace EcosDelOrigen.Remedios
         private IEnumerator AvanzarSoloTrasAgua()
         {
             while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
-            yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSecondsRealtime(pausaTrasAgua));
+            if (vozGuia != null)
+                yield return global::Santiago.Pausa.PausaGlobal.Esperar(vozGuia.Esperar(controladorAgua.DialogoVozActual));
+            else yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSecondsRealtime(pausaTrasAgua));
             esperaAvance = null;
             IrASeleccion();
         }
@@ -289,17 +294,25 @@ namespace EcosDelOrigen.Remedios
 
             estado = Estado.Seleccion;
             botonBolsa.interactable = true;
-            MostrarDialogo(textoSeleccion, Actual.instruccion);
+            MostrarDialogo(textoSeleccion, Actual.instruccion, NumeroDialogo(0));
         }
 
         private void Saltar()
         {
+            if (global::Santiago.Pausa.PausaGlobal.Suspendido) return;
             if (cierreIniciado) return;
             if (!preparada || estado == Estado.EsperandoAgua ||
                 !botonSaltar.isActiveAndEnabled || !botonSaltar.interactable) return;
             if (estado == Estado.AguaLista)
             {
+                if (vozGuia != null && (!vozGuia.IntentarSaltar(controladorAgua.DialogoVozActual, out bool avanzar) || !avanzar)) return;
                 IrASeleccion();
+                return;
+            }
+            if (vozGuia != null)
+            {
+                if (vozGuia.IntentarSaltar(dialogoVoz, out bool avanzar) && avanzar && !esperandoLectura)
+                    botonSaltar.gameObject.SetActive(false);
                 return;
             }
             // 1er clic mientras escribe: muestra todo el texto.
@@ -322,7 +335,7 @@ namespace EcosDelOrigen.Remedios
         {
             if (!PuedeTomarPlanta) return;
             estado = Estado.PlantaTomada;
-            MostrarDialogo(textoSeleccion, $"Arrastra la {Actual.nombre} y suéltala sobre un vaso libre.");
+            MostrarDialogo(textoSeleccion, $"Arrastra la {Actual.nombre} y suéltala sobre un vaso libre.", NumeroDialogo(1));
         }
 
         public void CancelarPlanta()
@@ -331,7 +344,7 @@ namespace EcosDelOrigen.Remedios
             estado = Estado.Seleccion;
             plantaSeleccionada.gameObject.SetActive(false);
             if (isActiveAndEnabled && panelSeleccion.activeInHierarchy)
-                MostrarDialogo(textoSeleccion, $"Vuelve a tomar la {Actual.nombre} de la bolsa y suéltala sobre un vaso libre.");
+                MostrarDialogo(textoSeleccion, $"Vuelve a tomar la {Actual.nombre} de la bolsa y suéltala sobre un vaso libre.", NumeroDialogo(2));
         }
 
         // true si el vaso existe y todavia no tiene agua preparada.
@@ -348,7 +361,7 @@ namespace EcosDelOrigen.Remedios
             {
                 estado = Estado.Seleccion;
                 plantaSeleccionada.gameObject.SetActive(false);
-                MostrarDialogo(textoSeleccion, mensajeVasoOcupado);
+                MostrarDialogo(textoSeleccion, mensajeVasoOcupado, 26);
                 return;
             }
 
@@ -371,7 +384,7 @@ namespace EcosDelOrigen.Remedios
                 plantasSobreVaso[i].gameObject.SetActive(i == indice);
             }
 
-            MostrarDialogo(textoResultado, Actual.confirmacion);
+            MostrarDialogo(textoResultado, Actual.confirmacion, NumeroDialogo(3));
 
             if (secuencia != null) StopCoroutine(secuencia);
             secuencia = StartCoroutine(IrAlBatido());
@@ -382,7 +395,7 @@ namespace EcosDelOrigen.Remedios
         {
             while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
             yield return global::Santiago.Pausa.PausaGlobal.Esperar(EsperarLectura());
-            MostrarDialogo(textoResultado, Actual.explicacion);
+            MostrarDialogo(textoResultado, Actual.explicacion, NumeroDialogo(4));
             yield return global::Santiago.Pausa.PausaGlobal.Esperar(EsperarLectura());
 
             // Durante el minijuego no se usa Saltar.
@@ -403,7 +416,7 @@ namespace EcosDelOrigen.Remedios
             // Cambia al acercamiento usando el MISMO numero de vaso que eligio el jugador.
             panelResultado.SetActive(false);
             batido.Iniciar(vasoElegido, Actual.agua, Actual.flor, Actual.avisoBatido, BatidoTerminado,
-                Actual.opacidad, Actual.escala);
+                Actual.opacidad, Actual.escala, NumeroDialogo(5));
         }
 
         private void BatidoTerminado()
@@ -420,7 +433,8 @@ namespace EcosDelOrigen.Remedios
         {
             while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
             // Deja ver el vaso terminado y el "¡Muy bien!" del acercamiento.
-            yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSecondsRealtime(pausaEntreDialogos));
+            if (vozGuia == null)
+                yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSecondsRealtime(pausaEntreDialogos));
             secuencia = null;
 
             int siguiente = plantaActual + 1;
@@ -440,7 +454,7 @@ namespace EcosDelOrigen.Remedios
             panelResultado.SetActive(true);
             MostrarVasosListos();
             foreach (Image planta in plantasSobreVaso) planta.gameObject.SetActive(false);
-            MostrarDialogo(textoResultado, mensajeFinal);
+            MostrarDialogo(textoResultado, mensajeFinal, 31);
             alTerminarTodo.Invoke();
 
             if (secuencia != null) StopCoroutine(secuencia);
@@ -494,6 +508,12 @@ namespace EcosDelOrigen.Remedios
             while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
             esperandoLectura = true;
             saltoPedido = false;
+            if (vozGuia != null)
+            {
+                yield return global::Santiago.Pausa.PausaGlobal.Esperar(vozGuia.Esperar(dialogoVoz));
+                esperandoLectura = false;
+                yield break;
+            }
             while (escribiendo && !saltoPedido) yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
             float espera = 0f;
             while (espera < pausaEntreDialogos && !saltoPedido)
@@ -513,11 +533,22 @@ namespace EcosDelOrigen.Remedios
             botonSaltar.interactable = false;
         }
 
-        private void MostrarDialogo(TMP_Text texto, string contenido)
+        private int NumeroDialogo(int posicion) => (plantaActual == 0 ? 8 : plantaActual == 1 ? 14 : 20) + posicion;
+
+        private void MostrarDialogo(TMP_Text texto, string contenido, int numero)
         {
             if (escritura != null) StopCoroutine(escritura);
             if (esperaBoton != null) StopCoroutine(esperaBoton);
             textoActual = texto;
+            if (vozGuia != null)
+            {
+                dialogoVoz = vozGuia.Mostrar(texto, contenido, numero, segundosPorLetra);
+                escribiendo = false;
+                botonSaltar.gameObject.SetActive(false);
+                botonSaltar.interactable = false;
+                esperaBoton = StartCoroutine(MostrarSaltar());
+                return;
+            }
             texto.text = contenido;
             texto.maxVisibleCharacters = 0;
             texto.ForceMeshUpdate();
@@ -624,6 +655,7 @@ namespace EcosDelOrigen.Remedios
 
         private void OnDestroy()
         {
+            if (vozGuia != null) vozGuia.Detener(dialogoVoz);
             if (controladorAgua != null) controladorAgua.AlCompletarAgua.RemoveListener(AguaTerminada);
             if (botonSaltar != null) botonSaltar.onClick.RemoveListener(Saltar);
         }

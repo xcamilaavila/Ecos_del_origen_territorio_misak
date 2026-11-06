@@ -3,6 +3,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
+using Santiago.Voces;
 
 namespace EcosDelOrigen.Remedios
 {
@@ -14,6 +15,8 @@ namespace EcosDelOrigen.Remedios
         [Tooltip("Asigna los tres vasos de izquierda a derecha.")]
         [SerializeField] private Image[] vasos = new Image[3];
         [SerializeField] private TMP_Text textoGuia;
+        [SerializeField] private RemediosVozGuia vozGuia;
+        public DialogoGuia DialogoVozActual { get; private set; }
 
         [Header("Aspecto de los vasos")]
         [SerializeField] private Sprite vasoVacio;
@@ -124,7 +127,7 @@ namespace EcosDelOrigen.Remedios
             }
 
             botonJarron.interactable = true;
-            textoGuia.text = "Arrastra el jarrón y suéltalo sobre un vaso para llenarlo. (0/3)";
+            MostrarMensaje("Arrastra el jarrón y suéltalo sobre un vaso para llenarlo. (0/3)", 3);
         }
 
         public void ServirAgua(Image vaso)
@@ -137,7 +140,7 @@ namespace EcosDelOrigen.Remedios
             if (indice < 0) return;
             if (llenados[indice])
             {
-                textoGuia.text = "Ese vaso ya tiene agua. Prueba con uno vacío.";
+                MostrarMensaje("Ese vaso ya tiene agua. Prueba con uno vacío.", 4);
                 return;
             }
 
@@ -159,13 +162,13 @@ namespace EcosDelOrigen.Remedios
 
             if (!AguaCompletada)
             {
-                textoGuia.text = $"¡Bien! Arrastra el jarrón a otro vaso vacío. ({vasosLlenos}/3)";
+                MostrarMensaje($"¡Bien! Arrastra el jarrón a otro vaso vacío. ({vasosLlenos}/3)", vasosLlenos == 1 ? 5 : 6);
                 return;
             }
 
             botonJarron.interactable = false;
             Sonar(sonidoCompletado);
-            textoGuia.text = "¡Perfecto! Los tres vasos tienen agua. Ahora prepararemos las plantas.";
+            MostrarMensaje("¡Perfecto! Los tres vasos tienen agua. Ahora prepararemos las plantas.", 7);
 
             // Mas adelante conectaremos aqui la seleccion de la primera planta.
             alCompletarAgua.Invoke();
@@ -175,6 +178,12 @@ namespace EcosDelOrigen.Remedios
         {
             var humo = vaso.GetComponent<RemediosHumo>();
             if (humo != null) humo.enabled = activo;
+        }
+
+        private void MostrarMensaje(string contenido, int numero)
+        {
+            if (vozGuia != null) DialogoVozActual = vozGuia.Mostrar(textoGuia, contenido, numero);
+            else textoGuia.text = contenido;
         }
 
         private void Sonar(AudioClip clip)
@@ -214,6 +223,7 @@ namespace EcosDelOrigen.Remedios
 
         private void OnDisable()
         {
+            if (vozGuia != null) vozGuia.Detener(DialogoVozActual);
             // Si se cambia de panel, el sonido no sigue sonando.
             if (sonidoActual != null) StopCoroutine(sonidoActual);
             sonidoActual = null;
