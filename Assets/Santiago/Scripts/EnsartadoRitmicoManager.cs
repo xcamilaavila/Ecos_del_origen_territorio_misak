@@ -3,6 +3,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using Santiago.Voces;
 
 namespace Santiago.Ensartado
 {
@@ -51,6 +52,9 @@ namespace Santiago.Ensartado
         [SerializeField] private string escenaSiguiente;
         [Header("Audio (fuentes propias de esta escena)")]
         [SerializeField] private AudioSource musica, efectos;
+        [SerializeField] private RemediosVozGuia vozGuia;
+        private DialogoGuia dialogoVoz;
+        private bool avanceFinalIntentado;
         [SerializeField] private AudioClip sonidoAcierto, sonidoComienza, sonidoGanar, sonidoPerder, sonidoSaltar;
         [SerializeField, Range(0, 1)] private float volumenAcierto = 0.45f;
         [Header("Movimiento y destellos")]
@@ -123,7 +127,7 @@ namespace Santiago.Ensartado
             perdidas.text = limitePerdidas > 0 ? $"PERDIDAS: 0/{limitePerdidas}" : "PERDIDAS: 0";
             LimpiarFeedback();
             ReiniciarHileras();
-            Hablar(Estado.Bienvenida, bienvenida);
+            Hablar(Estado.Bienvenida, bienvenida, 1);
             if (musica != null && musica.clip != null && !musica.isPlaying) musica.Play();
             ActualizarSuspension();
         }
@@ -150,27 +154,40 @@ namespace Santiago.Ensartado
             }
             if (estado == Estado.Bienvenida || estado == Estado.Instrucciones || estado == Estado.TransicionAzul || estado == Estado.Final)
             {
-                // Scene loading can leave a very large first unscaledDeltaTime.
-                // Start from zero on the next frame instead of consuming that time.
-                if (iniciarDialogoEnSiguienteFrame) { iniciarDialogoEnSiguienteFrame = false; return; }
-                float dtTexto = Mathf.Min(dt, 0.1f);
-                float porLetra = Mathf.Max(0.01f, segundosPorLetra);
-                float duracionTexto = caracteres * porLetra;
-                if (tiempoTexto < duracionTexto)
+                if (vozGuia != null)
                 {
-                    tiempoTexto = Mathf.Min(duracionTexto, tiempoTexto + dtTexto);
-                    dialogo.maxVisibleCharacters = tiempoTexto >= duracionTexto
-                        ? caracteres : Mathf.FloorToInt(tiempoTexto / porLetra);
-                    esperaTextoCompleto = 0;
+                    if (dialogoVoz != null && dialogoVoz.PuedeContinuar &&
+                        (estado != Estado.Final || (!avanceFinalIntentado && !string.IsNullOrWhiteSpace(escenaSiguiente))))
+                    {
+                        if (estado == Estado.Final) avanceFinalIntentado = true;
+                        Avanzar();
+                    }
                 }
                 else
                 {
-                    esperaTextoCompleto += dtTexto;
-                    if (estado != Estado.Final && esperaTextoCompleto >= esperaDialogo) Avanzar();
+                    // Scene loading can leave a very large first unscaledDeltaTime.
+                    // Start from zero on the next frame instead of consuming that time.
+                    if (iniciarDialogoEnSiguienteFrame) { iniciarDialogoEnSiguienteFrame = false; return; }
+                    float dtTexto = Mathf.Min(dt, 0.1f);
+                    float porLetra = Mathf.Max(0.01f, segundosPorLetra);
+                    float duracionTexto = caracteres * porLetra;
+                    if (tiempoTexto < duracionTexto)
+                    {
+                        tiempoTexto = Mathf.Min(duracionTexto, tiempoTexto + dtTexto);
+                        dialogo.maxVisibleCharacters = tiempoTexto >= duracionTexto
+                            ? caracteres : Mathf.FloorToInt(tiempoTexto / porLetra);
+                        esperaTextoCompleto = 0;
+                    }
+                    else
+                    {
+                        esperaTextoCompleto += dtTexto;
+                        if (estado != Estado.Final && esperaTextoCompleto >= esperaDialogo) Avanzar();
+                    }
                 }
             }
             else if (estado == Estado.DestelloVictoria && tiempoEstado >= Mathf.Max(0.4f, ajustesVisuales.duracionDestello)) Terminar(true);
-            else if (estado == Estado.Comienza && tiempoEstado >= duracionComienza)
+            else if (estado == Estado.Comienza && tiempoEstado >= duracionComienza &&
+                     (vozGuia == null || (dialogoVoz != null && dialogoVoz.PuedeContinuar)))
             {
                 panelComienza.SetActive(false);
                 guia.SetActive(false);
@@ -182,7 +199,7 @@ namespace Santiago.Ensartado
             {
                 panelGanaste.SetActive(false);
                 if (rondaAzul) MostrarFinal();
-                else Hablar(Estado.TransicionAzul, felicitacion);
+                else Hablar(Estado.TransicionAzul, felicitacion, 4);
             }
             if (estado != Estado.Jugando) return;
             reloj += dt;
@@ -207,7 +224,7 @@ namespace Santiago.Ensartado
             if (feedbackTiempo <= 0) LimpiarFeedback();
         }
 
-        private void Hablar(Estado nuevo, string texto)
+        private void Hablar(Estado nuevo, string texto, int numero)
         {
             estado = nuevo;
             tiempoEstado = tiempoTexto = 0;
@@ -216,6 +233,12 @@ namespace Santiago.Ensartado
             guia.SetActive(true);
             dialogoPanel.SetActive(true);
             saltar.gameObject.SetActive(true);
+            avanceFinalIntentado = false;
+            if (vozGuia != null)
+            {
+                dialogoVoz = vozGuia.Mostrar(dialogo, texto, numero, segundosPorLetra);
+                return;
+            }
             dialogo.text = texto;
             dialogo.maxVisibleCharacters = 0;
             dialogo.ForceMeshUpdate(true, true);
@@ -226,7 +249,17 @@ namespace Santiago.Ensartado
 
         private void Saltar()
         {
+            if (global::Santiago.Pausa.PausaGlobal.Suspendido) return;
             if (pausado || (estado != Estado.Bienvenida && estado != Estado.Instrucciones && estado != Estado.TransicionAzul && estado != Estado.Final)) return;
+            if (vozGuia != null)
+            {
+                if (vozGuia.IntentarSaltar(dialogoVoz, out bool avanzar))
+                {
+                    Sonar(sonidoSaltar);
+                    if (avanzar) Avanzar();
+                }
+                return;
+            }
             Sonar(sonidoSaltar);
             if (tiempoTexto < caracteres * segundosPorLetra)
             { tiempoTexto = caracteres * segundosPorLetra; dialogo.maxVisibleCharacters = caracteres; return; }
@@ -235,7 +268,7 @@ namespace Santiago.Ensartado
 
         private void Avanzar()
         {
-            if (estado == Estado.Bienvenida) Hablar(Estado.Instrucciones, instrucciones);
+            if (estado == Estado.Bienvenida) Hablar(Estado.Instrucciones, instrucciones, 2);
             else if (estado == Estado.Instrucciones) IniciarCuenta();
             else if (estado == Estado.TransicionAzul)
             {
@@ -248,13 +281,15 @@ namespace Santiago.Ensartado
                 { Debug.LogWarning("Ensartado: asigna Escena Siguiente en el Manager para continuar.", this); return; }
                 if (!Application.CanStreamedLevelBeLoaded(escenaSiguiente))
                 { Debug.LogWarning("Ensartado: la escena de destino no está incluida en Build Settings.", this); return; }
+                if (vozGuia != null) vozGuia.Detener(dialogoVoz);
                 SceneManager.LoadScene(escenaSiguiente);
             }
         }
 
         private void IniciarCuenta()
         {
-            if (pausado) return;
+            if (pausado || global::Santiago.Pausa.PausaGlobal.Suspendido) return;
+            if (vozGuia != null) vozGuia.Detener(dialogoVoz);
             LimpiarNotas();
             animaciones.CancelarDestellos();
             reglas = new EnsartadoRitmicoReglas(Mathf.Max(0.08f, toleranciaSegundos), Mathf.Max(1, metaAciertos), Mathf.Max(0, limitePerdidas));
@@ -271,8 +306,12 @@ namespace Santiago.Ensartado
             saltar.gameObject.SetActive(false);
             guia.SetActive(true);
             dialogoPanel.SetActive(true);
-            dialogo.text = "¡VAMOS!";
-            dialogo.maxVisibleCharacters = int.MaxValue;
+            if (vozGuia != null) dialogoVoz = vozGuia.Mostrar(dialogo, "¡VAMOS!", 3, segundosPorLetra);
+            else
+            {
+                dialogo.text = "¡VAMOS!";
+                dialogo.maxVisibleCharacters = int.MaxValue;
+            }
             LimpiarFeedback();
             ReiniciarHileras();
             for (int i = 0; i < 4; i++) { destellos[i] = 0; receptores[i].rectTransform.localScale = escalasReceptores[i]; }
@@ -307,6 +346,7 @@ namespace Santiago.Ensartado
 
         public void Oprimir(int carril)
         {
+            if (global::Santiago.Pausa.PausaGlobal.Suspendido) return;
             if (estado != Estado.Jugando || pausado || carril < 0 || carril > 3) return;
             if (ProcesarPerdidas()) return;
             destellos[carril] = Mathf.Max(0.1f, ajustesVisuales.duracionReceptor);
@@ -318,6 +358,7 @@ namespace Santiago.Ensartado
             ActualizarMarcador();
             if (reglas.Ganada)
             {
+                if (vozGuia != null) vozGuia.Detener(dialogoVoz);
                 estado = Estado.CompletandoHileras;
                 LimpiarNotas();
                 LimpiarFeedback();
@@ -387,8 +428,16 @@ namespace Santiago.Ensartado
         private void MostrarFeedback(string texto)
         {
             evaluacion.text = texto;
+            evaluacion.maxVisibleCharacters = int.MaxValue;
             feedbackTiempo = 0.65f;
             if (panelEvaluacion != null) panelEvaluacion.SetActive(true);
+            if (vozGuia != null && !vozGuia.VozEnCurso)
+            {
+                int numero = texto == "Espera a que se alinee" ? 8 : texto == "¡Bien!" ? 9 : 10;
+                // Son avisos breves de juego: no bloquean las notas ni se superponen.
+                // Los espacios sin grabación conservan su texto y permanecen silenciosos.
+                if (vozGuia.TieneGrabacion(numero)) dialogoVoz = vozGuia.Mostrar(evaluacion, texto, numero, 0f);
+            }
         }
         private void ActualizarReceptores(float dt)
         {
@@ -421,6 +470,12 @@ namespace Santiago.Ensartado
             (gano ? panelGanaste : panelPerdiste).transform.SetAsLastSibling();
             panelGanaste.SetActive(gano);
             panelPerdiste.SetActive(!gano);
+            if (vozGuia != null)
+            {
+                vozGuia.Detener(dialogoVoz);
+                if (!gano) dialogoVoz = vozGuia.Mostrar(textoMensajeDerrota,
+                    rondaAzul ? mensajeDerrotaAzul : mensajeDerrota, rondaAzul ? 7 : 6, segundosPorLetra);
+            }
             Sonar(gano ? sonidoGanar : sonidoPerder);
         }
         private void MostrarFinal()
@@ -432,7 +487,7 @@ namespace Santiago.Ensartado
             grupoHilerasBlancas.SetActive(false);
             grupoHilerasAzules.SetActive(false);
             composicionFinal.SetActive(true);
-            Hablar(Estado.Final, felicitacionFinal);
+            Hablar(Estado.Final, felicitacionFinal, 5);
         }
         private void Sonar(AudioClip clip, float volumen = 1)
         { if (efectos != null && clip != null) efectos.PlayOneShot(clip, volumen); }
@@ -443,6 +498,7 @@ namespace Santiago.Ensartado
             if (suspender == pausado) return;
             if (!suspender) descartarFrameTrasPausa = true;
             pausado = suspender;
+            if (vozGuia != null) vozGuia.EstablecerSuspension(pausado);
             if (musica != null) { if (pausado) musica.Pause(); else musica.UnPause(); }
             if (efectos != null) { if (pausado) efectos.Pause(); else efectos.UnPause(); }
         }
@@ -452,6 +508,7 @@ namespace Santiago.Ensartado
         { aplicacionSuspendida = suspendido; ActualizarSuspension(); }
         private void OnDestroy()
         {
+            if (vozGuia != null) vozGuia.Detener(dialogoVoz);
             if (!configurado) return;
             animaciones.Restaurar();
             saltar.onClick.RemoveListener(Saltar);

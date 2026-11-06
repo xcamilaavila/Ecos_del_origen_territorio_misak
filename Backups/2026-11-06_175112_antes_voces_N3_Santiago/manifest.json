@@ -1,0 +1,14 @@
+[
+    {
+        "Path":  "Assets/Scenes/Nivel 3 - escenas/N3 - 2Santiago.unity",
+        "Sha256":  "761912F51248A725DE75EACFC18A70512B5A9F1FDF0AF2D7078EA2FD02662938"
+    },
+    {
+        "Path":  "Assets/Santiago/Scripts/EnsartadoRitmicoManager.cs",
+        "Sha256":  "E6FFEA036D887CA423BB4C679CA505F4AD62C7C1BE469412E87D2563890B5905"
+    },
+    {
+        "Path":  "Assets/Santiago/Scripts/RemediosVozGuia.cs",
+        "Sha256":  "A9363DA6E474A55837FE8DF7642C7C0F6F4FC8C5A4AD17CF0C77341279928E99"
+    }
+]
