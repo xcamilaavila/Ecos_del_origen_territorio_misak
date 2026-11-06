@@ -254,6 +254,7 @@ namespace EcosDelOrigen.Remedios
 
         private IEnumerator Arrancar(bool conInstruccion)
         {
+            while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
             estado = Estado.Preparando;
             if (conInstruccion)
             {
@@ -267,8 +268,8 @@ namespace EcosDelOrigen.Remedios
                 float espera = 0f;
                 while (espera < pausaInstruccion && !saltoPedido)
                 {
-                    espera += Time.unscaledDeltaTime;
-                    yield return null;
+                    espera += global::Santiago.Pausa.PausaGlobal.DeltaTime;
+                    yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
                 }
                 esperandoAviso = false;
             }
@@ -279,7 +280,7 @@ namespace EcosDelOrigen.Remedios
             // Mientras se ve "¡COMIENZA!" se esconden el guia y su dialogo.
             MostrarDialogo(false);
             bannerComienza.SetActive(true);
-            yield return new WaitForSecondsRealtime(duracionComienza);
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSecondsRealtime(duracionComienza));
             bannerComienza.SetActive(false);
 
             // Durante el minijuego no se ve el guia ni su dialogo: solo los vasos, el panel del tiempo y la barra.
@@ -292,10 +293,11 @@ namespace EcosDelOrigen.Remedios
 
         private void Update()
         {
+            if (global::Santiago.Pausa.PausaGlobal.Suspendido) return;
             if (estado != Estado.Jugando) return;
 
             // Cronometro.
-            tiempoRestante -= Time.unscaledDeltaTime;
+            tiempoRestante -= global::Santiago.Pausa.PausaGlobal.DeltaTime;
             barraTiempo.value = Mathf.Clamp01(tiempoRestante / duracion);
 
             // Modo prueba: cada clic cuenta directamente como una sacudida.
@@ -306,17 +308,17 @@ namespace EcosDelOrigen.Remedios
             if (lado != 0 && lado != ultimoLado)
             {
                 // Solo cuenta si ya paso un momento desde la anterior (ignora rebotes).
-                if (ultimoLado != 0 && Time.unscaledTime - ultimaSacudida >= tiempoEntreSacudidas)
+                if (ultimoLado != 0 && global::Santiago.Pausa.PausaGlobal.Tiempo - ultimaSacudida >= tiempoEntreSacudidas)
                 {
                     ContarSacudida();
-                    ultimaSacudida = Time.unscaledTime;
+                    ultimaSacudida = global::Santiago.Pausa.PausaGlobal.Tiempo;
                 }
                 ultimoLado = lado;
             }
 
             // La barra sube suave hacia el valor real.
             float progresoReal = Mathf.Clamp01((float)sacudidas / sacudidasNecesarias);
-            progresoVisible = Mathf.MoveTowards(progresoVisible, progresoReal, Time.unscaledDeltaTime * 2f);
+            progresoVisible = Mathf.MoveTowards(progresoVisible, progresoReal, global::Santiago.Pausa.PausaGlobal.DeltaTime * 2f);
             barraProgreso.value = progresoVisible;
             MostrarAgua(progresoVisible);
 
@@ -356,7 +358,7 @@ namespace EcosDelOrigen.Remedios
                 gravedadIniciada = true;
                 return 0;
             }
-            float k = 1f - Mathf.Exp(-Time.unscaledDeltaTime * 2f);
+            float k = 1f - Mathf.Exp(-global::Santiago.Pausa.PausaGlobal.DeltaTime * 2f);
             gravedad = Vector2.Lerp(gravedad, plano, k);
             Vector2 mano = plano - gravedad;
 
@@ -372,7 +374,7 @@ namespace EcosDelOrigen.Remedios
             else
             {
                 // Celular casi acostado: usa el eje donde mas se esta moviendo.
-                float suave = 1f - Mathf.Exp(-Time.unscaledDeltaTime * 4f);
+                float suave = 1f - Mathf.Exp(-global::Santiago.Pausa.PausaGlobal.DeltaTime * 4f);
                 energia.x = Mathf.Lerp(energia.x, Mathf.Abs(mano.x), suave);
                 energia.y = Mathf.Lerp(energia.y, Mathf.Abs(mano.y), suave);
                 lateral = energia.x >= energia.y ? mano.x : mano.y;
@@ -458,7 +460,8 @@ namespace EcosDelOrigen.Remedios
 
         private IEnumerator TerminarVictoria()
         {
-            yield return new WaitForSecondsRealtime(duracionGanaste);
+            while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSecondsRealtime(duracionGanaste));
             bannerGanaste.SetActive(false);
             // El acercamiento se queda visible con el vaso ya preparado y vuelve el guia.
             textoGuia.text = textoGanaste;
@@ -655,7 +658,8 @@ namespace EcosDelOrigen.Remedios
 
         private IEnumerator CortarBatirLuego()
         {
-            yield return new WaitForSecondsRealtime(duracionSonidoBatir);
+            while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSecondsRealtime(duracionSonidoBatir));
             if (fuenteBatir != null) fuenteBatir.Stop();
             cortarBatir = null;
         }

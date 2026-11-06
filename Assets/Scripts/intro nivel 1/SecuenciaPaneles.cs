@@ -107,6 +107,7 @@ public class SecuenciaPaneles : MonoBehaviour
 
     IEnumerator EscribirTexto(TextMeshProUGUI textBox)
     {
+        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
         string textoCompleto = textBox.text;
         textBox.maxVisibleCharacters = 0;
         int total = textoCompleto.Length;
@@ -116,7 +117,7 @@ public class SecuenciaPaneles : MonoBehaviour
         for (int i = 0; i <= total; i++)
         {
             textBox.maxVisibleCharacters = i;
-            yield return new WaitForSeconds(velocidadLetra);
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSeconds(velocidadLetra));
         }
 
         escribiendoTexto = false;
@@ -132,12 +133,13 @@ public class SecuenciaPaneles : MonoBehaviour
             yield break;
         }
 
-        yield return new WaitForSeconds(esperaAntesDeAvanzar);
+        yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSeconds(esperaAntesDeAvanzar));
         SiguientePanel();
     }
 
     IEnumerator EsperarYAvanzar()
     {
+        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
         // si es un panel que espera clic, no avanza solo
         if (EsperaClic(panelActualIndex))
             yield break;
@@ -149,7 +151,7 @@ public class SecuenciaPaneles : MonoBehaviour
             yield break;
         }
 
-        yield return new WaitForSeconds(esperaAntesDeAvanzar);
+        yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSeconds(esperaAntesDeAvanzar));
         SiguientePanel();
     }
 

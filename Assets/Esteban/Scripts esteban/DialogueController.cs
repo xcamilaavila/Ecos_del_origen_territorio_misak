@@ -61,11 +61,12 @@ public class DialogueController : MonoBehaviour
 
     private IEnumerator RutinaSecuencia()
     {
+        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
         foreach (DialogueSequence.Linea linea in secuencia.lineas)
         {
             if (textoNombre != null) textoNombre.text = linea.personaje;
-            yield return Escribir(linea.texto);
-            yield return new WaitForSeconds(segundosDespuesDeEscribir);
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(Escribir(linea.texto));
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSeconds(segundosDespuesDeEscribir));
         }
 
         rutina = null;
@@ -79,6 +80,7 @@ public class DialogueController : MonoBehaviour
 
     private IEnumerator Escribir(string texto)
     {
+        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
         textoDialogo.text = texto;
         textoDialogo.maxVisibleCharacters = 0;
         textoDialogo.ForceMeshUpdate();
@@ -90,7 +92,7 @@ public class DialogueController : MonoBehaviour
         {
             contador += Time.deltaTime * caracteresPorSegundo;
             textoDialogo.maxVisibleCharacters = Mathf.Min(total, Mathf.FloorToInt(contador));
-            yield return null;
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
         }
     }
 }

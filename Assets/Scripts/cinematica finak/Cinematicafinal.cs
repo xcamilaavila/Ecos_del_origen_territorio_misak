@@ -58,6 +58,7 @@ public class CinematicaFinal : MonoBehaviour
 
     private IEnumerator Start()
     {
+        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
         if (reproductor == null || reproductor.clip == null)
         {
             Debug.LogError("[Cinemática] Falta el Video Player o el video en su campo Video Clip.");
@@ -66,14 +67,14 @@ public class CinematicaFinal : MonoBehaviour
 
         // Preparar antes de reproducir para que no haya pantallazo negro
         reproductor.Prepare();
-        while (!reproductor.isPrepared) yield return null;
+        while (!reproductor.isPrepared) yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
         reproductor.Play();
 
         double duracion = reproductor.clip.length;
         while (reproductor.time < duracion - 0.05)
         {
             ActualizarTexto((float)reproductor.time);
-            yield return null;
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
         }
 
         // Fin: se queda quieto en el último cuadro (FIN)
@@ -117,13 +118,14 @@ public class CinematicaFinal : MonoBehaviour
 
     private IEnumerator RutinaMostrar(string texto)
     {
-        if (panelTexto.alpha > 0f) yield return Fundir(0f);
+        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
+        if (panelTexto.alpha > 0f) yield return global::Santiago.Pausa.PausaGlobal.Esperar(Fundir(0f));
 
         textoPanel.text = texto;
         textoPanel.maxVisibleCharacters = 0;
         textoPanel.ForceMeshUpdate();
 
-        yield return Fundir(1f);
+        yield return global::Santiago.Pausa.PausaGlobal.Esperar(Fundir(1f));
 
         int total = textoPanel.textInfo.characterCount;
         float contador = 0f;
@@ -131,20 +133,21 @@ public class CinematicaFinal : MonoBehaviour
         {
             contador += Time.deltaTime * caracteresPorSegundo;
             textoPanel.maxVisibleCharacters = Mathf.Min(total, Mathf.FloorToInt(contador));
-            yield return null;
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
         }
         rutinaTexto = null;
     }
 
     private IEnumerator Fundir(float destino)
     {
+        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
         float inicio = panelTexto.alpha;
         float t = 0f;
         while (t < duracionFundido)
         {
             t += Time.deltaTime;
             panelTexto.alpha = Mathf.Lerp(inicio, destino, t / duracionFundido);
-            yield return null;
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
         }
         panelTexto.alpha = destino;
     }

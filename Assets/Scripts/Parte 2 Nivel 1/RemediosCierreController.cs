@@ -86,11 +86,12 @@ namespace EcosDelOrigen.Remedios
 
         private IEnumerator Escribir(TMP_Text texto)
         {
+            while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
             int total = texto.textInfo.characterCount;
             for (int i = 1; i <= total; i++)
             {
                 texto.maxVisibleCharacters = i;
-                yield return new WaitForSecondsRealtime(segundosPorLetra);
+                yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSecondsRealtime(segundosPorLetra));
             }
             escribiendo = false;
             escritura = null;
@@ -98,7 +99,8 @@ namespace EcosDelOrigen.Remedios
 
         private IEnumerator MostrarBoton()
         {
-            yield return new WaitForSecondsRealtime(retrasoBotonSaltar);
+            while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSecondsRealtime(retrasoBotonSaltar));
             // Saltar solo pertenece a los dialogos, nunca a la pantalla del trofeo.
             if (terminado || (panelTrofeo != null && panelTrofeo.activeInHierarchy)) yield break;
             botonSaltar.gameObject.SetActive(true);

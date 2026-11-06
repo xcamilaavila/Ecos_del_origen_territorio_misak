@@ -287,14 +287,15 @@ public class ChaquiraGameManager : MonoBehaviour
 
     private IEnumerator InitialFlow()
     {
+        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
         // -----------------------------------------
         // PRIMER DIALOGO
         // -----------------------------------------
 
-        yield return StartCoroutine(
+        yield return global::Santiago.Pausa.PausaGlobal.Esperar(StartCoroutine(
             introController
                 .PlayFirstIntro()
-        );
+        ));
 
 
         // -----------------------------------------
@@ -312,19 +313,19 @@ public class ChaquiraGameManager : MonoBehaviour
         // SEGUNDO DIALOGO
         // -----------------------------------------
 
-        yield return StartCoroutine(
+        yield return global::Santiago.Pausa.PausaGlobal.Esperar(StartCoroutine(
             introController
                 .PlayInstruction()
-        );
+        ));
 
 
         // -----------------------------------------
         // COMENZAR
         // -----------------------------------------
 
-        yield return StartCoroutine(
+        yield return global::Santiago.Pausa.PausaGlobal.Esperar(StartCoroutine(
             StartRoundSequence()
-        );
+        ));
 
 
         flowCoroutine = null;
@@ -387,6 +388,7 @@ public class ChaquiraGameManager : MonoBehaviour
 
     private IEnumerator StartRoundSequence()
     {
+        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
         gameActive = false;
 
 
@@ -414,9 +416,9 @@ public class ChaquiraGameManager : MonoBehaviour
         if (startPanelDuration > 0f)
         {
             yield return
-                new WaitForSecondsRealtime(
+                global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSecondsRealtime(
                     startPanelDuration
-                );
+                ));
         }
 
 
@@ -480,6 +482,7 @@ public class ChaquiraGameManager : MonoBehaviour
 
     private void Update()
     {
+        if (global::Santiago.Pausa.PausaGlobal.Suspendido) return;
         if (!gameActive)
             return;
 
@@ -782,13 +785,14 @@ public class ChaquiraGameManager : MonoBehaviour
     private IEnumerator GlowRoutine(
         GameObject glow)
     {
+        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
         glow.SetActive(true);
 
 
         yield return
-            new WaitForSecondsRealtime(
+            global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSecondsRealtime(
                 buttonGlowDuration
-            );
+            ));
 
 
         glow.SetActive(false);
@@ -804,6 +808,7 @@ public class ChaquiraGameManager : MonoBehaviour
 
     private IEnumerator HandleRoundWin()
     {
+        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
         // La ronda ya terminó, gameActive queda en false, por lo que el tiempo deja de bajar, la barra deja de bajar y el progreso deja de retroceder
 
         gameActive = false;
@@ -822,7 +827,7 @@ public class ChaquiraGameManager : MonoBehaviour
 
         if (completedPreviewDuration > 0f)
         {
-            yield return new WaitForSecondsRealtime(completedPreviewDuration);
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSecondsRealtime(completedPreviewDuration));
         }
 
         StopCompletionEffect();
@@ -844,7 +849,7 @@ public class ChaquiraGameManager : MonoBehaviour
             audioManager.PlayVictory();
         }
         // Ahora aparece PanelVictoria
-        yield return StartCoroutine(endUI.PlayVictory());
+        yield return global::Santiago.Pausa.PausaGlobal.Esperar(StartCoroutine(endUI.PlayVictory()));
 
         // =================================================
         // TERMINO RONDA AZUL
@@ -854,12 +859,12 @@ public class ChaquiraGameManager : MonoBehaviour
         {
             HideRoundVisuals();
             // Diálogo: "Ahora pasemos a las blancas"
-            yield return StartCoroutine(introController.PlayBlueToWhite());
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(StartCoroutine(introController.PlayBlueToWhite()));
 
             currentPhase =ChaquiraPhase.Blanca;
             PreparePhasePreview();
 
-            yield return StartCoroutine(StartRoundSequence());
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(StartCoroutine(StartRoundSequence()));
         }
 
         // =================================================
@@ -870,7 +875,7 @@ public class ChaquiraGameManager : MonoBehaviour
         {
             HideRoundVisuals();
             // Pantalla final
-            yield return StartCoroutine(introController.PlayFinal());
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(StartCoroutine(introController.PlayFinal()));
 
             if (string.IsNullOrWhiteSpace(nextSceneName))
             {
@@ -1133,6 +1138,7 @@ public class ChaquiraGameManager : MonoBehaviour
 
     private IEnumerator CompletionFlashRoutine(GameObject flash, Vector3 baseScale)
     {
+        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
         RectTransform flashRect = flash.GetComponent<RectTransform>();
 
         if (flashRect == null)
@@ -1149,14 +1155,14 @@ public class ChaquiraGameManager : MonoBehaviour
 
         while (elapsed < completionFlashGrowDuration)
         {
-            elapsed += Time.unscaledDeltaTime;
+            elapsed += global::Santiago.Pausa.PausaGlobal.DeltaTime;
             float progress = Mathf.Clamp01(elapsed / completionFlashGrowDuration);
 
             // Suavizar el crecimiento
             float smoothProgress = Mathf.SmoothStep(0f, 1f, progress);
             flashRect.localScale = Vector3.Lerp(Vector3.zero, baseScale, smoothProgress);
 
-            yield return null;
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
         }
 
         flashRect.localScale = baseScale;
@@ -1167,11 +1173,11 @@ public class ChaquiraGameManager : MonoBehaviour
 
         while (true)
         {
-            float wave = Mathf.Sin(Time.unscaledTime * completionFlashPulseSpeed * Mathf.PI * 2f);
+            float wave = Mathf.Sin(global::Santiago.Pausa.PausaGlobal.Tiempo * completionFlashPulseSpeed * Mathf.PI * 2f);
             float multiplier = 1f + wave * completionFlashPulseAmount;
             flashRect.localScale = baseScale * multiplier;
 
-            yield return null;
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
         }
     }
 

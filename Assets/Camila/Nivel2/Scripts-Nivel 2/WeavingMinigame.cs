@@ -147,6 +147,7 @@ public class WeavingMinigame : MonoBehaviour
 
     private void Update()
     {
+        if (global::Santiago.Pausa.PausaGlobal.Suspendido) return;
         if (state != State.Playing) return;
 
         if (KeyboardEnabled) ReadKeyboard();

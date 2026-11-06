@@ -153,21 +153,23 @@ namespace EcosDelOrigen.Santiago.Hilado
 
         private IEnumerator PrepararPartida()
         {
-            yield return new WaitForSecondsRealtime(duracionComienza);
+            while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSecondsRealtime(duracionComienza));
             panelComienza.SetActive(false);
             estado = Estado.Jugando;
-            inicioBalanceo = Time.unscaledTime;
+            inicioBalanceo = global::Santiago.Pausa.PausaGlobal.Tiempo;
             if (audioNivel != null) audioNivel.IniciarHilado();
-            siguienteAparicion = Time.unscaledTime;
+            siguienteAparicion = global::Santiago.Pausa.PausaGlobal.Tiempo;
             preparacion = null;
         }
 
         private void Update()
         {
+            if (global::Santiago.Pausa.PausaGlobal.Suspendido) return;
             ActualizarAnimaciones();
             if (estado != Estado.Jugando) return;
             ActualizarBalanceoHuso();
-            float ahora = Time.unscaledTime;
+            float ahora = global::Santiago.Pausa.PausaGlobal.Tiempo;
             for (int i = botones.Count - 1; i >= 0; i--)
             {
                 BotonTemporal temporal = botones[i];
@@ -209,18 +211,18 @@ namespace EcosDelOrigen.Santiago.Hilado
             {
                 boton = boton,
                 posicion = posicion,
-                vence = Time.unscaledTime + Mathf.Max(0.1f, tiempoVisible),
+                vence = global::Santiago.Pausa.PausaGlobal.Tiempo + Mathf.Max(0.1f, tiempoVisible),
                 rect = rect,
-                aparece = Time.unscaledTime
+                aparece = global::Santiago.Pausa.PausaGlobal.Tiempo
             };
             botones.Add(temporal);
-            boton.onClick.AddListener(() => ResolverBoton(temporal, Time.unscaledTime < temporal.vence));
+            boton.onClick.AddListener(() => ResolverBoton(temporal, global::Santiago.Pausa.PausaGlobal.Tiempo < temporal.vence));
             if (audioNivel != null) audioNivel.BotonAparecer();
         }
 
         private void ActualizarBalanceoHuso()
         {
-            float fase = (Time.unscaledTime - inicioBalanceo) * Mathf.PI * 2f / Mathf.Max(0.1f, periodoBalanceo);
+            float fase = (global::Santiago.Pausa.PausaGlobal.Tiempo - inicioBalanceo) * Mathf.PI * 2f / Mathf.Max(0.1f, periodoBalanceo);
             float angulo = Mathf.Sin(fase) * amplitudBalanceo;
             imagenHuso.rectTransform.localRotation = rotacionHusoOriginal * Quaternion.Euler(0f, 0f, angulo);
         }
@@ -233,7 +235,7 @@ namespace EcosDelOrigen.Santiago.Hilado
 
         private void ActualizarAnimaciones()
         {
-            float ahora = Time.unscaledTime;
+            float ahora = global::Santiago.Pausa.PausaGlobal.Tiempo;
             foreach (BotonTemporal temporal in botones)
             {
                 float progreso = duracionAparicion <= 0f ? 1f :
@@ -290,7 +292,7 @@ namespace EcosDelOrigen.Santiago.Hilado
             if (estado != Estado.Jugando || !botones.Remove(temporal)) return;
             temporal.boton.interactable = false;
             temporal.boton.targetGraphic.raycastTarget = false;
-            temporal.inicioSalida = Time.unscaledTime;
+            temporal.inicioSalida = global::Santiago.Pausa.PausaGlobal.Tiempo;
             temporal.escalaSalida = temporal.rect.localScale.x;
             botonesSaliendo.Add(temporal);
             if (acierto) aciertos++;
@@ -328,15 +330,16 @@ namespace EcosDelOrigen.Santiago.Hilado
 
         private IEnumerator TerminarVictoria()
         {
+            while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
             // Dejar terminar el encogimiento y el clic del boton numero 20 antes del cartel.
-            while (botonesSaliendo.Count > 0) yield return null;
+            while (botonesSaliendo.Count > 0) yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
             areaBotones.gameObject.SetActive(false);
             textoGanaste.text = mensajeGanaste;
             textoGanaste.maxVisibleCharacters = int.MaxValue;
             panelGanaste.transform.SetAsLastSibling();
             panelGanaste.SetActive(true);
             if (audioNivel != null) audioNivel.Ganar();
-            yield return new WaitForSecondsRealtime(duracionGanaste);
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSecondsRealtime(duracionGanaste));
             panelGanaste.SetActive(false);
             estado = Estado.Terminado;
             preparacion = null;

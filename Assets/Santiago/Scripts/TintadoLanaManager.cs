@@ -83,11 +83,12 @@ namespace EcosDelOrigen.Santiago.Hilado
 
         private IEnumerator EscribirTexto()
         {
+            while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
             int total = textoDialogo.textInfo.characterCount;
             for (int i = 1; i <= total; i++)
             {
                 textoDialogo.maxVisibleCharacters = i;
-                yield return new WaitForSecondsRealtime(segundosPorLetra);
+                yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSecondsRealtime(segundosPorLetra));
             }
             textoDialogo.maxVisibleCharacters = int.MaxValue;
             escribiendo = false;
@@ -104,8 +105,9 @@ namespace EcosDelOrigen.Santiago.Hilado
 
         private IEnumerator AvanzarTrasDialogo()
         {
-            while (escribiendo) yield return null;
-            yield return new WaitForSecondsRealtime(pausaTrasDialogo);
+            while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
+            while (escribiendo) yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSecondsRealtime(pausaTrasDialogo));
             avance = null;
             Avanzar();
         }

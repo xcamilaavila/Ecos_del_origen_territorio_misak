@@ -158,6 +158,7 @@ public class PaweiShowcase : MonoBehaviour
 
     private void Update()
     {
+        if (global::Santiago.Pausa.PausaGlobal.Suspendido) return;
         float dt = Time.deltaTime;
         age += dt;
         float t = age - startDelay;

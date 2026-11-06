@@ -17,6 +17,7 @@ namespace EcosDelOrigen.Remedios
 
         public void OnDrop(PointerEventData evento)
         {
+            if (global::Santiago.Pausa.PausaGlobal.Suspendido) return;
             if (controlador == null || evento.pointerDrag == null) return;
             var flor = evento.pointerDrag.GetComponent<RemediosCalendulaDrag>();
             if (flor != null) flor.Entregar(controlador, evento.pointerId, indiceVaso);

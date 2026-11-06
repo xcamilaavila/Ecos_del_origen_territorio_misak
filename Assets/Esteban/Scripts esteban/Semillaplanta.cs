@@ -35,6 +35,7 @@ public class SemillaPlanta : MonoBehaviour
 
     public IEnumerator Crecer()
     {
+        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
         if (Crecida) yield break;
 
         // 1. La semilla se encoge y desaparece
@@ -46,7 +47,7 @@ public class SemillaPlanta : MonoBehaviour
             {
                 ts += Time.deltaTime;
                 semillaVisual.localScale = Vector3.Lerp(escalaSemilla, Vector3.zero, ts / durSemilla);
-                yield return null;
+                yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
             }
             semillaVisual.gameObject.SetActive(false);
         }
@@ -58,7 +59,7 @@ public class SemillaPlanta : MonoBehaviour
             {
                 plantaVisual.gameObject.SetActive(true);
                 animadorPlanta.SetTrigger(triggerCrecer);
-                yield return new WaitForSeconds(duracion);
+                yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSeconds(duracion));
             }
             else
             {
@@ -70,7 +71,7 @@ public class SemillaPlanta : MonoBehaviour
                     float x = escalaPlanta.x * EaseOutCubic(Mathf.Clamp01(p * 1.6f));
                     float y = escalaPlanta.y * EaseOutBack(p);
                     plantaVisual.localScale = new Vector3(x, y, escalaPlanta.z);
-                    yield return null;
+                    yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
                 }
                 plantaVisual.localScale = escalaPlanta;
             }

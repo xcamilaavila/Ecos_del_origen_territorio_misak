@@ -28,6 +28,7 @@ namespace EcosDelOrigen.Remedios
 
         public void OnBeginDrag(PointerEventData evento)
         {
+            if (global::Santiago.Pausa.PausaGlobal.Suspendido) return;
             if (arrastrando || controlador == null || !controlador.PuedeServir ||
                 evento.button != PointerEventData.InputButton.Left) return;
 
@@ -56,6 +57,7 @@ namespace EcosDelOrigen.Remedios
 
         public void OnDrag(PointerEventData evento)
         {
+            if (global::Santiago.Pausa.PausaGlobal.Suspendido) return;
             if (!arrastrando || evento.pointerId != puntero) return;
             if (controlador == null || !controlador.PuedeServir)
             {

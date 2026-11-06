@@ -134,6 +134,7 @@ public class TrophyUnlockPanel : MonoBehaviour
 
     IEnumerator FadeInMusica(float volumenFinal, float duracion)
     {
+        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
         if (musicaSource == null) yield break;
 
         float t = 0f;
@@ -141,13 +142,14 @@ public class TrophyUnlockPanel : MonoBehaviour
         {
             t += Time.deltaTime;
             musicaSource.volume = Mathf.Lerp(0f, volumenFinal, t / duracion);
-            yield return null;
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
         }
         musicaSource.volume = volumenFinal;
     }
 
     IEnumerator FadeOutMusica(float duracion)
     {
+        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
         if (musicaSource == null) yield break;
 
         float volInicial = musicaSource.volume;
@@ -156,7 +158,7 @@ public class TrophyUnlockPanel : MonoBehaviour
         {
             t += Time.deltaTime;
             musicaSource.volume = Mathf.Lerp(volInicial, 0f, t / duracion);
-            yield return null;
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
         }
         musicaSource.volume = 0f;
     }
@@ -164,6 +166,7 @@ public class TrophyUnlockPanel : MonoBehaviour
     // --------- ARRANQUE ----------
     IEnumerator ArranqueAutomatico()
     {
+        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
         // Fade-in desde negro si hay overlay
         if (overlayNegro != null)
         {
@@ -177,7 +180,7 @@ public class TrophyUnlockPanel : MonoBehaviour
                 t += Time.deltaTime;
                 c.a = Mathf.Lerp(1f, 0f, t / duracionFadeEntrada);
                 overlayNegro.color = c;
-                yield return null;
+                yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
             }
             c.a = 0f;
             overlayNegro.color = c;
@@ -185,7 +188,7 @@ public class TrophyUnlockPanel : MonoBehaviour
         }
         else
         {
-            yield return new WaitForSeconds(retrasoAntesDeIniciar);
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSeconds(retrasoAntesDeIniciar));
         }
 
         IniciarSecuencia();
@@ -194,6 +197,7 @@ public class TrophyUnlockPanel : MonoBehaviour
     // --------- INPUT ----------
     void Update()
     {
+        if (global::Santiago.Pausa.PausaGlobal.Suspendido) return;
         if (!secuenciaTerminada) return;
         if (!tapEnCualquierParteContinua) return;
 
@@ -222,6 +226,7 @@ public class TrophyUnlockPanel : MonoBehaviour
 
     IEnumerator SecuenciaAparicion()
     {
+        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
         // El fondo ya está visible, aseguramos alpha 1
         SetAlpha(fondo, 1f);
 
@@ -242,33 +247,33 @@ public class TrophyUnlockPanel : MonoBehaviour
         botonContinuar.SetActive(false);
 
         // --- 1. Decoraciones con pop (en cascada) ---
-        yield return new WaitForSeconds(retrasoDecoraciones);
-        yield return StartCoroutine(PopDecoracionesEnCascada());
+        yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSeconds(retrasoDecoraciones));
+        yield return global::Santiago.Pausa.PausaGlobal.Esperar(StartCoroutine(PopDecoracionesEnCascada()));
 
         // --- 2. Texto con pop ---
-        yield return new WaitForSeconds(retrasoTexto);
+        yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSeconds(retrasoTexto));
         ReproducirPop();   // sonido del texto
-        yield return StartCoroutine(PopTexto());
+        yield return global::Santiago.Pausa.PausaGlobal.Esperar(StartCoroutine(PopTexto()));
 
         // --- 3. Silueta bloqueada con fade ---
-        yield return new WaitForSeconds(retrasoBloqueado);
-        yield return StartCoroutine(FadeIn(trofeoBloqueado, duracionFadeBloqueado));
+        yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSeconds(retrasoBloqueado));
+        yield return global::Santiago.Pausa.PausaGlobal.Esperar(StartCoroutine(FadeIn(trofeoBloqueado, duracionFadeBloqueado)));
 
         // --- 4. Trofeo dorado con pop ---
-        yield return new WaitForSeconds(retrasoDesbloqueado);
+        yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSeconds(retrasoDesbloqueado));
         // Sonido del trofeo: si asignaste uno distinto, lo usa, si no, el pop
         if (sonidoTrofeo != null)
             ReproducirSonido(sonidoTrofeo, 1f);
         else
             ReproducirPop();
 
-        yield return StartCoroutine(PopScaleConRebote(
+        yield return global::Santiago.Pausa.PausaGlobal.Esperar(StartCoroutine(PopScaleConRebote(
             trofeoDesbloqueado.rectTransform,
             duracionPopTrofeo
-        ));
+        )));
 
         // --- 5. Mostrar botón ---
-        yield return new WaitForSeconds(0.3f);
+        yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSeconds(0.3f));
         botonContinuar.SetActive(true);
 
         secuenciaTerminada = true;
@@ -277,6 +282,7 @@ public class TrophyUnlockPanel : MonoBehaviour
     // -------- Decoraciones en cascada --------
     IEnumerator PopDecoracionesEnCascada()
     {
+        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
         if (decoraciones.Length == 0) yield break;
 
         for (int i = 0; i < decoraciones.Length; i++)
@@ -288,28 +294,29 @@ public class TrophyUnlockPanel : MonoBehaviour
             }
 
             if (i < decoraciones.Length - 1 && staggerDecoraciones > 0f)
-                yield return new WaitForSeconds(staggerDecoraciones);
+                yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSeconds(staggerDecoraciones));
         }
 
-        yield return new WaitForSeconds(duracionPopDecoraciones);
+        yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSeconds(duracionPopDecoraciones));
     }
 
     // -------- Texto --------
     IEnumerator PopTexto()
     {
+        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
         if (textoTrofeo == null) yield break;
 
         if (textoConFade)
         {
             StartCoroutine(PopScale(textoTrofeo, duracionPopTexto));
-            yield return StartCoroutine(FadeInTMP(
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(StartCoroutine(FadeInTMP(
                 textoTrofeo.GetComponent<TextMeshProUGUI>(),
                 duracionPopTexto
-            ));
+            )));
         }
         else
         {
-            yield return StartCoroutine(PopScale(textoTrofeo, duracionPopTexto));
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(StartCoroutine(PopScale(textoTrofeo, duracionPopTexto)));
         }
     }
 
@@ -331,6 +338,7 @@ public class TrophyUnlockPanel : MonoBehaviour
     // -------- Helpers Fade (Image) --------
     IEnumerator FadeIn(Image img, float duracion)
     {
+        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
         float t = 0f;
         Color c = img.color;
         while (t < duracion)
@@ -338,7 +346,7 @@ public class TrophyUnlockPanel : MonoBehaviour
             t += Time.deltaTime;
             c.a = Mathf.Lerp(0f, 1f, t / duracion);
             img.color = c;
-            yield return null;
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
         }
         c.a = 1f;
         img.color = c;
@@ -347,6 +355,7 @@ public class TrophyUnlockPanel : MonoBehaviour
     // -------- Helpers Fade (TMP) --------
     IEnumerator FadeInTMP(TextMeshProUGUI tmp, float duracion)
     {
+        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
         if (tmp == null) yield break;
         float t = 0f;
         Color c = tmp.color;
@@ -355,7 +364,7 @@ public class TrophyUnlockPanel : MonoBehaviour
             t += Time.deltaTime;
             c.a = Mathf.Lerp(0f, 1f, t / duracion);
             tmp.color = c;
-            yield return null;
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
         }
         c.a = 1f;
         tmp.color = c;
@@ -372,6 +381,7 @@ public class TrophyUnlockPanel : MonoBehaviour
     // -------- Helpers Escala (respetan escala original) --------
     IEnumerator PopScale(RectTransform rt, float duracion)
     {
+        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
         Vector3 escalaFinal = escalasOriginales.ContainsKey(rt)
             ? escalasOriginales[rt]
             : Vector3.one;
@@ -383,13 +393,14 @@ public class TrophyUnlockPanel : MonoBehaviour
             float p = t / duracion;
             float factor = EaseOutBack(p);
             rt.localScale = escalaFinal * factor;
-            yield return null;
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
         }
         rt.localScale = escalaFinal;
     }
 
     IEnumerator PopScaleConRebote(RectTransform rt, float duracion)
     {
+        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
         Vector3 escalaFinal = escalasOriginales.ContainsKey(rt)
             ? escalasOriginales[rt]
             : Vector3.one;
@@ -401,7 +412,7 @@ public class TrophyUnlockPanel : MonoBehaviour
             float p = t / duracion;
             float factor = EaseOutBackConSobre(p);
             rt.localScale = escalaFinal * factor;
-            yield return null;
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
         }
         rt.localScale = escalaFinal;
     }
@@ -436,7 +447,8 @@ public class TrophyUnlockPanel : MonoBehaviour
 
     IEnumerator FadeOutYContinuar()
     {
-        yield return StartCoroutine(FadeOutMusica(duracionFadeOutMusica));
+        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
+        yield return global::Santiago.Pausa.PausaGlobal.Esperar(StartCoroutine(FadeOutMusica(duracionFadeOutMusica)));
         SceneManager.LoadScene(nombreEscenaSiguiente);
     }
 }

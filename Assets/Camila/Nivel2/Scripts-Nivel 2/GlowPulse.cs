@@ -28,6 +28,7 @@ public class GlowPulse : MonoBehaviour
 
     private void Update()
     {
+        if (global::Santiago.Pausa.PausaGlobal.Suspendido) return;
         // Gira
         transform.Rotate(0f, 0f, -rotateSpeed * Time.deltaTime);
 

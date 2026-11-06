@@ -32,6 +32,7 @@ namespace EcosDelOrigen.Santiago.Hilado
 
         public void OnBeginDrag(PointerEventData evento)
         {
+            if (global::Santiago.Pausa.PausaGlobal.Suspendido) return;
             if (arrastrando || manager == null || !manager.PuedeArrastrarLana ||
                 evento.button != PointerEventData.InputButton.Left) return;
 
@@ -59,6 +60,7 @@ namespace EcosDelOrigen.Santiago.Hilado
 
         public void OnDrag(PointerEventData evento)
         {
+            if (global::Santiago.Pausa.PausaGlobal.Suspendido) return;
             if (!arrastrando || evento.pointerId != puntero) return;
             if (manager == null || !manager.PuedeArrastrarLana)
             {
@@ -77,6 +79,7 @@ namespace EcosDelOrigen.Santiago.Hilado
 
             // Recupera la jerarquia antes de validar la entrega. Si falla, queda en la mesa.
             Restaurar();
+            if (global::Santiago.Pausa.PausaGlobal.Suspendido) return;
             if (manager != null)
                 manager.IntentarEntregarLana(evento.position, evento.pressEventCamera);
         }

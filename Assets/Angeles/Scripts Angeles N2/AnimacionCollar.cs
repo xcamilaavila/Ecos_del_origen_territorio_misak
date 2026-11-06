@@ -68,19 +68,20 @@ public class AnimacionCollar : MonoBehaviour
 
     private IEnumerator AnimarSalto()
     {
+        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
         Vector3 escalaFinal = escalaOriginal * escalaSeleccionado;
         float t = 0f;
 
         while (t < 1f)
         {
-            t += Time.unscaledDeltaTime / duracionSalto;
+            t += global::Santiago.Pausa.PausaGlobal.DeltaTime / duracionSalto;
             float k = Mathf.Clamp01(t);
 
             // sube y baja (arco) mientras crece
             float salto = Mathf.Sin(k * Mathf.PI) * alturaSalto;
             rt.anchoredPosition = posOriginal + new Vector2(0f, salto);
             rt.localScale = Vector3.Lerp(escalaOriginal, escalaFinal, Mathf.SmoothStep(0f, 1f, k));
-            yield return null;
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
         }
 
         rt.anchoredPosition = posOriginal;
@@ -90,17 +91,18 @@ public class AnimacionCollar : MonoBehaviour
 
     private IEnumerator AnimarSacudida()
     {
+        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
         float t = 0f;
 
         while (t < 1f)
         {
-            t += Time.unscaledDeltaTime / duracionSacudida;
+            t += global::Santiago.Pausa.PausaGlobal.DeltaTime / duracionSacudida;
             float k = Mathf.Clamp01(t);
 
             // oscila de lado a lado y se va apagando
             float x = Mathf.Sin(k * Mathf.PI * 8f) * intensidadSacudida * (1f - k);
             rt.anchoredPosition = posOriginal + new Vector2(x, 0f);
-            yield return null;
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
         }
 
         rt.anchoredPosition = posOriginal;

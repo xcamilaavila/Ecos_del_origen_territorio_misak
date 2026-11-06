@@ -199,10 +199,11 @@ public class PlantingGameManager : MonoBehaviour
 
     private IEnumerator StartRoundSequence()
     {
+        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
         // Esperar tiempo configurado
         if (startPanelDuration > 0f)
         {
-            yield return new WaitForSecondsRealtime(startPanelDuration);
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSecondsRealtime(startPanelDuration));
         }
 
 
@@ -384,6 +385,7 @@ public class PlantingGameManager : MonoBehaviour
 
     private IEnumerator MoveMoon()
     {
+        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
         if (moon == null || moonPointA == null || moonPointB == null)
         {
             Debug.LogError("Faltan referencias de la luna.");
@@ -411,7 +413,7 @@ public class PlantingGameManager : MonoBehaviour
 
             moon.position = Vector3.Lerp(startPosition, endPosition, progress);
 
-            yield return null;
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
         }
         
         // La propia corrutina terminó
@@ -563,6 +565,7 @@ public class PlantingGameManager : MonoBehaviour
 
     private IEnumerator RetryRoundSequence()
     {
+        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
         float waitTime = 0f;
 
         if (audioManager != null)
@@ -572,7 +575,7 @@ public class PlantingGameManager : MonoBehaviour
 
         if (waitTime > 0f)
         {
-            yield return new WaitForSecondsRealtime(waitTime);
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSecondsRealtime(waitTime));
         }
 
         StartRound();

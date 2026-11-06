@@ -144,20 +144,21 @@ public class TrophyPanelAnimator : MonoBehaviour
 
     private IEnumerator Sequence()
     {
+        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
         // 1) El panel aparece
-        yield return Fade(0.25f);
-        yield return new WaitForSeconds(startDelay);
+        yield return global::Santiago.Pausa.PausaGlobal.Esperar(Fade(0.25f));
+        yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSeconds(startDelay));
 
         // 2) El titulo cae desde arriba
-        if (title != null) yield return Drop(title, 450f, 0.6f);
-        yield return new WaitForSeconds(stepDelay * 0.5f);
+        if (title != null) yield return global::Santiago.Pausa.PausaGlobal.Esperar(Drop(title, 450f, 0.6f));
+        yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSeconds(stepDelay * 0.5f));
 
         // 3) Trofeos
         if (trophyLeft != null) { Play(popClip); StartCoroutine(Pop(trophyLeft, 0.45f, 1.7f)); }
-        yield return new WaitForSeconds(stepDelay);
+        yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSeconds(stepDelay));
 
         if (trophyRight != null) { Play(popClip); StartCoroutine(Pop(trophyRight, 0.45f, 1.7f)); }
-        yield return new WaitForSeconds(stepDelay);
+        yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSeconds(stepDelay));
 
         // El trofeo nuevo: los destellos y el salto grande salen JUNTOS, recien ahora
         glowOn = true;
@@ -172,22 +173,23 @@ public class TrophyPanelAnimator : MonoBehaviour
             }
         }
         if (trophyCenter != null) { Play(trophyClip); StartCoroutine(Pop(trophyCenter, 0.7f, 2.4f)); }
-        yield return new WaitForSeconds(0.6f);
+        yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSeconds(0.6f));
 
         // 4) Conos y confeti
         if (coneLeft != null) { StartCoroutine(Pop(coneLeft, 0.4f, 2f)); Burst(coneLeft, 1f); }
         if (coneRight != null) { StartCoroutine(Pop(coneRight, 0.4f, 2f)); Burst(coneRight, -1f); }
         StartCoroutine(Rain());
-        yield return new WaitForSeconds(0.5f);
+        yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSeconds(0.5f));
 
         // 5) Boton
-        if (button != null) yield return Rise(button, 120f, 0.5f);
+        if (button != null) yield return global::Santiago.Pausa.PausaGlobal.Esperar(Rise(button, 120f, 0.5f));
 
         idle = true;
     }
 
     private void Update()
     {
+        if (global::Santiago.Pausa.PausaGlobal.Suspendido) return;
         float dt = Time.deltaTime;
 
         if (glow != null) glow.Rotate(0f, 0f, -glowSpin * dt);
@@ -220,6 +222,7 @@ public class TrophyPanelAnimator : MonoBehaviour
     // aunque otro script (o animacion) intente apagarlo o cambiarle la transparencia.
     private void LateUpdate()
     {
+        if (global::Santiago.Pausa.PausaGlobal.Suspendido) return;
         if (!keepGlowOn || !glowOn) return;
 
         KeepOn(glow);
@@ -261,12 +264,13 @@ public class TrophyPanelAnimator : MonoBehaviour
 
     private IEnumerator Fade(float duration)
     {
+        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
         float t = 0f;
         while (t < duration)
         {
             t += Time.deltaTime;
             panelGroup.alpha = Mathf.Clamp01(t / duration);
-            yield return null;
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
         }
         panelGroup.alpha = 1f;
     }
@@ -274,6 +278,7 @@ public class TrophyPanelAnimator : MonoBehaviour
     // Crece desde 0 con un pequeno rebote
     private IEnumerator Pop(RectTransform rt, float duration, float overshoot)
     {
+        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
         Vector3 target = saved[rt].scale;
         float t = 0f;
         while (t < duration)
@@ -281,7 +286,7 @@ public class TrophyPanelAnimator : MonoBehaviour
             t += Time.deltaTime;
             float k = EaseOutBack(Mathf.Clamp01(t / duration), overshoot);
             rt.localScale = target * Mathf.Max(0f, k);
-            yield return null;
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
         }
         rt.localScale = target;
     }
@@ -289,6 +294,7 @@ public class TrophyPanelAnimator : MonoBehaviour
     // Cae desde arriba hasta su lugar
     private IEnumerator Drop(RectTransform rt, float offset, float duration)
     {
+        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
         Saved s = saved[rt];
         rt.localScale = s.scale;
         float t = 0f;
@@ -297,7 +303,7 @@ public class TrophyPanelAnimator : MonoBehaviour
             t += Time.deltaTime;
             float k = EaseOutBack(Mathf.Clamp01(t / duration), 1.2f);
             rt.anchoredPosition = s.pos + new Vector2(0f, offset * (1f - k));
-            yield return null;
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
         }
         rt.anchoredPosition = s.pos;
     }
@@ -305,6 +311,7 @@ public class TrophyPanelAnimator : MonoBehaviour
     // Sube desde abajo hasta su lugar
     private IEnumerator Rise(RectTransform rt, float offset, float duration)
     {
+        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
         Saved s = saved[rt];
         rt.localScale = s.scale;
         float t = 0f;
@@ -314,7 +321,7 @@ public class TrophyPanelAnimator : MonoBehaviour
             float p = Mathf.Clamp01(t / duration);
             float k = 1f - Mathf.Pow(1f - p, 3f);
             rt.anchoredPosition = s.pos - new Vector2(0f, offset * (1f - k));
-            yield return null;
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
         }
         rt.anchoredPosition = s.pos;
     }
@@ -348,6 +355,7 @@ public class TrophyPanelAnimator : MonoBehaviour
     // Lluvia de confeti desde arriba
     private IEnumerator Rain()
     {
+        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
         if (confettiParent == null) yield break;
 
         float timer = 0f;
@@ -367,7 +375,7 @@ public class TrophyPanelAnimator : MonoBehaviour
                 Vector2 vel = new Vector2(Random.Range(-40f, 40f), -Random.Range(150f, 300f));
                 SpawnPiece(pos, vel, Random.Range(4f, 6f));
             }
-            yield return null;
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
         }
     }
 

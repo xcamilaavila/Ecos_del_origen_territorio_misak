@@ -41,6 +41,7 @@ public class LunaAparicion : MonoBehaviour
 
     public IEnumerator Aparecer()
     {
+        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
         Inicializar();
         float t = 0f;
         while (t < duracion)
@@ -49,7 +50,7 @@ public class LunaAparicion : MonoBehaviour
             float p = Mathf.Clamp01(t / duracion);
             transform.localScale = escalaFinal * EaseOutBack(p);
             PonerAlfa(p);
-            yield return null;
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
         }
         transform.localScale = escalaFinal;
         PonerAlfa(1f);

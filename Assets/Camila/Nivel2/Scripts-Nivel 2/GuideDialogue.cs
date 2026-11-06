@@ -75,7 +75,8 @@ public class GuideDialogue : MonoBehaviour
 
     private IEnumerator PlayRoutine()
     {
-        if (startDelay > 0f) yield return new WaitForSeconds(startDelay);
+        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
+        if (startDelay > 0f) yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSeconds(startDelay));
 
         if (lines == null || lines.Length == 0)
         {
@@ -110,6 +111,7 @@ public class GuideDialogue : MonoBehaviour
     // Escribe el texto y despues espera readTime segundos antes de pasar al siguiente
     private IEnumerator LineRoutine()
     {
+        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
         if (typewriter && dialogueText != null)
         {
             isTyping = true;
@@ -122,7 +124,7 @@ public class GuideDialogue : MonoBehaviour
             {
                 shown += charsPerSecond * Time.deltaTime;
                 dialogueText.maxVisibleCharacters = Mathf.Min(total, Mathf.FloorToInt(shown));
-                yield return null;
+                yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
             }
 
             dialogueText.maxVisibleCharacters = int.MaxValue;
@@ -131,7 +133,7 @@ public class GuideDialogue : MonoBehaviour
 
         if (autoAdvance)
         {
-            yield return new WaitForSeconds(readTime);
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSeconds(readTime));
             Next();
         }
     }
@@ -158,7 +160,8 @@ public class GuideDialogue : MonoBehaviour
 
     private IEnumerator WaitThenNext()
     {
-        yield return new WaitForSeconds(readTime);
+        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
+        yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSeconds(readTime));
         Next();
     }
 

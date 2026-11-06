@@ -34,19 +34,20 @@ public class AudioFadeIn : MonoBehaviour
 
     private IEnumerator FadeRoutine()
     {
+        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
         source.volume = 0f;
 
         if (playOnEnable && source.clip != null && !source.isPlaying) source.Play();
 
-        if (startDelay > 0f) yield return new WaitForSecondsRealtime(startDelay);
+        if (startDelay > 0f) yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSecondsRealtime(startDelay));
 
         float t = 0f;
         while (t < 1f)
         {
-            t += Time.unscaledDeltaTime / Mathf.Max(0.05f, fadeSeconds);
+            t += global::Santiago.Pausa.PausaGlobal.DeltaTime / Mathf.Max(0.05f, fadeSeconds);
             float k = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(t));
             source.volume = Mathf.Lerp(0f, targetVolume, k);
-            yield return null;
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
         }
 
         source.volume = targetVolume;

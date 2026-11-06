@@ -92,6 +92,7 @@ public class MuseoAnimacion : MonoBehaviour
 
     private void Update()
     {
+        if (global::Santiago.Pausa.PausaGlobal.Suspendido) return;
         // Gira solo el destello, sobre su propio eje (eje Z en UI)
         if (girando && destello.rect != null)
             destello.rect.Rotate(0f, 0f, velocidadGiro * Time.deltaTime, Space.Self);
@@ -99,9 +100,10 @@ public class MuseoAnimacion : MonoBehaviour
 
     private IEnumerator Aparecer(Elemento e, bool empezarAGirar)
     {
+        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
         if (e.rect == null) yield break;
 
-        yield return new WaitForSeconds(e.retraso);
+        yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSeconds(e.retraso));
 
         // El destello empieza a girar desde que comienza a aparecer
         if (empezarAGirar) girando = true;
@@ -116,7 +118,7 @@ public class MuseoAnimacion : MonoBehaviour
             if (e.crecer)
                 e.rect.localScale = Vector3.LerpUnclamped(e.escalaBase * 0.5f, e.escalaBase, EaseOutBack(p));
 
-            yield return null;
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
         }
 
         e.grupo.alpha = 1f;

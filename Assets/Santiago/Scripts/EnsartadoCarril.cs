@@ -10,6 +10,7 @@ namespace Santiago.Ensartado
         [SerializeField, Range(0, 3)] private int carril;
         public void OnPointerDown(PointerEventData eventData)
         {
+            if (global::Santiago.Pausa.PausaGlobal.Suspendido) return;
             if (eventData.button == PointerEventData.InputButton.Left && manager != null)
                 manager.Oprimir(carril);
         }

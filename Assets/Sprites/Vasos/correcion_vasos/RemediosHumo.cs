@@ -78,6 +78,7 @@ namespace EcosDelOrigen.Remedios
 
         private void Update()
         {
+            if (global::Santiago.Pausa.PausaGlobal.Suspendido) return;
             Vector2 tam = rect.rect.size;
             float ancho = tam.x * tamano;
             float alto = ancho * spriteHumo.rect.height / spriteHumo.rect.width;
@@ -96,7 +97,7 @@ namespace EcosDelOrigen.Remedios
             for (int i = 0; i < volutas.Count; i++)
             {
                 // Cada voluta va desfasada para que el humo salga seguido.
-                float t = Mathf.Repeat(Time.unscaledTime / duracion + (float)i / volutas.Count, 1f);
+                float t = Mathf.Repeat(global::Santiago.Pausa.PausaGlobal.Tiempo / duracion + (float)i / volutas.Count, 1f);
 
                 float x = (centroX - 0.5f) * tam.x
                           + Mathf.Sin((t * 2f + i * 0.37f) * Mathf.PI) * vaiven * tam.x;

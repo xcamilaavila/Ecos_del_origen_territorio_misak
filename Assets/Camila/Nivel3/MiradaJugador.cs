@@ -57,6 +57,7 @@ public class MiradaJugador : MonoBehaviour
 
     private void Update()
     {
+        if (global::Santiago.Pausa.PausaGlobal.Suspendido) return;
         if (!onBase || busy || blinkSprite == null || main == null || layer == null) return;
 
         blinkTimer -= Time.deltaTime;
@@ -65,28 +66,29 @@ public class MiradaJugador : MonoBehaviour
 
     private IEnumerator Loop()
     {
+        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
         while (true)
         {
-            yield return new WaitForSeconds(Random.Range(baseHold.x, baseHold.y));
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSeconds(Random.Range(baseHold.x, baseHold.y)));
 
             if (lookSprites == null || lookSprites.Length == 0 || baseSprite == null) continue;
 
-            while (busy) yield return null;
+            while (busy) yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
 
             // Gira la cabeza hacia un trofeo
             Sprite look = lookSprites[lookIndex % lookSprites.Length];
             lookIndex++;
             onBase = false;
             busy = true;
-            yield return StartCoroutine(Fade(look, turnFade));
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(StartCoroutine(Fade(look, turnFade)));
             busy = false;
 
-            yield return new WaitForSeconds(Random.Range(lookHold.x, lookHold.y));
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSeconds(Random.Range(lookHold.x, lookHold.y)));
 
             // Vuelve a mirar al guia
-            while (busy) yield return null;
+            while (busy) yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
             busy = true;
-            yield return StartCoroutine(Fade(baseSprite, turnFade));
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(StartCoroutine(Fade(baseSprite, turnFade)));
             busy = false;
             onBase = true;
             blinkTimer = Random.Range(blinkEvery.x, blinkEvery.y);
@@ -95,10 +97,11 @@ public class MiradaJugador : MonoBehaviour
 
     private IEnumerator Blink()
     {
+        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
         busy = true;
-        yield return StartCoroutine(Fade(blinkSprite, blinkFade));
-        yield return new WaitForSeconds(blinkHold);
-        yield return StartCoroutine(Fade(baseSprite, blinkFade));
+        yield return global::Santiago.Pausa.PausaGlobal.Esperar(StartCoroutine(Fade(blinkSprite, blinkFade)));
+        yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSeconds(blinkHold));
+        yield return global::Santiago.Pausa.PausaGlobal.Esperar(StartCoroutine(Fade(baseSprite, blinkFade)));
         busy = false;
         blinkTimer = Random.Range(blinkEvery.x, blinkEvery.y);
     }
@@ -106,6 +109,7 @@ public class MiradaJugador : MonoBehaviour
     // La nueva imagen aparece encima con un fundido rapido y luego pasa a ser la imagen principal
     private IEnumerator Fade(Sprite target, float seconds)
     {
+        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
         if (main == null || layer == null || target == null) yield break;
 
         layer.sprite = target;
@@ -114,7 +118,7 @@ public class MiradaJugador : MonoBehaviour
         {
             t += Time.deltaTime / Mathf.Max(0.01f, seconds);
             SetAlpha(layer, Mathf.Clamp01(t));
-            yield return null;
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
         }
 
         main.sprite = target;

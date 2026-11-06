@@ -215,12 +215,13 @@ public class EntregaPawei : MonoBehaviour
 
     private IEnumerator Deliver()
     {
+        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
         // Se apagan los brillos del collar para que no estorben el vuelo
         if (showcase != null) showcase.enabled = false;
         StartCoroutine(FadeOutList());
         StartCoroutine(FadeMama());
 
-        yield return new WaitForSeconds(0.15f);
+        yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSeconds(0.15f));
 
         // Vuelo del collar hacia el pecho de mama
         Vector2 p0 = pawei.anchoredPosition;
@@ -239,17 +240,17 @@ public class EntregaPawei : MonoBehaviour
             pawei.anchoredPosition = Vector2.Lerp(a, b, e);
             pawei.localScale = Vector3.Lerp(s0, s1, e);
             pawei.localRotation = Quaternion.Euler(0f, 0f, spinDegrees * e);
-            yield return null;
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
         }
 
         // Llegada
         pawei.gameObject.SetActive(false);
         Arrive(p2);
 
-        yield return new WaitForSeconds(textDelay);
+        yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSeconds(textDelay));
         if (guideText != null && !string.IsNullOrEmpty(textAfter)) guideText.text = textAfter;
 
-        yield return new WaitForSeconds(Mathf.Max(0f, finishDelay - textDelay));
+        yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSeconds(Mathf.Max(0f, finishDelay - textDelay)));
         onDelivered.Invoke();
     }
 
@@ -280,6 +281,7 @@ public class EntregaPawei : MonoBehaviour
 
     private void Update()
     {
+        if (global::Santiago.Pausa.PausaGlobal.Suspendido) return;
         float dt = Time.deltaTime;
         UpdatePieces(dt);
 
@@ -352,6 +354,7 @@ public class EntregaPawei : MonoBehaviour
 
     private IEnumerator Blink()
     {
+        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
         blinking = true;
 
         float t = 0f;
@@ -359,18 +362,18 @@ public class EntregaPawei : MonoBehaviour
         {
             t += Time.deltaTime / Mathf.Max(0.01f, blinkFadeIn);
             SetAlpha(blinkLayer, Mathf.Clamp01(t));
-            yield return null;
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
         }
         SetAlpha(blinkLayer, 1f);
 
-        yield return new WaitForSeconds(blinkHold);
+        yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSeconds(blinkHold));
 
         t = 0f;
         while (t < 1f)
         {
             t += Time.deltaTime / Mathf.Max(0.01f, blinkFadeOut);
             SetAlpha(blinkLayer, 1f - Mathf.Clamp01(t));
-            yield return null;
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
         }
         SetAlpha(blinkLayer, 0f);
 
@@ -380,31 +383,34 @@ public class EntregaPawei : MonoBehaviour
 
     private IEnumerator Pop()
     {
+        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
         float t = 0f;
         while (t < 1f)
         {
             t += Time.deltaTime / Mathf.Max(0.05f, popSeconds);
             popScale = 1f + 0.06f * Mathf.Sin(Mathf.Clamp01(t) * Mathf.PI);
-            yield return null;
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
         }
         popScale = 1f;
     }
 
     private IEnumerator Flash()
     {
+        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
         if (flash == null) yield break;
         float t = 0f;
         while (t < 1f)
         {
             t += Time.deltaTime / 0.4f;
             SetAlpha(flash, flashAlpha * Mathf.Sin(Mathf.Clamp01(t) * Mathf.PI));
-            yield return null;
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
         }
         SetAlpha(flash, 0f);
     }
 
     private IEnumerator FadeMama()
     {
+        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
         float t = 0f;
         while (t < 1f)
         {
@@ -418,7 +424,7 @@ public class EntregaPawei : MonoBehaviour
                 SetAlpha(shadow, shadowAlpha * e);
                 shadowRect.anchoredPosition = Vector2.Lerp(shadowBasePos + new Vector2(slideIn, 0f), shadowBasePos, e);
             }
-            yield return null;
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
         }
 
         SetAlpha(mama, 1f);
@@ -432,6 +438,7 @@ public class EntregaPawei : MonoBehaviour
 
     private IEnumerator FadeOutList()
     {
+        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
         if (fadeOnDelivery == null || fadeOnDelivery.Length == 0) yield break;
 
         Color[] start = new Color[fadeOnDelivery.Length];
@@ -452,7 +459,7 @@ public class EntregaPawei : MonoBehaviour
                 c.a = start[i].a * k;
                 fadeOnDelivery[i].color = c;
             }
-            yield return null;
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
         }
 
         for (int i = 0; i < fadeOnDelivery.Length; i++)

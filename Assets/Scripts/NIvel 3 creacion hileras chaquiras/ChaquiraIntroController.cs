@@ -165,8 +165,9 @@ public class ChaquiraIntroController : MonoBehaviour
 
     public IEnumerator PlayFirstIntro()
     {
+        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
         HideAll();
-        yield return StartCoroutine(PlaySkippableDialogue(firstIntroGroup, firstIntroText, FirstDialogue));
+        yield return global::Santiago.Pausa.PausaGlobal.Esperar(StartCoroutine(PlaySkippableDialogue(firstIntroGroup, firstIntroText, FirstDialogue)));
     }
 
 
@@ -176,8 +177,9 @@ public class ChaquiraIntroController : MonoBehaviour
 
     public IEnumerator PlayInstruction()
     {
+        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
         HideAll();
-        yield return StartCoroutine(PlaySkippableDialogue(instructionGroup, instructionText, InstructionDialogue));
+        yield return global::Santiago.Pausa.PausaGlobal.Esperar(StartCoroutine(PlaySkippableDialogue(instructionGroup, instructionText, InstructionDialogue)));
     }
 
     // =====================================================
@@ -186,8 +188,9 @@ public class ChaquiraIntroController : MonoBehaviour
 
     public IEnumerator PlayBlueToWhite()
     {
+        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
         HideAll();
-        yield return StartCoroutine(PlaySkippableDialogue(blueToWhiteGroup, blueToWhiteText, BlueToWhiteDialogue));
+        yield return global::Santiago.Pausa.PausaGlobal.Esperar(StartCoroutine(PlaySkippableDialogue(blueToWhiteGroup, blueToWhiteText, BlueToWhiteDialogue)));
     }
 
     // =====================================================
@@ -200,6 +203,7 @@ public class ChaquiraIntroController : MonoBehaviour
 
     public IEnumerator PlayFinal()
     {
+        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
         HideAll();
         if (finalGroup != null)
         {
@@ -216,9 +220,9 @@ public class ChaquiraIntroController : MonoBehaviour
         StartFinalPulse();
 
         // Texto progresivo
-        yield return StartCoroutine(TypeText(finalText, FinalDialogue));
+        yield return global::Santiago.Pausa.PausaGlobal.Esperar(StartCoroutine(TypeText(finalText, FinalDialogue)));
 
-        yield return new WaitForSecondsRealtime(dialogueHoldDuration);
+        yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSecondsRealtime(dialogueHoldDuration));
         StopFinalPulse();
 
         if (finalGroup != null)
@@ -233,6 +237,7 @@ public class ChaquiraIntroController : MonoBehaviour
 
     private IEnumerator PlaySkippableDialogue(GameObject group, TMP_Text textComponent, string dialogue)
     {
+        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
         skipEnabled = true;
         completeTypingRequested = false;
         advanceRequested = false;
@@ -253,7 +258,7 @@ public class ChaquiraIntroController : MonoBehaviour
         // ESCRIBIR TEXTO
         // -----------------------------------------
 
-        yield return StartCoroutine(TypeText(textComponent, dialogue));
+        yield return global::Santiago.Pausa.PausaGlobal.Esperar(StartCoroutine(TypeText(textComponent, dialogue)));
 
         // -----------------------------------------
         // TEXTO COMPLETO
@@ -265,7 +270,7 @@ public class ChaquiraIntroController : MonoBehaviour
 
         if (!advanceRequested)
         {
-            yield return StartCoroutine(WaitForAdvanceOrTimeout(dialogueHoldDuration));
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(StartCoroutine(WaitForAdvanceOrTimeout(dialogueHoldDuration)));
         }
 
         advanceRequested = false;
@@ -337,12 +342,13 @@ public class ChaquiraIntroController : MonoBehaviour
 
     private IEnumerator WaitForAdvanceOrTimeout(float duration)
     {
+        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
         float elapsed = 0f;
 
         while (elapsed < duration && !advanceRequested)
         {
-            elapsed += Time.unscaledDeltaTime;
-            yield return null;
+            elapsed += global::Santiago.Pausa.PausaGlobal.DeltaTime;
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
         }
     }
 
@@ -353,6 +359,7 @@ public class ChaquiraIntroController : MonoBehaviour
 
     private IEnumerator TypeText(TMP_Text textComponent, string completeText)
     {
+        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
         if (textComponent == null)
             yield break;
 
@@ -393,8 +400,8 @@ public class ChaquiraIntroController : MonoBehaviour
                     completeTypingRequested = false;
                     yield break;
                 }
-                elapsed += Time.unscaledDeltaTime;
-                yield return null;
+                elapsed += global::Santiago.Pausa.PausaGlobal.DeltaTime;
+                yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
             }
         }
 
@@ -405,12 +412,13 @@ public class ChaquiraIntroController : MonoBehaviour
 
     private IEnumerator PulseFinalObject(RectTransform target, Vector3 baseScale)
     {
+        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
         while (true)
         {
-            float wave = Mathf.Sin(Time.unscaledTime * finalPulseSpeed * Mathf.PI * 2f);
+            float wave = Mathf.Sin(global::Santiago.Pausa.PausaGlobal.Tiempo * finalPulseSpeed * Mathf.PI * 2f);
             float multiplier = 1f + wave * finalPulseAmount;
             target.localScale = baseScale * multiplier;
-            yield return null;
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
         }
     }
 

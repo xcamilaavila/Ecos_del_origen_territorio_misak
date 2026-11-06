@@ -55,6 +55,7 @@ public class LineaSegmentos : MonoBehaviour
 
     void Update()
     {
+        if (global::Santiago.Pausa.PausaGlobal.Suspendido) return;
         if (completada) return;
 
         // 1. ANIMACIÓN (Actúa directo sobre el primer segmento)

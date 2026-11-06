@@ -138,13 +138,14 @@ public class SonidosNivel : MonoBehaviour
 
     private IEnumerator Fundir(AudioSource s, float volumenFinal, float segundos)
     {
+        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
         float inicial = s.volume;
         float t = 0f;
         while (t < segundos)
         {
             t += Time.deltaTime;
             s.volume = Mathf.Lerp(inicial, volumenFinal, t / segundos);
-            yield return null;
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
         }
         s.volume = volumenFinal;
         if (volumenFinal <= 0f) s.Stop();

@@ -112,19 +112,21 @@ public class SeleccionCollaresN3 : MonoBehaviour
 
     private IEnumerator MostrarIncorrecto()
     {
-        yield return new WaitForSeconds(retrasoPanelIncorrecto);
+        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
+        yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSeconds(retrasoPanelIncorrecto));
         introIncorrecto.SetActive(true);
     }
 
     private IEnumerator MostrarCorrecto()
     {
+        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
         SetCollaresInteractuables(false);
-        yield return new WaitForSeconds(retrasoPanelCorrecto);
+        yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSeconds(retrasoPanelCorrecto));
         introCorrecto.SetActive(true);
         Reproducir(sonidoExito);
 
         // deja visible "Intro correcto" un momento y luego pasa a Intro 4
-        yield return new WaitForSeconds(duracionPanelCorrecto);
+        yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSeconds(duracionPanelCorrecto));
         ContinuarDesdeCorrecto();
     }
 

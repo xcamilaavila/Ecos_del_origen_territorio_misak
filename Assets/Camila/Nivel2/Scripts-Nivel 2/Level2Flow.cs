@@ -40,8 +40,9 @@ public class Level2Flow : MonoBehaviour
 
     private IEnumerator WinSequence()
     {
+        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
         // Se deja ver el banner de victoria un momento
-        yield return new WaitForSeconds(bannerSeconds);
+        yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSeconds(bannerSeconds));
 
         if (winBanner != null) winBanner.SetActive(false);
 

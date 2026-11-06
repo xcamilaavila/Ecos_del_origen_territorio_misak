@@ -89,6 +89,7 @@ public class DatoCuriosoDialogo : MonoBehaviour
 
     private void Update()
     {
+        if (global::Santiago.Pausa.PausaGlobal.Suspendido) return;
         if (portrait == null) return;
 
         clock += Time.deltaTime;
@@ -98,7 +99,8 @@ public class DatoCuriosoDialogo : MonoBehaviour
 
     private IEnumerator Run()
     {
-        yield return new WaitForSeconds(startDelay);
+        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
+        yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSeconds(startDelay));
 
         for (int i = 0; i < lines.Length; i++)
         {
@@ -132,7 +134,7 @@ public class DatoCuriosoDialogo : MonoBehaviour
                     shown = n;
                     if (text != null) text.maxVisibleCharacters = shown;
                 }
-                yield return null;
+                yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
             }
 
             if (text != null) text.maxVisibleCharacters = 99999;
@@ -144,7 +146,7 @@ public class DatoCuriosoDialogo : MonoBehaviour
             {
                 if (skipFlag) { skipFlag = false; break; }
                 t += Time.deltaTime;
-                yield return null;
+                yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
             }
         }
 
@@ -153,12 +155,13 @@ public class DatoCuriosoDialogo : MonoBehaviour
 
     private IEnumerator Pop()
     {
+        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
         float t = 0f;
         while (t < 1f)
         {
             t += Time.deltaTime / 0.3f;
             popScale = 1f + popOnLine * Mathf.Sin(Mathf.Clamp01(t) * Mathf.PI);
-            yield return null;
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
         }
         popScale = 1f;
     }

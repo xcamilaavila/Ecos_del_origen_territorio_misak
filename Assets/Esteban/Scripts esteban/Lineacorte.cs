@@ -43,12 +43,13 @@ public class LineaCorte : MonoBehaviour
 
     private IEnumerator RutinaMostrar()
     {
+        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
         float t = 0f;
         while (t < duracionAparicion)
         {
             t += Time.deltaTime;
             grupo.alpha = Mathf.Clamp01(t / duracionAparicion);
-            yield return null;
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
         }
 
         float tiempo = 0f;
@@ -57,7 +58,7 @@ public class LineaCorte : MonoBehaviour
             tiempo += Time.deltaTime * velocidadParpadeo;
             float onda = (Mathf.Cos(tiempo * Mathf.PI * 2f) + 1f) * 0.5f; // de 1 a 0 y vuelve
             grupo.alpha = Mathf.Lerp(alfaMinimo, 1f, onda);
-            yield return null;
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
         }
     }
 }

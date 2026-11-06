@@ -71,23 +71,24 @@ public class ChaquiraEndUIController : MonoBehaviour
 
     public IEnumerator PlayVictory()
     {
+        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
         HideAll();
 
 
         victoryPanel.SetActive(true);
 
 
-        yield return StartCoroutine(
+        yield return global::Santiago.Pausa.PausaGlobal.Esperar(StartCoroutine(
             TypeText(
                 victoryDialogueText,
                 VictoryDialogue
             )
-        );
+        ));
 
 
-        yield return new WaitForSecondsRealtime(
+        yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSecondsRealtime(
             victoryHoldDuration
-        );
+        ));
 
 
         victoryPanel.SetActive(false);
@@ -130,6 +131,7 @@ public class ChaquiraEndUIController : MonoBehaviour
 
     private IEnumerator RetrySequence()
     {
+        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
         float waitTime = 0f;
 
 
@@ -142,9 +144,9 @@ public class ChaquiraEndUIController : MonoBehaviour
 
         if (waitTime > 0f)
         {
-            yield return new WaitForSecondsRealtime(
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSecondsRealtime(
                 waitTime
-            );
+            ));
         }
 
 
@@ -159,6 +161,7 @@ public class ChaquiraEndUIController : MonoBehaviour
         TMP_Text textComponent,
         string completeText)
     {
+        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
         textComponent.text = completeText;
 
         textComponent.maxVisibleCharacters = 0;
@@ -177,9 +180,9 @@ public class ChaquiraEndUIController : MonoBehaviour
             textComponent.maxVisibleCharacters = i;
 
 
-            yield return new WaitForSecondsRealtime(
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSecondsRealtime(
                 secondsPerCharacter
-            );
+            ));
         }
 
 

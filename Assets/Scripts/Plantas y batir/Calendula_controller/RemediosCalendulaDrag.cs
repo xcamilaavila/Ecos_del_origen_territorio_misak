@@ -31,6 +31,7 @@ namespace EcosDelOrigen.Remedios
 
         public void OnPointerDown(PointerEventData evento)
         {
+            if (global::Santiago.Pausa.PausaGlobal.Suspendido) return;
             if (tomada || controlador == null || !controlador.PuedeTomarPlanta ||
                 evento.button != PointerEventData.InputButton.Left) return;
             Canvas canvas = GetComponentInParent<Canvas>();
@@ -50,11 +51,13 @@ namespace EcosDelOrigen.Remedios
 
         public void OnBeginDrag(PointerEventData evento)
         {
+            if (global::Santiago.Pausa.PausaGlobal.Suspendido) return;
             if (tomada && evento.pointerId == puntero) arrastrando = true;
         }
 
         public void OnDrag(PointerEventData evento)
         {
+            if (global::Santiago.Pausa.PausaGlobal.Suspendido) return;
             if (tomada && arrastrando && evento.pointerId == puntero) Mover(evento);
         }
 

@@ -230,6 +230,7 @@ public class GameManagerOveja : MonoBehaviour
 
     void Update()
     {
+        if (global::Santiago.Pausa.PausaGlobal.Suspendido) return;
         if (tutorialActivo) ActualizarTutorial();
     }
 
@@ -270,6 +271,7 @@ public class GameManagerOveja : MonoBehaviour
 
     IEnumerator CrossfadeMusica(AudioClip nuevoClip)
     {
+        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
         AudioSource saliente = fuenteActiva;
         AudioSource entrante = fuenteInactiva;
         if (entrante == null) yield break;
@@ -287,7 +289,7 @@ public class GameManagerOveja : MonoBehaviour
             float p = t / duracionCrossfade;
             if (saliente != null) saliente.volume = Mathf.Lerp(volumenSaliente, 0f, p);
             entrante.volume = Mathf.Lerp(0f, volumenMusica, p);
-            yield return null;
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
         }
 
         if (saliente != null) { saliente.volume = 0f; saliente.Stop(); }
@@ -299,10 +301,11 @@ public class GameManagerOveja : MonoBehaviour
 
     IEnumerator FadeVolumen(AudioSource fuente, float desde, float hasta, float duracion)
     {
+        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
         if (fuente == null) yield break;
         float t = 0f;
         fuente.volume = desde;
-        while (t < duracion) { t += Time.deltaTime; fuente.volume = Mathf.Lerp(desde, hasta, t / duracion); yield return null; }
+        while (t < duracion) { t += Time.deltaTime; fuente.volume = Mathf.Lerp(desde, hasta, t / duracion); yield return global::Santiago.Pausa.PausaGlobal.Esperar(null); }
         fuente.volume = hasta;
     }
 
@@ -320,6 +323,7 @@ public class GameManagerOveja : MonoBehaviour
 
     IEnumerator EfectoTipeo(TextMeshProUGUI tmp)
     {
+        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
         if (tmp == null) yield break;
         tmp.ForceMeshUpdate();
         int totalCaracteres = tmp.textInfo.characterCount;
@@ -334,11 +338,11 @@ public class GameManagerOveja : MonoBehaviour
                 char c = tmp.textInfo.characterInfo[i].character;
                 if (c == '.' || c == '!' || c == '?' || c == '…')
                 {
-                    yield return new WaitForSeconds(velocidadTipeo + pausaPuntuacion);
+                    yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSeconds(velocidadTipeo + pausaPuntuacion));
                     continue;
                 }
             }
-            yield return new WaitForSeconds(velocidadTipeo);
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSeconds(velocidadTipeo));
         }
 
         tmp.maxVisibleCharacters = totalCaracteres;
@@ -362,16 +366,17 @@ public class GameManagerOveja : MonoBehaviour
     // ==================== FONDO ====================
     IEnumerator CambiarFondoConFade(Sprite nuevoFondo)
     {
+        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
         if (imagenFondoTutorial == null) yield break;
         enTransicionFondo = true;
         float t = 0f;
         Color c = imagenFondoTutorial.color;
-        while (t < duracionFadeFondo) { t += Time.deltaTime; c.a = Mathf.Lerp(1f, 0f, t / duracionFadeFondo); imagenFondoTutorial.color = c; yield return null; }
+        while (t < duracionFadeFondo) { t += Time.deltaTime; c.a = Mathf.Lerp(1f, 0f, t / duracionFadeFondo); imagenFondoTutorial.color = c; yield return global::Santiago.Pausa.PausaGlobal.Esperar(null); }
         c.a = 0f; imagenFondoTutorial.color = c;
         imagenFondoTutorial.sprite = nuevoFondo;
 
         t = 0f;
-        while (t < duracionFadeFondo) { t += Time.deltaTime; c.a = Mathf.Lerp(0f, 1f, t / duracionFadeFondo); imagenFondoTutorial.color = c; yield return null; }
+        while (t < duracionFadeFondo) { t += Time.deltaTime; c.a = Mathf.Lerp(0f, 1f, t / duracionFadeFondo); imagenFondoTutorial.color = c; yield return global::Santiago.Pausa.PausaGlobal.Esperar(null); }
         c.a = 1f; imagenFondoTutorial.color = c;
         enTransicionFondo = false;
     }

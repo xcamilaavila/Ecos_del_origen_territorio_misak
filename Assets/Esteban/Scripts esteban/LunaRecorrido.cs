@@ -46,6 +46,7 @@ public class LunaRecorrido : MonoBehaviour
 
     private void Update()
     {
+        if (global::Santiago.Pausa.PausaGlobal.Suspendido) return;
         if (!EnCurso) return;
 
         tiempo += Time.deltaTime;

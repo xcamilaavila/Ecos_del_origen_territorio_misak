@@ -78,6 +78,7 @@ public class DiaNochePrueba : MonoBehaviour
 
     private IEnumerator Start()
     {
+        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
         diaNoche.PonerDia();
         if (lunaRecorrido != null) lunaRecorrido.Preparar();   // la luna arranca en el Punto A
         if (luna != null) luna.Ocultar();
@@ -85,7 +86,7 @@ public class DiaNochePrueba : MonoBehaviour
 
         // ---------- INTRO ----------
         rutinaIntro = StartCoroutine(Intro());
-        while (!introTerminada) yield return null;
+        while (!introTerminada) yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
 
         if (botonSaltar != null) botonSaltar.gameObject.SetActive(false);
 
@@ -100,7 +101,7 @@ public class DiaNochePrueba : MonoBehaviour
         {
             cartelComienza.SetActive(true);
             SonidosNivel.Reproducir(SonidosNivel.Sonido.Comienza);
-            yield return new WaitForSeconds(duracionCartel);
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSeconds(duracionCartel));
             cartelComienza.SetActive(false);
         }
 
@@ -114,7 +115,7 @@ public class DiaNochePrueba : MonoBehaviour
             if (corteManager.TodosCortados) res = Resultado.Gano;
             else if (corteManager.HuboCorteIncorrecto) res = Resultado.PerdioIncorrecto;
             else if (lunaRecorrido.Llego) res = Resultado.PerdioTiempo;
-            yield return null;
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
         }
 
         // ---------- FINAL ----------
@@ -127,7 +128,7 @@ public class DiaNochePrueba : MonoBehaviour
         {
             case Resultado.Gano:
                 Debug.Log("[Nivel] ¡Ganaste!");
-                yield return diaNoche.TransicionarADia(duracionAmanecerAlGanar);
+                yield return global::Santiago.Pausa.PausaGlobal.Esperar(diaNoche.TransicionarADia(duracionAmanecerAlGanar));
                 if (resultado != null) resultado.MostrarGanaste();
                 break;
 
@@ -139,7 +140,7 @@ public class DiaNochePrueba : MonoBehaviour
 
             case Resultado.PerdioIncorrecto:
                 Debug.Log("[Nivel] Cortó un yatul incorrecto");
-                yield return new WaitForSeconds(0.8f); // que alcance a verse el corte
+                yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSeconds(0.8f)); // que alcance a verse el corte
                 if (resultado != null) resultado.MostrarPerdiste(false);
                 break;
         }
@@ -147,42 +148,43 @@ public class DiaNochePrueba : MonoBehaviour
 
     private IEnumerator Intro()
     {
+        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
         // 1. De día, el guía explica
-        yield return new WaitForSeconds(esperarAntes);
-        yield return Hablar(dialogoIntro);
+        yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSeconds(esperarAntes));
+        yield return global::Santiago.Pausa.PausaGlobal.Esperar(Hablar(dialogoIntro));
 
         // 2. Noche, luna y crecimiento
-        yield return new WaitForSeconds(pausaEntrePasos);
+        yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSeconds(pausaEntrePasos));
         SonidosNivel.Reproducir(SonidosNivel.Sonido.Noche);
         SonidosNivel.EmpezarAmbienteNoche();
-        yield return diaNoche.Transicionar();
+        yield return global::Santiago.Pausa.PausaGlobal.Esperar(diaNoche.Transicionar());
 
         if (luna != null)
         {
             SonidosNivel.Reproducir(SonidosNivel.Sonido.Luna);
-            yield return luna.Aparecer();
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(luna.Aparecer());
         }
 
-        yield return new WaitForSeconds(pausaEntrePasos);
+        yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSeconds(pausaEntrePasos));
         SonidosNivel.Reproducir(SonidosNivel.Sonido.Crecer);
-        yield return cultivo.CrecerTodas();
+        yield return global::Santiago.Pausa.PausaGlobal.Esperar(cultivo.CrecerTodas());
 
         // 3. Los yatules crecieron, pero hay que esperar
-        yield return new WaitForSeconds(pausaEntrePasos);
-        yield return Hablar(dialogoCrecieron);
+        yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSeconds(pausaEntrePasos));
+        yield return global::Santiago.Pausa.PausaGlobal.Esperar(Hablar(dialogoCrecieron));
 
         // 4. Cambio de la luna a menguante (pendiente)
-        yield return new WaitForSeconds(pausaCambioLuna);
+        yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSeconds(pausaCambioLuna));
 
         // 5. Por qué en luna menguante
-        yield return Hablar(dialogoMenguante);
+        yield return global::Santiago.Pausa.PausaGlobal.Esperar(Hablar(dialogoMenguante));
 
         // 6. Tijeras y líneas mientras el guía explica el corte
-        yield return new WaitForSeconds(pausaEntrePasos);
+        yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSeconds(pausaEntrePasos));
         MostrarHerramientas();
-        yield return Hablar(dialogoTijeras);
-        yield return Hablar(dialogoTiempo);
-        yield return Hablar(dialogoVamos);
+        yield return global::Santiago.Pausa.PausaGlobal.Esperar(Hablar(dialogoTijeras));
+        yield return global::Santiago.Pausa.PausaGlobal.Esperar(Hablar(dialogoTiempo));
+        yield return global::Santiago.Pausa.PausaGlobal.Esperar(Hablar(dialogoVamos));
 
         rutinaIntro = null;
         introTerminada = true;
@@ -225,6 +227,7 @@ public class DiaNochePrueba : MonoBehaviour
     // Reproduce un diálogo y espera a que termine (pasa solo por tiempo).
     private IEnumerator Hablar(DialogueSequence secuencia)
     {
+        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
         if (secuencia == null) yield break; // los opcionales se saltan sin aviso
         if (dialogo == null)
         {
@@ -239,6 +242,6 @@ public class DiaNochePrueba : MonoBehaviour
 
         bool terminado = false;
         dialogo.Reproducir(secuencia, () => terminado = true);
-        while (!terminado) yield return null;
+        while (!terminado) yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
     }
 }

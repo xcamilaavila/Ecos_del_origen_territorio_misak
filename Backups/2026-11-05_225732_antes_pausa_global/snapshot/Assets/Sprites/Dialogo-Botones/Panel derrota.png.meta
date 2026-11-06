@@ -1,0 +1,1456 @@
+fileFormatVersion: 2
+guid: 167a12244e72b3c4bba73bffe5ff2204
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 526610345207708056
+    second: Panel derrota_0
+  - first:
+      213: -5755365765835730741
+    second: Panel derrota_1
+  - first:
+      213: 8314919234653382362
+    second: Panel derrota_2
+  - first:
+      213: -5971076082074374384
+    second: Panel derrota_3
+  - first:
+      213: -3419619718879147292
+    second: Panel derrota_4
+  - first:
+      213: 2808476489216492164
+    second: Panel derrota_5
+  - first:
+      213: 827807620994612831
+    second: Panel derrota_6
+  - first:
+      213: 7960995542026170261
+    second: Panel derrota_7
+  - first:
+      213: -8142719241147759526
+    second: Panel derrota_8
+  - first:
+      213: -2859217776549366991
+    second: Panel derrota_9
+  - first:
+      213: -3112971362227160122
+    second: Panel derrota_10
+  - first:
+      213: -5076588350718515036
+    second: Panel derrota_11
+  - first:
+      213: 414225237666412984
+    second: Panel derrota_12
+  - first:
+      213: -6208061366100554270
+    second: Panel derrota_13
+  - first:
+      213: 6785847949409367558
+    second: Panel derrota_14
+  - first:
+      213: -2802264108131186913
+    second: Panel derrota_15
+  - first:
+      213: -3833818084102874193
+    second: Panel derrota_16
+  - first:
+      213: -6155066255754960146
+    second: Panel derrota_17
+  - first:
+      213: 8815495882532312287
+    second: Panel derrota_18
+  - first:
+      213: -611272645798776822
+    second: Panel derrota_19
+  - first:
+      213: 2873845140811212257
+    second: Panel derrota_20
+  - first:
+      213: -6117771906563292646
+    second: Panel derrota_21
+  - first:
+      213: 1280522426504621569
+    second: Panel derrota_22
+  - first:
+      213: -6345827681649367843
+    second: Panel derrota_23
+  - first:
+      213: -5113525701542709770
+    second: Panel derrota_24
+  - first:
+      213: -140791298621238017
+    second: Panel derrota_25
+  - first:
+      213: -6438620961769843691
+    second: Panel derrota_26
+  - first:
+      213: 1678487025152282470
+    second: Panel derrota_27
+  - first:
+      213: -8542657325260345743
+    second: Panel derrota_28
+  - first:
+      213: -5639591662235091943
+    second: Panel derrota_29
+  - first:
+      213: 7122330845833574282
+    second: Panel derrota_30
+  - first:
+      213: -2095907443658149875
+    second: Panel derrota_31
+  - first:
+      213: -9101854473730600604
+    second: Panel derrota_32
+  - first:
+      213: -6989924680705077632
+    second: Panel derrota_33
+  - first:
+      213: -2313250179426934049
+    second: Panel derrota_34
+  - first:
+      213: 1306231125184863085
+    second: Panel derrota_35
+  - first:
+      213: -231254494331410795
+    second: Panel derrota_36
+  - first:
+      213: -4697542320280144527
+    second: Panel derrota_37
+  - first:
+      213: 2786021750172462013
+    second: Panel derrota_38
+  - first:
+      213: -6638235758677306065
+    second: Panel derrota_39
+  - first:
+      213: 3232775793045898347
+    second: Panel derrota_40
+  - first:
+      213: 4487908642646953445
+    second: Panel derrota_41
+  - first:
+      213: 1040411536612868078
+    second: Panel derrota_42
+  - first:
+      213: 7994109252670047565
+    second: Panel derrota_43
+  - first:
+      213: -6337615751681451379
+    second: Panel derrota_44
+  - first:
+      213: -7339014377708944392
+    second: Panel derrota_45
+  - first:
+      213: 6002115510640583496
+    second: Panel derrota_46
+  - first:
+      213: -510681233832225710
+    second: Panel derrota_47
+  - first:
+      213: -5825110904511471535
+    second: Panel derrota_48
+  - first:
+      213: 6423521294231872993
+    second: Panel derrota_49
+  - first:
+      213: 7300318691016654867
+    second: Panel derrota_50
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Panel derrota_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 25
+        width: 2172
+        height: 640
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 899b621a155ee4700800000000000000
+      internalID: 526610345207708056
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Panel derrota_1
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 610
+        width: 18
+        height: 110
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc0dae64455d020b0800000000000000
+      internalID: -5755365765835730741
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Panel derrota_2
+      rect:
+        serializedVersion: 2
+        x: 507
+        y: 661
+        width: 101
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad6e3955df6846370800000000000000
+      internalID: 8314919234653382362
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Panel derrota_3
+      rect:
+        serializedVersion: 2
+        x: 601
+        y: 628
+        width: 29
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01f202180f9722da0800000000000000
+      internalID: -5971076082074374384
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Panel derrota_4
+      rect:
+        serializedVersion: 2
+        x: 730
+        y: 596
+        width: 108
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ea894dcbf11b80d0800000000000000
+      internalID: -3419619718879147292
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Panel derrota_5
+      rect:
+        serializedVersion: 2
+        x: 810
+        y: 640
+        width: 64
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48209cbac76b9f620800000000000000
+      internalID: 2808476489216492164
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Panel derrota_6
+      rect:
+        serializedVersion: 2
+        x: 953
+        y: 631
+        width: 28
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5ebeb735a6fc7b00800000000000000
+      internalID: 827807620994612831
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Panel derrota_7
+      rect:
+        serializedVersion: 2
+        x: 981
+        y: 610
+        width: 40
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59f20fc24432b7e60800000000000000
+      internalID: 7960995542026170261
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Panel derrota_8
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 613
+        width: 61
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5446adfdff3ffe80800000000000000
+      internalID: -8142719241147759526
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Panel derrota_9
+      rect:
+        serializedVersion: 2
+        x: 1182
+        y: 635
+        width: 24
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 133fa4db4940258d0800000000000000
+      internalID: -2859217776549366991
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Panel derrota_10
+      rect:
+        serializedVersion: 2
+        x: 1261
+        y: 624
+        width: 27
+        height: 78
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6cb7c7e0a018cc4d0800000000000000
+      internalID: -3112971362227160122
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Panel derrota_11
+      rect:
+        serializedVersion: 2
+        x: 1436
+        y: 661
+        width: 29
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a8698cbac55c89b0800000000000000
+      internalID: -5076588350718515036
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Panel derrota_12
+      rect:
+        serializedVersion: 2
+        x: 1533
+        y: 642
+        width: 27
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b9bb14b8af9fb500800000000000000
+      internalID: 414225237666412984
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Panel derrota_13
+      rect:
+        serializedVersion: 2
+        x: 1957
+        y: 598
+        width: 27
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ed00c9441988d9a0800000000000000
+      internalID: -6208061366100554270
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Panel derrota_14
+      rect:
+        serializedVersion: 2
+        x: 625
+        y: 648
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 606bb5cc1cc2c2e50800000000000000
+      internalID: 6785847949409367558
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Panel derrota_15
+      rect:
+        serializedVersion: 2
+        x: 883
+        y: 628
+        width: 25
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f17830404ab5c19d0800000000000000
+      internalID: -2802264108131186913
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Panel derrota_16
+      rect:
+        serializedVersion: 2
+        x: 885
+        y: 596
+        width: 73
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fab5493d3ca8bcac0800000000000000
+      internalID: -3833818084102874193
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Panel derrota_17
+      rect:
+        serializedVersion: 2
+        x: 977
+        y: 642
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee26bb0f9dfc49aa0800000000000000
+      internalID: -6155066255754960146
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Panel derrota_18
+      rect:
+        serializedVersion: 2
+        x: 1102
+        y: 644
+        width: 7
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd4d1457ccee65a70800000000000000
+      internalID: 8815495882532312287
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Panel derrota_19
+      rect:
+        serializedVersion: 2
+        x: 1125
+        y: 636
+        width: 32
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a00304e64c25487f0800000000000000
+      internalID: -611272645798776822
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Panel derrota_20
+      rect:
+        serializedVersion: 2
+        x: 1156
+        y: 645
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e5e885ede2f1e720800000000000000
+      internalID: 2873845140811212257
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Panel derrota_21
+      rect:
+        serializedVersion: 2
+        x: 1357
+        y: 642
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a124e644dde491ba0800000000000000
+      internalID: -6117771906563292646
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Panel derrota_22
+      rect:
+        serializedVersion: 2
+        x: 1544
+        y: 642
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10eaab6cc5455c110800000000000000
+      internalID: 1280522426504621569
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Panel derrota_23
+      rect:
+        serializedVersion: 2
+        x: 1792
+        y: 640
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd4e27d58571fe7a0800000000000000
+      internalID: -6345827681649367843
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Panel derrota_24
+      rect:
+        serializedVersion: 2
+        x: 1906
+        y: 644
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f577b1977b1909b0800000000000000
+      internalID: -5113525701542709770
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Panel derrota_25
+      rect:
+        serializedVersion: 2
+        x: 2085
+        y: 642
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff417325f0fcb0ef0800000000000000
+      internalID: -140791298621238017
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Panel derrota_26
+      rect:
+        serializedVersion: 2
+        x: 716
+        y: 623
+        width: 13
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 514135a395c65a6a0800000000000000
+      internalID: -6438620961769843691
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Panel derrota_27
+      rect:
+        serializedVersion: 2
+        x: 1126
+        y: 628
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 66fcd4e6e0f2b4710800000000000000
+      internalID: 1678487025152282470
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Panel derrota_28
+      rect:
+        serializedVersion: 2
+        x: 1166
+        y: 626
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17ee7f17c62627980800000000000000
+      internalID: -8542657325260345743
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Panel derrota_29
+      rect:
+        serializedVersion: 2
+        x: 1177
+        y: 636
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91cf83653452cb1b0800000000000000
+      internalID: -5639591662235091943
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Panel derrota_30
+      rect:
+        serializedVersion: 2
+        x: 1229
+        y: 624
+        width: 7
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a87b7b62b2a97d260800000000000000
+      internalID: 7122330845833574282
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Panel derrota_31
+      rect:
+        serializedVersion: 2
+        x: 1317
+        y: 624
+        width: 11
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d00b8aad847d9e2e0800000000000000
+      internalID: -2095907443658149875
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Panel derrota_32
+      rect:
+        serializedVersion: 2
+        x: 1430
+        y: 623
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 461dcff6497bfa180800000000000000
+      internalID: -9101854473730600604
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Panel derrota_33
+      rect:
+        serializedVersion: 2
+        x: 2051
+        y: 629
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08e86df798ccefe90800000000000000
+      internalID: -6989924680705077632
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Panel derrota_34
+      rect:
+        serializedVersion: 2
+        x: 682
+        y: 610
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd226aac73fa5efd0800000000000000
+      internalID: -2313250179426934049
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Panel derrota_35
+      rect:
+        serializedVersion: 2
+        x: 1325
+        y: 624
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6bd333a94aa02210800000000000000
+      internalID: 1306231125184863085
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Panel derrota_36
+      rect:
+        serializedVersion: 2
+        x: 1859
+        y: 618
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 596e9ac334b6accf0800000000000000
+      internalID: -231254494331410795
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Panel derrota_37
+      rect:
+        serializedVersion: 2
+        x: 2051
+        y: 610
+        width: 22
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 175765af52afeceb0800000000000000
+      internalID: -4697542320280144527
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Panel derrota_38
+      rect:
+        serializedVersion: 2
+        x: 2071
+        y: 622
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dbbaa835500f9a620800000000000000
+      internalID: 2786021750172462013
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Panel derrota_39
+      rect:
+        serializedVersion: 2
+        x: 1046
+        y: 596
+        width: 19
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f255eb49fbf30e3a0800000000000000
+      internalID: -6638235758677306065
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Panel derrota_40
+      rect:
+        serializedVersion: 2
+        x: 1856
+        y: 610
+        width: 10
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b648bfea4702ddc20800000000000000
+      internalID: 3232775793045898347
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Panel derrota_41
+      rect:
+        serializedVersion: 2
+        x: 1888
+        y: 609
+        width: 12
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ed806de121484e30800000000000000
+      internalID: 4487908642646953445
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Panel derrota_42
+      rect:
+        serializedVersion: 2
+        x: 1166
+        y: 602
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eef370cb7c8407e00800000000000000
+      internalID: 1040411536612868078
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Panel derrota_43
+      rect:
+        serializedVersion: 2
+        x: 1168
+        y: 586
+        width: 14
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d45cf0db208c0fe60800000000000000
+      internalID: 7994109252670047565
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Panel derrota_44
+      rect:
+        serializedVersion: 2
+        x: 1190
+        y: 602
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8a5b1e4d044c08a0800000000000000
+      internalID: -6337615751681451379
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Panel derrota_45
+      rect:
+        serializedVersion: 2
+        x: 1246
+        y: 594
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f38c27ae45962a90800000000000000
+      internalID: -7339014377708944392
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Panel derrota_46
+      rect:
+        serializedVersion: 2
+        x: 1253
+        y: 596
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8432890a14ccb4350800000000000000
+      internalID: 6002115510640583496
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Panel derrota_47
+      rect:
+        serializedVersion: 2
+        x: 458
+        y: 594
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 254d8ff9f12b9e8f0800000000000000
+      internalID: -510681233832225710
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Panel derrota_48
+      rect:
+        serializedVersion: 2
+        x: 1937
+        y: 572
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 150e65fbe7c092fa0800000000000000
+      internalID: -5825110904511471535
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Panel derrota_49
+      rect:
+        serializedVersion: 2
+        x: 1394
+        y: 78
+        width: 13
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e529d5759ee42950800000000000000
+      internalID: 6423521294231872993
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Panel derrota_50
+      rect:
+        serializedVersion: 2
+        x: 1408
+        y: 79
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3104135bb21ff4560800000000000000
+      internalID: 7300318691016654867
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Panel derrota_0: 526610345207708056
+      Panel derrota_1: -5755365765835730741
+      Panel derrota_10: -3112971362227160122
+      Panel derrota_11: -5076588350718515036
+      Panel derrota_12: 414225237666412984
+      Panel derrota_13: -6208061366100554270
+      Panel derrota_14: 6785847949409367558
+      Panel derrota_15: -2802264108131186913
+      Panel derrota_16: -3833818084102874193
+      Panel derrota_17: -6155066255754960146
+      Panel derrota_18: 8815495882532312287
+      Panel derrota_19: -611272645798776822
+      Panel derrota_2: 8314919234653382362
+      Panel derrota_20: 2873845140811212257
+      Panel derrota_21: -6117771906563292646
+      Panel derrota_22: 1280522426504621569
+      Panel derrota_23: -6345827681649367843
+      Panel derrota_24: -5113525701542709770
+      Panel derrota_25: -140791298621238017
+      Panel derrota_26: -6438620961769843691
+      Panel derrota_27: 1678487025152282470
+      Panel derrota_28: -8542657325260345743
+      Panel derrota_29: -5639591662235091943
+      Panel derrota_3: -5971076082074374384
+      Panel derrota_30: 7122330845833574282
+      Panel derrota_31: -2095907443658149875
+      Panel derrota_32: -9101854473730600604
+      Panel derrota_33: -6989924680705077632
+      Panel derrota_34: -2313250179426934049
+      Panel derrota_35: 1306231125184863085
+      Panel derrota_36: -231254494331410795
+      Panel derrota_37: -4697542320280144527
+      Panel derrota_38: 2786021750172462013
+      Panel derrota_39: -6638235758677306065
+      Panel derrota_4: -3419619718879147292
+      Panel derrota_40: 3232775793045898347
+      Panel derrota_41: 4487908642646953445
+      Panel derrota_42: 1040411536612868078
+      Panel derrota_43: 7994109252670047565
+      Panel derrota_44: -6337615751681451379
+      Panel derrota_45: -7339014377708944392
+      Panel derrota_46: 6002115510640583496
+      Panel derrota_47: -510681233832225710
+      Panel derrota_48: -5825110904511471535
+      Panel derrota_49: 6423521294231872993
+      Panel derrota_5: 2808476489216492164
+      Panel derrota_50: 7300318691016654867
+      Panel derrota_6: 827807620994612831
+      Panel derrota_7: 7960995542026170261
+      Panel derrota_8: -8142719241147759526
+      Panel derrota_9: -2859217776549366991
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

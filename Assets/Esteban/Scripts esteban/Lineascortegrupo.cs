@@ -17,11 +17,12 @@ public class LineasCorteGrupo : MonoBehaviour
 
     public IEnumerator MostrarTodas()
     {
+        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
         foreach (LineaCorte l in lineas)
         {
             if (l == null) continue;
             l.Mostrar();
-            if (retrasoEntreLineas > 0f) yield return new WaitForSeconds(retrasoEntreLineas);
+            if (retrasoEntreLineas > 0f) yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSeconds(retrasoEntreLineas));
         }
     }
 

@@ -197,14 +197,15 @@ namespace EcosDelOrigen.Remedios
 
         private IEnumerator ApagarSonido()
         {
+            while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
             float espera = Mathf.Max(0f, duracionSonido - desvanecer);
-            yield return new WaitForSecondsRealtime(espera);
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSecondsRealtime(espera));
             float t = 0f;
             while (t < desvanecer)
             {
-                t += Time.unscaledDeltaTime;
+                t += global::Santiago.Pausa.PausaGlobal.DeltaTime;
                 fuenteAudio.volume = Mathf.Lerp(volumen, 0f, t / desvanecer);
-                yield return null;
+                yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
             }
             fuenteAudio.Stop();
             fuenteAudio.volume = volumen;

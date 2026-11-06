@@ -105,7 +105,8 @@ namespace EcosDelOrigen.Santiago.Hilado
 
         private void Update()
         {
-            if (fuenteFriccion != null && fuenteFriccion.isPlaying && Time.unscaledTime >= finFriccion)
+            if (global::Santiago.Pausa.PausaGlobal.Suspendido) return;
+            if (fuenteFriccion != null && fuenteFriccion.isPlaying && global::Santiago.Pausa.PausaGlobal.Tiempo >= finFriccion)
                 fuenteFriccion.Stop();
         }
 
@@ -125,7 +126,7 @@ namespace EcosDelOrigen.Santiago.Hilado
             fuenteFriccion.clip = sonidoFriccion;
             fuenteFriccion.time = inicioFriccion;
             fuenteFriccion.Play();
-            finFriccion = Time.unscaledTime + Mathf.Min(duracionFriccionPorPulsacion, sonidoFriccion.length - inicioFriccion);
+            finFriccion = global::Santiago.Pausa.PausaGlobal.Tiempo + Mathf.Min(duracionFriccionPorPulsacion, sonidoFriccion.length - inicioFriccion);
         }
 
         public void MarcarProgreso(int aciertos)

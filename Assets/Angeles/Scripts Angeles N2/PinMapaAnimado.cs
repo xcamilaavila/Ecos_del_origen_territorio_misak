@@ -51,12 +51,13 @@ public class PinMapaAnimado : MonoBehaviour, IPointerClickHandler // NUEVO: IPoi
 
     private IEnumerator Animar()
     {
+        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
 
         grupo.alpha = 0f;
         rect.anchoredPosition = posicionBase;
         if (aparecerConEscala) rect.localScale = Vector3.zero;
 
-        yield return new WaitForSeconds(retraso);
+        yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSeconds(retraso));
 
         // pa que salga de a pocos
         float t = 0f;
@@ -69,7 +70,7 @@ public class PinMapaAnimado : MonoBehaviour, IPointerClickHandler // NUEVO: IPoi
             if (aparecerConEscala)
                 rect.localScale = escalaBase * EaseOutBack(p);
 
-            yield return null;
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
         }
 
         grupo.alpha = 1f;
@@ -82,13 +83,14 @@ public class PinMapaAnimado : MonoBehaviour, IPointerClickHandler // NUEVO: IPoi
             tiempo += Time.deltaTime * velocidadSalto;
             float salto = Mathf.Abs(Mathf.Sin(tiempo)) * alturaSalto;
             rect.anchoredPosition = posicionBase + new Vector2(0f, salto);
-            yield return null;
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
         }
     }
 
     // NUEVO: se ejecuta cuando el jugador hace clic en el pin
     public void OnPointerClick(PointerEventData eventData)
     {
+        if (global::Santiago.Pausa.PausaGlobal.Suspendido) return;
         if (secuencia != null)
             secuencia.AvanzarDesdePin();
     }

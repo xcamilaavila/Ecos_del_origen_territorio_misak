@@ -109,7 +109,8 @@ namespace EcosDelOrigen.Remedios
 
         private IEnumerator MostrarBotonConRetraso()
         {
-            yield return new WaitForSecondsRealtime(retrasoBotonSaltar);
+            while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSecondsRealtime(retrasoBotonSaltar));
             aparicionBoton = null;
             if (terminada) yield break;
             botonSaltar.gameObject.SetActive(true);
@@ -124,15 +125,16 @@ namespace EcosDelOrigen.Remedios
 
         private IEnumerator RevelarTexto(TMP_Text texto)
         {
+            while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
             // characterCount evita contar las etiquetas de formato como letras visibles.
             int total = texto.textInfo.characterCount;
             for (int i = 1; i <= total; i++)
             {
                 texto.maxVisibleCharacters = i;
-                yield return new WaitForSecondsRealtime(segundosPorLetra);
+                yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSecondsRealtime(segundosPorLetra));
             }
             escribiendo = false;
-            yield return new WaitForSecondsRealtime(pausaTrasTexto);
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSecondsRealtime(pausaTrasTexto));
             secuencia = null;
             Avanzar();
         }

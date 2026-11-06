@@ -98,11 +98,13 @@ public class CorteManager : MonoBehaviour
 
     public IEnumerator EsperarTodos()
     {
-        while (!TodosCortados) yield return null;
+        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
+        while (!TodosCortados) yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
     }
 
     private IEnumerator RutinaMarcas()
     {
+        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
         while (marcadas < objetivos.Count)
         {
             float espera = UnityEngine.Random.Range(intervaloMinimo, intervaloMaximo);
@@ -112,7 +114,7 @@ public class CorteManager : MonoBehaviour
                 // Si ya no hay marcas pendientes de cortar, no hacer esperar al jugador
                 if (MarcasVisibles() == 0 && t >= esperaSiNoHayMarcas) break;
                 t += Time.deltaTime;
-                yield return null;
+                yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
             }
             MarcarSiguiente();
         }

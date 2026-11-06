@@ -42,6 +42,7 @@ public class YatulCortable : MonoBehaviour, IPointerClickHandler
 
     public void OnPointerClick(PointerEventData eventData)
     {
+        if (global::Santiago.Pausa.PausaGlobal.Suspendido) return;
         if (corteManager != null) corteManager.IntentarCortar(this);
     }
 
@@ -97,6 +98,7 @@ public class YatulCortable : MonoBehaviour, IPointerClickHandler
 
     private IEnumerator Caer(RectTransform pieza, Image img)
     {
+        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
         Vector2 inicio = pieza.anchoredPosition;
         float giro = Random.value < 0.5f ? -40f : 40f;
         Color colorInicial = img.color;
@@ -114,7 +116,7 @@ public class YatulCortable : MonoBehaviour, IPointerClickHandler
             Color c = colorInicial;
             c.a = colorInicial.a * (1f - Mathf.Clamp01((p - 0.4f) / 0.6f));
             img.color = c;
-            yield return null;
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
         }
 
         Destroy(pieza.gameObject);
@@ -122,6 +124,7 @@ public class YatulCortable : MonoBehaviour, IPointerClickHandler
 
     private IEnumerator Sacudir()
     {
+        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
         const float dur = 0.35f;
         float t = 0f;
         while (t < dur)
@@ -130,7 +133,7 @@ public class YatulCortable : MonoBehaviour, IPointerClickHandler
             float p = t / dur;
             float angulo = Mathf.Sin(p * Mathf.PI * 6f) * 8f * (1f - p);
             rect.localRotation = Quaternion.Euler(0f, 0f, angulo);
-            yield return null;
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
         }
         rect.localRotation = Quaternion.identity;
         sacudida = null;

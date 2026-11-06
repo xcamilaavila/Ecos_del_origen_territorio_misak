@@ -110,18 +110,19 @@ public class SheepEndUIController : MonoBehaviour
 
     private IEnumerator VictorySequence()
     {
-        yield return StartCoroutine(
+        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
+        yield return global::Santiago.Pausa.PausaGlobal.Esperar(StartCoroutine(
             TypeText(
                 victoryDialogueText,
                 VictoryDialogue
             )
-        );
+        ));
 
 
         yield return
-            new WaitForSecondsRealtime(
+            global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSecondsRealtime(
                 victoryHoldDuration
-            );
+            ));
 
 
         if (string.IsNullOrWhiteSpace(
@@ -194,6 +195,7 @@ public class SheepEndUIController : MonoBehaviour
 
     private IEnumerator RetrySequence()
     {
+        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
         float waitTime = 0f;
 
 
@@ -207,9 +209,9 @@ public class SheepEndUIController : MonoBehaviour
         if (waitTime > 0f)
         {
             yield return
-                new WaitForSecondsRealtime(
+                global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSecondsRealtime(
                     waitTime
-                );
+                ));
         }
 
 
@@ -229,6 +231,7 @@ public class SheepEndUIController : MonoBehaviour
         TMP_Text textComponent,
         string completeText)
     {
+        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
         textComponent.text =
             completeText;
 
@@ -256,9 +259,9 @@ public class SheepEndUIController : MonoBehaviour
 
 
             yield return
-                new WaitForSecondsRealtime(
+                global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSecondsRealtime(
                     secondsPerCharacter
-                );
+                ));
         }
 
 

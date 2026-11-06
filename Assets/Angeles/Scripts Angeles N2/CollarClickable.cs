@@ -27,6 +27,7 @@ public class CollarClickable : MonoBehaviour, IPointerClickHandler
 
     public void OnPointerClick(PointerEventData eventData)
     {
+        if (global::Santiago.Pausa.PausaGlobal.Suspendido) return;
         if (!interactuable || selector == null) return;
         selector.AlTocarCollar(this);
     }

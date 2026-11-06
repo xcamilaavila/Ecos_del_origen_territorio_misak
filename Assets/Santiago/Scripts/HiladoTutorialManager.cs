@@ -189,9 +189,10 @@ namespace EcosDelOrigen.Santiago.Hilado
 
         private IEnumerator AvanzarTrasDialogoTablero()
         {
-            while (escribiendo) yield return null;
-            yield return new WaitForSecondsRealtime(pausaTrasTablero);
-            while (minijuegoActivo) yield return null;
+            while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
+            while (escribiendo) yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSecondsRealtime(pausaTrasTablero));
+            while (minijuegoActivo) yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
 
             avanceTablero = null;
             MostrarSeleccion();
@@ -281,11 +282,12 @@ namespace EcosDelOrigen.Santiago.Hilado
 
         private IEnumerator EscribirTexto()
         {
+            while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
             int total = textoActual.textInfo.characterCount;
             for (int i = 1; i <= total; i++)
             {
                 textoActual.maxVisibleCharacters = i;
-                yield return new WaitForSecondsRealtime(segundosPorLetra);
+                yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSecondsRealtime(segundosPorLetra));
             }
 
             textoActual.maxVisibleCharacters = int.MaxValue;
@@ -325,9 +327,10 @@ namespace EcosDelOrigen.Santiago.Hilado
 
         private IEnumerator MostrarExplicacionTrasFelicitacion()
         {
-            while (escribiendo) yield return null;
-            yield return new WaitForSecondsRealtime(pausaTrasFelicitacion);
-            while (minijuegoActivo) yield return null;
+            while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
+            while (escribiendo) yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSecondsRealtime(pausaTrasFelicitacion));
+            while (minijuegoActivo) yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
 
             secuenciaTrasEntrega = null;
             MostrarExplicacion();
@@ -348,8 +351,9 @@ namespace EcosDelOrigen.Santiago.Hilado
 
         private IEnumerator AvanzarTrasExplicacion()
         {
-            while (escribiendo) yield return null;
-            yield return new WaitForSecondsRealtime(pausaTrasExplicacion);
+            while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
+            while (escribiendo) yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSecondsRealtime(pausaTrasExplicacion));
             avanceExplicacion = null;
             ComenzarPartida();
         }
@@ -414,8 +418,9 @@ namespace EcosDelOrigen.Santiago.Hilado
 
         private IEnumerator AvanzarALanaCafe()
         {
-            while (escribiendo) yield return null;
-            yield return new WaitForSecondsRealtime(pausaTrasFelicitacion);
+            while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
+            while (escribiendo) yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSecondsRealtime(pausaTrasFelicitacion));
             avanceLanaCafe = null;
             MostrarSeleccionCafe();
         }

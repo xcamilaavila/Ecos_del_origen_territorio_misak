@@ -52,6 +52,7 @@ public class TijerasOvejas : MonoBehaviour
 
     void Update()
     {
+        if (global::Santiago.Pausa.PausaGlobal.Suspendido) return;
         if (!sprite || !sprite.enabled) return;
 
         transform.position = Vector3.Lerp(transform.position, objetivo, Time.deltaTime * velocidad);

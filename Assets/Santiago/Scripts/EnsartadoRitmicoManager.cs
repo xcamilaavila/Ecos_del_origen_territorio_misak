@@ -76,6 +76,16 @@ namespace Santiago.Ensartado
         private int caracteres;
         private bool pausado, configurado;
         private bool tieneFoco = true, aplicacionSuspendida;
+        private bool pausaManual;
+        private bool descartarFrameTrasPausa;
+
+        public bool EnPausa => pausado;
+
+        public void EstablecerPausaManual(bool pausar)
+        {
+            pausaManual = pausar;
+            ActualizarSuspension();
+        }
 
         private void Start()
         {
@@ -120,8 +130,11 @@ namespace Santiago.Ensartado
 
         private void Update()
         {
+            if (global::Santiago.Pausa.PausaGlobal.Suspendido) return;
             if (!configurado || pausado) return;
-            float dt = Time.unscaledDeltaTime;
+            // Android can report a long first frame after the application resumes.
+            if (descartarFrameTrasPausa) { descartarFrameTrasPausa = false; return; }
+            float dt = global::Santiago.Pausa.PausaGlobal.DeltaTime;
             tiempoEstado += dt;
             animaciones.Actualizar(dt, rondaAzul, estado == Estado.Final, estado == Estado.Jugando);
             ActualizarReceptores(dt);
@@ -241,6 +254,7 @@ namespace Santiago.Ensartado
 
         private void IniciarCuenta()
         {
+            if (pausado) return;
             LimpiarNotas();
             animaciones.CancelarDestellos();
             reglas = new EnsartadoRitmicoReglas(Mathf.Max(0.08f, toleranciaSegundos), Mathf.Max(1, metaAciertos), Mathf.Max(0, limitePerdidas));
@@ -425,8 +439,9 @@ namespace Santiago.Ensartado
         private void ActualizarSuspension()
         {
             if (!configurado) return;
-            bool suspender = !tieneFoco || aplicacionSuspendida;
+            bool suspender = pausaManual || !tieneFoco || aplicacionSuspendida;
             if (suspender == pausado) return;
+            if (!suspender) descartarFrameTrasPausa = true;
             pausado = suspender;
             if (musica != null) { if (pausado) musica.Pause(); else musica.UnPause(); }
             if (efectos != null) { if (pausado) efectos.Pause(); else efectos.UnPause(); }

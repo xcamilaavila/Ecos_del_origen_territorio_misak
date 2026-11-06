@@ -99,11 +99,13 @@ public class Tijeras : MonoBehaviour, IPointerClickHandler
     // Para usar desde otra corrutina: yield return tijeras.EsperarAQueLasTomen();
     public IEnumerator EsperarAQueLasTomen()
     {
-        while (!Tomadas) yield return null;
+        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
+        while (!Tomadas) yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
     }
 
     public void OnPointerClick(PointerEventData eventData)
     {
+        if (global::Santiago.Pausa.PausaGlobal.Suspendido) return;
         if (!Disponibles || Tomadas) return;
 
         Tomadas = true;
@@ -131,6 +133,7 @@ public class Tijeras : MonoBehaviour, IPointerClickHandler
 
     private void Update()
     {
+        if (global::Santiago.Pausa.PausaGlobal.Suspendido) return;
         if (!Tomadas || canvas == null) return;
 
         RectTransform padre = rect.parent as RectTransform;
@@ -156,13 +159,14 @@ public class Tijeras : MonoBehaviour, IPointerClickHandler
 
     private IEnumerator RutinaMostrar()
     {
+        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
         // 1. Aparecen creciendo desde 0 con un pequeño rebote
         float t = 0f;
         while (t < duracionAparicion)
         {
             t += Time.deltaTime;
             transform.localScale = escalaNormal * EaseOutBack(Mathf.Clamp01(t / duracionAparicion));
-            yield return null;
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
         }
         transform.localScale = escalaNormal;
         Disponibles = true;
@@ -176,16 +180,17 @@ public class Tijeras : MonoBehaviour, IPointerClickHandler
                 l += Time.deltaTime;
                 float onda = Mathf.Sin(Mathf.PI * Mathf.Clamp01(l / duracionLatido));
                 transform.localScale = escalaNormal * (1f + (escalaLatido - 1f) * onda);
-                yield return null;
+                yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
             }
             transform.localScale = escalaNormal;
-            yield return new WaitForSeconds(pausaEntreLatidos);
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSeconds(pausaEntreLatidos));
         }
     }
 
     // Pequeño "apretón" al tomarlas
     private IEnumerator RutinaToque()
     {
+        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
         const float dur = 0.15f;
         float t = 0f;
         while (t < dur)
@@ -193,7 +198,7 @@ public class Tijeras : MonoBehaviour, IPointerClickHandler
             t += Time.deltaTime;
             float onda = Mathf.Sin(Mathf.PI * Mathf.Clamp01(t / dur));
             transform.localScale = escalaNormal * (1f - 0.12f * onda);
-            yield return null;
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
         }
         transform.localScale = escalaNormal;
         rutina = null;
@@ -202,6 +207,7 @@ public class Tijeras : MonoBehaviour, IPointerClickHandler
     // Tijeretazo: se cierran, se aprietan un poco y vuelven a abrirse
     private IEnumerator RutinaCorte()
     {
+        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
         if (imagenCerrada != null) imagen.sprite = imagenCerrada;
 
         float t = 0f;
@@ -210,7 +216,7 @@ public class Tijeras : MonoBehaviour, IPointerClickHandler
             t += Time.deltaTime;
             float onda = Mathf.Sin(Mathf.PI * Mathf.Clamp01(t / duracionCorte));
             transform.localScale = escalaNormal * (1f - 0.1f * onda);
-            yield return null;
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
         }
 
         transform.localScale = escalaNormal;

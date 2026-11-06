@@ -256,7 +256,8 @@ namespace EcosDelOrigen.Remedios
 
         private IEnumerator AvanzarSoloTrasAgua()
         {
-            yield return new WaitForSecondsRealtime(pausaTrasAgua);
+            while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSecondsRealtime(pausaTrasAgua));
             esperaAvance = null;
             IrASeleccion();
         }
@@ -379,9 +380,10 @@ namespace EcosDelOrigen.Remedios
         // Momento4: confirmacion -> beneficios.  Momento5 (acercamiento): aviso -> ¡COMIENZA! -> minijuego.
         private IEnumerator IrAlBatido()
         {
-            yield return EsperarLectura();
+            while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(EsperarLectura());
             MostrarDialogo(textoResultado, Actual.explicacion);
-            yield return EsperarLectura();
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(EsperarLectura());
 
             // Durante el minijuego no se usa Saltar.
             OcultarSaltar();
@@ -416,8 +418,9 @@ namespace EcosDelOrigen.Remedios
 
         private IEnumerator PasarALaSiguiente()
         {
+            while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
             // Deja ver el vaso terminado y el "¡Muy bien!" del acercamiento.
-            yield return new WaitForSecondsRealtime(pausaEntreDialogos);
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSecondsRealtime(pausaEntreDialogos));
             secuencia = null;
 
             int siguiente = plantaActual + 1;
@@ -449,7 +452,8 @@ namespace EcosDelOrigen.Remedios
         // Deja leer el mensaje final (o Saltar) y luego le pasa el control al cierre (Momento6 y 7).
         private IEnumerator PasarAlCierre()
         {
-            yield return EsperarLectura();
+            while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(EsperarLectura());
             secuencia = null;
             if (cierre == null)
             {
@@ -487,14 +491,15 @@ namespace EcosDelOrigen.Remedios
         // Termina antes si el jugador oprime Saltar con el texto ya completo.
         private IEnumerator EsperarLectura()
         {
+            while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
             esperandoLectura = true;
             saltoPedido = false;
-            while (escribiendo && !saltoPedido) yield return null;
+            while (escribiendo && !saltoPedido) yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
             float espera = 0f;
             while (espera < pausaEntreDialogos && !saltoPedido)
             {
-                espera += Time.unscaledDeltaTime;
-                yield return null;
+                espera += global::Santiago.Pausa.PausaGlobal.DeltaTime;
+                yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
             }
             saltoPedido = false;
             esperandoLectura = false;
@@ -525,11 +530,12 @@ namespace EcosDelOrigen.Remedios
 
         private IEnumerator Escribir()
         {
+            while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
             int total = textoActual.textInfo.characterCount;
             for (int i = 1; i <= total; i++)
             {
                 textoActual.maxVisibleCharacters = i;
-                yield return new WaitForSecondsRealtime(segundosPorLetra);
+                yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSecondsRealtime(segundosPorLetra));
             }
             escribiendo = false;
             escritura = null;
@@ -537,7 +543,8 @@ namespace EcosDelOrigen.Remedios
 
         private IEnumerator MostrarSaltar()
         {
-            yield return new WaitForSecondsRealtime(retrasoSaltar);
+            while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSecondsRealtime(retrasoSaltar));
             esperaBoton = null;
             botonSaltar.gameObject.SetActive(true);
             botonSaltar.interactable = true;
@@ -572,7 +579,8 @@ namespace EcosDelOrigen.Remedios
 
         private IEnumerator CortarSonido()
         {
-            yield return new WaitForSecondsRealtime(duracionPonerPlanta);
+            while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSecondsRealtime(duracionPonerPlanta));
             if (fuenteAudio != null) fuenteAudio.Stop();
             cortarSonido = null;
         }

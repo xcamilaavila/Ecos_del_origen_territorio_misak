@@ -156,12 +156,13 @@ public class SheepAudioManager : MonoBehaviour
 
     private IEnumerator SheepSoundsRoutine()
     {
+        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
         while (true)
         {
             // Esperar un tiempo aleatorio antes del siguiente sonido.
             float delay = Random.Range(minimumSheepDelay, maximumSheepDelay);
 
-            yield return new WaitForSecondsRealtime(delay);
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSecondsRealtime(delay));
 
             AudioClip selectedClip = Random.value < 0.5f ? sheepSound1 : sheepSound2;
 
@@ -176,7 +177,7 @@ public class SheepAudioManager : MonoBehaviour
             sheepSource.Play();
 
             // Esperar a que termine el sonido antes de iniciar la próxima pausa.
-            yield return new WaitForSecondsRealtime(selectedClip.length);
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSecondsRealtime(selectedClip.length));
         }
     }
 }

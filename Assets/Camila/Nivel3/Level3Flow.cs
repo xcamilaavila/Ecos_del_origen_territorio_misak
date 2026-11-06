@@ -69,7 +69,8 @@ public class Level3Flow : MonoBehaviour
 
     private IEnumerator Transition(GameObject next)
     {
-        while (busy) yield return null;
+        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
+        while (busy) yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
         busy = true;
 
         float half = Mathf.Max(0.01f, fadeSeconds * 0.5f);
@@ -85,7 +86,7 @@ public class Level3Flow : MonoBehaviour
             {
                 t += Time.deltaTime / half;
                 from.alpha = 1f - Mathf.Clamp01(t);
-                yield return null;
+                yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
             }
 
             current.SetActive(false);
@@ -109,7 +110,7 @@ public class Level3Flow : MonoBehaviour
             {
                 t += Time.deltaTime / half;
                 to.alpha = Mathf.Clamp01(t);
-                yield return null;
+                yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
             }
             to.alpha = 1f;
         }

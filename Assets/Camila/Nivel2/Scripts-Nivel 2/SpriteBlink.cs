@@ -44,39 +44,41 @@ public class SpriteBlink : MonoBehaviour
 
     private IEnumerator BlinkLoop()
     {
+        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
         while (true)
         {
-            yield return new WaitForSeconds(Random.Range(minInterval, maxInterval));
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSeconds(Random.Range(minInterval, maxInterval)));
 
-            yield return Blink();
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(Blink());
 
             // A veces parpadea dos veces seguidas, se ve mas natural
             if (Random.value < doubleBlinkChance)
             {
-                yield return new WaitForSeconds(0.15f);
-                yield return Blink();
+                yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSeconds(0.15f));
+                yield return global::Santiago.Pausa.PausaGlobal.Esperar(Blink());
             }
         }
     }
 
     private IEnumerator Blink()
     {
+        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
         if (eyesHalf != null)
         {
             img.sprite = eyesHalf;
-            yield return new WaitForSeconds(frameTime);
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSeconds(frameTime));
         }
 
         if (eyesClosed != null)
         {
             img.sprite = eyesClosed;
-            yield return new WaitForSeconds(frameTime * 1.2f);
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSeconds(frameTime * 1.2f));
         }
 
         if (eyesHalf != null)
         {
             img.sprite = eyesHalf;
-            yield return new WaitForSeconds(frameTime);
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSeconds(frameTime));
         }
 
         if (eyesOpen != null) img.sprite = eyesOpen;

@@ -153,15 +153,16 @@ public class SheepGameManager : MonoBehaviour
 
     private IEnumerator InitialSequence()
     {
+        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
         if (introController != null)
         {
-            yield return StartCoroutine(introController.PlayIntro());
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(StartCoroutine(introController.PlayIntro()));
 
             introController.HideIntro();
         }
 
 
-        yield return StartCoroutine(StartPanelSequence());
+        yield return global::Santiago.Pausa.PausaGlobal.Esperar(StartCoroutine(StartPanelSequence()));
     }
 
 
@@ -171,6 +172,7 @@ public class SheepGameManager : MonoBehaviour
 
     private IEnumerator StartPanelSequence()
     {
+        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
         gameActive = false;
 
 
@@ -206,7 +208,7 @@ public class SheepGameManager : MonoBehaviour
 
         if (startPanelDuration > 0f)
         {
-            yield return new WaitForSecondsRealtime(startPanelDuration);
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSecondsRealtime(startPanelDuration));
         }
 
 
@@ -317,6 +319,7 @@ public class SheepGameManager : MonoBehaviour
 
     private IEnumerator TimerRoutine()
     {
+        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
         remainingTime = roundDuration;
 
 
@@ -329,7 +332,7 @@ public class SheepGameManager : MonoBehaviour
 
             UpdateTimerUI();
 
-            yield return null;
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
         }
 
         timerCoroutine = null;
@@ -444,6 +447,7 @@ public class SheepGameManager : MonoBehaviour
 
     private IEnumerator RetrySequence()
     {
+        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
         if (endUI != null)
         {
             endUI.HideAll();
@@ -451,7 +455,7 @@ public class SheepGameManager : MonoBehaviour
 
         ResetAllSheep();
 
-        yield return StartCoroutine(StartPanelSequence());
+        yield return global::Santiago.Pausa.PausaGlobal.Esperar(StartCoroutine(StartPanelSequence()));
 
         startSequenceCoroutine = null;
     }

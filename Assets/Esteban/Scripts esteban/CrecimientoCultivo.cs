@@ -20,16 +20,17 @@ public class CrecimientoCultivo : MonoBehaviour
 
     public IEnumerator CrecerTodas()
     {
+        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
         int pendientes = semillas.Count;
 
         foreach (SemillaPlanta s in semillas)
         {
             if (s == null) { pendientes--; continue; }
             StartCoroutine(CrecerYContar(s, () => pendientes--));
-            yield return new WaitForSeconds(retrasoEntreSemillas);
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSeconds(retrasoEntreSemillas));
         }
 
-        while (pendientes > 0) yield return null;
+        while (pendientes > 0) yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
     }
 
     // Deja todas las plantas crecidas al instante (se usa al saltar la intro).
@@ -44,7 +45,8 @@ public class CrecimientoCultivo : MonoBehaviour
 
     private IEnumerator CrecerYContar(SemillaPlanta semilla, System.Action alTerminar)
     {
-        yield return semilla.Crecer();
+        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
+        yield return global::Santiago.Pausa.PausaGlobal.Esperar(semilla.Crecer());
         alTerminar();
     }
 }

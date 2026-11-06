@@ -83,7 +83,8 @@ public class ResultadoNivel : MonoBehaviour
     // Pequeña espera para que alcance a sonar el clic del botón
     private IEnumerator CargarEscena(string nombre)
     {
-        yield return new WaitForSeconds(0.15f);
+        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
+        yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSeconds(0.15f));
         SceneManager.LoadScene(nombre);
     }
 
@@ -99,6 +100,7 @@ public class ResultadoNivel : MonoBehaviour
 
     private IEnumerator Aparecer(GameObject panel, TMP_Text texto, string mensaje)
     {
+        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
         CanvasGroup grupo = panel.GetComponent<CanvasGroup>();
         if (grupo == null) grupo = panel.AddComponent<CanvasGroup>();
 
@@ -110,17 +112,18 @@ public class ResultadoNivel : MonoBehaviour
             float p = Mathf.Clamp01(t / duracionAparicion);
             grupo.alpha = p;
             tr.localScale = Vector3.one * Mathf.Lerp(0.9f, 1f, 1f - Mathf.Pow(1f - p, 3f));
-            yield return null;
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
         }
         grupo.alpha = 1f;
         tr.localScale = Vector3.one;
 
         // El guía "habla": el texto se escribe letra por letra
-        if (texto != null) yield return Escribir(texto, mensaje);
+        if (texto != null) yield return global::Santiago.Pausa.PausaGlobal.Esperar(Escribir(texto, mensaje));
     }
 
     private IEnumerator Escribir(TMP_Text texto, string mensaje)
     {
+        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
         texto.text = mensaje;
         texto.maxVisibleCharacters = 0;
         texto.ForceMeshUpdate();
@@ -131,7 +134,7 @@ public class ResultadoNivel : MonoBehaviour
         {
             contador += Time.deltaTime * caracteresPorSegundo;
             texto.maxVisibleCharacters = Mathf.Min(total, Mathf.FloorToInt(contador));
-            yield return null;
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
         }
     }
 }

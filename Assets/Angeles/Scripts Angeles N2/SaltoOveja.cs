@@ -60,19 +60,21 @@ public class SaltoOveja : MonoBehaviour
 
     private IEnumerator Animar()
     {
-        yield return new WaitForSeconds(retraso);
+        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
+        yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSeconds(retraso));
 
         int saltosHechos = 0;
         while (cantidadSaltos == 0 || saltosHechos < cantidadSaltos)
         {
-            yield return Saltar();
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(Saltar());
             saltosHechos++;
-            yield return new WaitForSeconds(pausaEntreSaltos);
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSeconds(pausaEntreSaltos));
         }
     }
 
     private IEnumerator Saltar()
     {
+        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
         float t = 0f;
         while (t < 1f)
         {
@@ -93,7 +95,7 @@ public class SaltoOveja : MonoBehaviour
                     escalaBase.z);
             }
 
-            yield return null;
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
         }
 
         RestablecerPosicion();

@@ -112,6 +112,7 @@ public class CollarManager : MonoBehaviour
 
     void Update()
     {
+        if (global::Santiago.Pausa.PausaGlobal.Suspendido) return;
         if (!esperandoInicio || juegoTerminado) return;
 
         bool tap = Input.GetMouseButtonDown(0) || (Input.touchCount > 0 && Input.GetTouch(0).phase == TouchPhase.Began);
@@ -145,7 +146,8 @@ public class CollarManager : MonoBehaviour
 
     IEnumerator IniciarSecuenciaConDelay(float delay)
     {
-        yield return new WaitForSeconds(delay);
+        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
+        yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSeconds(delay));
         if (esperandoInicio)
         {
             EmpezarJuego();
@@ -171,7 +173,8 @@ public class CollarManager : MonoBehaviour
 
     IEnumerator ReproducirSecuencia()
     {
-        yield return new WaitForSeconds(0.5f);
+        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
+        yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSeconds(0.5f));
 
         foreach (bool esIzquierda in secuenciaActual)
         {
@@ -181,10 +184,10 @@ public class CollarManager : MonoBehaviour
                 audioSource.PlayOneShot(sonidoSecuencia);
 
             boton.color = colorResaltado;
-            yield return new WaitForSeconds(tiempoEncendido);
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSeconds(tiempoEncendido));
 
             boton.color = colorNormal;
-            yield return new WaitForSeconds(tiempoApagado);
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSeconds(tiempoApagado));
         }
 
         aceptandoInput = true;
@@ -254,8 +257,9 @@ public class CollarManager : MonoBehaviour
 
     IEnumerator FalloRonda(Image boton)
     {
+        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
         boton.color = colorError;
-        yield return new WaitForSeconds(0.5f);
+        yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSeconds(0.5f));
         boton.color = colorNormal;
 
         Invoke(nameof(IniciarRonda), 1f);
@@ -263,12 +267,13 @@ public class CollarManager : MonoBehaviour
 
     IEnumerator GameOver()
     {
+        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
         Image boton = fondoBotonIzquierda; // No importa cuál, usaremos ambos
         fondoBotonIzquierda.color = colorError;
         fondoBotonDerecha.color = colorError;
 
         juegoTerminado = true;
-        yield return new WaitForSeconds(1f); // Pequeña pausa para que se asimile el error
+        yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSeconds(1f)); // Pequeña pausa para que se asimile el error
 
         if (panelDerrota != null) panelDerrota.SetActive(true);
 
@@ -279,7 +284,7 @@ public class CollarManager : MonoBehaviour
         fondoBotonDerecha.color = colorError;
 
         juegoTerminado = true;
-        yield return new WaitForSeconds(1f);
+        yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSeconds(1f));
 
         if (panelDerrota != null) panelDerrota.SetActive(true);
     }
@@ -289,6 +294,7 @@ public class CollarManager : MonoBehaviour
 
     IEnumerator FadeOutMusica(float duracion)
     {
+        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
         if (fuenteMusica == null) yield break;
 
         float volumenInicial = fuenteMusica.volume;
@@ -298,7 +304,7 @@ public class CollarManager : MonoBehaviour
         {
             t += Time.deltaTime;
             fuenteMusica.volume = Mathf.Lerp(volumenInicial, 0f, t / duracion);
-            yield return null;
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
         }
 
         fuenteMusica.Stop();
@@ -320,8 +326,9 @@ public class CollarManager : MonoBehaviour
 
     IEnumerator FeedbackBotonExitoso(Image boton)
     {
+        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
         boton.color = colorResaltado;
-        yield return new WaitForSeconds(0.15f);
+        yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSeconds(0.15f));
         boton.color = colorNormal;
     }
 
@@ -361,6 +368,7 @@ public class CollarManager : MonoBehaviour
 
     IEnumerator AnimacionAparicionFinal()
     {
+        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
         Vector3 escalaOriginal = collarFinal.transform.localScale;
         collarFinal.transform.localScale = Vector3.zero;
         float t = 0;
@@ -368,7 +376,7 @@ public class CollarManager : MonoBehaviour
         {
             t += Time.deltaTime;
             collarFinal.transform.localScale = Vector3.Lerp(Vector3.zero, escalaOriginal * 1.2f, t / 0.3f);
-            yield return null;
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
         }
         collarFinal.transform.localScale = escalaOriginal;
     }
@@ -391,6 +399,7 @@ public class CollarManager : MonoBehaviour
 
     IEnumerator EfectoTipeo(string texto)
     {
+        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
         textoGuia.text = texto;
         textoGuia.ForceMeshUpdate();
         textoGuia.maxVisibleCharacters = 0;
@@ -399,7 +408,7 @@ public class CollarManager : MonoBehaviour
         for (int i = 0; i <= total; i++)
         {
             textoGuia.maxVisibleCharacters = i;
-            yield return new WaitForSeconds(0.03f);
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSeconds(0.03f));
         }
 
         corrutinaTipeo = null;

@@ -18,6 +18,7 @@ namespace EcosDelOrigen.Remedios
 
         public void OnDrop(PointerEventData evento)
         {
+            if (global::Santiago.Pausa.PausaGlobal.Suspendido) return;
             // Unity llama este metodo al soltar el dedo o raton sobre el vaso.
             if (controlador == null || evento.pointerDrag == null) return;
             var jarron = evento.pointerDrag.GetComponent<RemediosJarronDrag>();

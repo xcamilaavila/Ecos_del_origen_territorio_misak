@@ -171,6 +171,7 @@ public class SheepController : MonoBehaviour,
 
     private void Update()
     {
+        if (global::Santiago.Pausa.PausaGlobal.Suspendido) return;
         if (!gameplayEnabled ||
             collected ||
             isDragging ||
@@ -394,6 +395,7 @@ public class SheepController : MonoBehaviour,
     public void OnPointerDown(
         PointerEventData eventData)
     {
+        if (global::Santiago.Pausa.PausaGlobal.Suspendido) return;
         if (!gameplayEnabled ||
             collected)
             return;
@@ -423,6 +425,7 @@ public class SheepController : MonoBehaviour,
     public void OnDrag(
         PointerEventData eventData)
     {
+        if (global::Santiago.Pausa.PausaGlobal.Suspendido) return;
         if (!isDragging ||
             collected)
             return;
@@ -458,6 +461,12 @@ public class SheepController : MonoBehaviour,
         rectTransform.SetSiblingIndex(
             previousSiblingIndex
         );
+
+        if (global::Santiago.Pausa.PausaGlobal.Suspendido)
+        {
+            StartCoroutine(ReturnToField());
+            return;
+        }
 
 
         if (IsOverBag(
@@ -552,6 +561,7 @@ public class SheepController : MonoBehaviour,
 
     private IEnumerator ReturnToField()
     {
+        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
         isReturning = true;
 
         canvasGroup.blocksRaycasts =
@@ -572,7 +582,7 @@ public class SheepController : MonoBehaviour,
                returnDuration)
         {
             elapsed +=
-                Time.unscaledDeltaTime;
+                global::Santiago.Pausa.PausaGlobal.DeltaTime;
 
 
             float progress =
@@ -590,7 +600,7 @@ public class SheepController : MonoBehaviour,
                 );
 
 
-            yield return null;
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
         }
 
 
@@ -641,6 +651,7 @@ public class SheepController : MonoBehaviour,
 
     private IEnumerator FadeOut()
     {
+        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
         float startAlpha =
             canvasGroup.alpha;
 
@@ -652,7 +663,7 @@ public class SheepController : MonoBehaviour,
                fadeDuration)
         {
             elapsed +=
-                Time.unscaledDeltaTime;
+                global::Santiago.Pausa.PausaGlobal.DeltaTime;
 
 
             float progress =
@@ -670,7 +681,7 @@ public class SheepController : MonoBehaviour,
                 );
 
 
-            yield return null;
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
         }
 
         canvasGroup.alpha = 0f;

@@ -67,6 +67,7 @@ public class SegmentoCorte : MonoBehaviour
 
     IEnumerator Fade()
     {
+        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
         if (renderers == null || renderers.Length == 0) yield break;
 
         float t = 0;
@@ -85,7 +86,7 @@ public class SegmentoCorte : MonoBehaviour
                     r.color = c;
                 }
             }
-            yield return null;
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
         }
 
         // Aseguramos que queden totalmente transparentes

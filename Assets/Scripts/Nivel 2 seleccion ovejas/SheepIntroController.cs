@@ -95,6 +95,7 @@ public class SheepIntroController : MonoBehaviour
 
     public IEnumerator PlayIntro()
     {
+        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
         introActive = true;
 
         completeTypingRequested = false;
@@ -138,21 +139,21 @@ public class SheepIntroController : MonoBehaviour
         advanceRequested = false;
 
 
-        yield return StartCoroutine(
+        yield return global::Santiago.Pausa.PausaGlobal.Esperar(StartCoroutine(
             TypeText(
                 Dialogue1
             )
-        );
+        ));
 
 
         // El texto queda visible el tiempo configurado.
         // Si se pulsa Saltar otra vez,
         // esta espera termina inmediatamente.
-        yield return StartCoroutine(
+        yield return global::Santiago.Pausa.PausaGlobal.Esperar(StartCoroutine(
             WaitForAdvanceOrTimeout(
                 dialogueHoldDuration
             )
-        );
+        ));
 
 
         StopHandPulse();
@@ -181,11 +182,11 @@ public class SheepIntroController : MonoBehaviour
         }
 
 
-        yield return StartCoroutine(
+        yield return global::Santiago.Pausa.PausaGlobal.Esperar(StartCoroutine(
             TypeText(
                 Dialogue2
             )
-        );
+        ));
 
 
         // Si la demostración de la oveja todavía
@@ -195,7 +196,7 @@ public class SheepIntroController : MonoBehaviour
         while (demoCoroutine != null &&
                !advanceRequested)
         {
-            yield return null;
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
         }
 
 
@@ -209,11 +210,11 @@ public class SheepIntroController : MonoBehaviour
         {
             // El segundo texto queda visible
             // durante los segundos configurados.
-            yield return StartCoroutine(
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(StartCoroutine(
                 WaitForAdvanceOrTimeout(
                     dialogueHoldDuration
                 )
-            );
+            ));
         }
 
 
@@ -296,6 +297,7 @@ public class SheepIntroController : MonoBehaviour
     private IEnumerator WaitForAdvanceOrTimeout(
         float duration)
     {
+        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
         float elapsed = 0f;
 
 
@@ -303,10 +305,10 @@ public class SheepIntroController : MonoBehaviour
                !advanceRequested)
         {
             elapsed +=
-                Time.unscaledDeltaTime;
+                global::Santiago.Pausa.PausaGlobal.DeltaTime;
 
 
-            yield return null;
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
         }
 
 
@@ -355,6 +357,7 @@ public class SheepIntroController : MonoBehaviour
     private IEnumerator TypeText(
         string completeText)
     {
+        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
         isTyping = true;
 
         completeTypingRequested = false;
@@ -425,10 +428,10 @@ public class SheepIntroController : MonoBehaviour
 
 
                 elapsed +=
-                    Time.unscaledDeltaTime;
+                    global::Santiago.Pausa.PausaGlobal.DeltaTime;
 
 
-                yield return null;
+                yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
             }
         }
 
@@ -451,6 +454,7 @@ public class SheepIntroController : MonoBehaviour
 
     private IEnumerator PulseHand()
     {
+        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
         Vector3 initialScale =
             handRect.localScale;
 
@@ -460,7 +464,7 @@ public class SheepIntroController : MonoBehaviour
             float wave =
                 (
                     Mathf.Sin(
-                        Time.unscaledTime *
+                        global::Santiago.Pausa.PausaGlobal.Tiempo *
                         handPulseSpeed *
                         Mathf.PI * 2f
                     )
@@ -482,7 +486,7 @@ public class SheepIntroController : MonoBehaviour
                 multiplier;
 
 
-            yield return null;
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
         }
     }
 
@@ -510,6 +514,7 @@ public class SheepIntroController : MonoBehaviour
 
     private IEnumerator DemoSheepMovement()
     {
+        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
         demoSheep.SetGameplayEnabled(
             false
         );
@@ -537,7 +542,7 @@ public class SheepIntroController : MonoBehaviour
                demoMoveDuration)
         {
             elapsed +=
-                Time.unscaledDeltaTime;
+                global::Santiago.Pausa.PausaGlobal.DeltaTime;
 
 
             float progress =
@@ -555,7 +560,7 @@ public class SheepIntroController : MonoBehaviour
                 );
 
 
-            yield return null;
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
         }
 
 
@@ -573,7 +578,7 @@ public class SheepIntroController : MonoBehaviour
                demoFadeDuration)
         {
             elapsed +=
-                Time.unscaledDeltaTime;
+                global::Santiago.Pausa.PausaGlobal.DeltaTime;
 
 
             float progress =
@@ -592,7 +597,7 @@ public class SheepIntroController : MonoBehaviour
             );
 
 
-            yield return null;
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
         }
 
 

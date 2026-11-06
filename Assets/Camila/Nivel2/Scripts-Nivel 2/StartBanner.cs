@@ -46,6 +46,7 @@ public class StartBanner : MonoBehaviour
 
     private IEnumerator Run()
     {
+        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
         if (bannerPanel != null)
         {
             if (!scaleSaved)
@@ -66,14 +67,14 @@ public class StartBanner : MonoBehaviour
                 t += Time.deltaTime;
                 float k = EaseOutBack(Mathf.Clamp01(t / popDuration), 1.8f);
                 bannerPanel.transform.localScale = originalScale * Mathf.Max(0f, k);
-                yield return null;
+                yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
             }
             bannerPanel.transform.localScale = originalScale;
         }
 
         // Se queda visible el resto del tiempo (en total showSeconds)
         float wait = Mathf.Max(0f, showSeconds - popDuration);
-        yield return new WaitForSeconds(wait);
+        yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSeconds(wait));
 
         if (bannerPanel != null) bannerPanel.SetActive(false);
 

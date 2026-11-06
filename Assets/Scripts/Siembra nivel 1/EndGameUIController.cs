@@ -111,12 +111,13 @@ public class EndGameUIController : MonoBehaviour
 
     private IEnumerator VictorySequence()
     {
+        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
         // PRIMER DIALOGO
-        yield return StartCoroutine(TypeText(victoryDialogueText, VictoryDialogue1));
+        yield return global::Santiago.Pausa.PausaGlobal.Esperar(StartCoroutine(TypeText(victoryDialogueText, VictoryDialogue1)));
 
 
         // Esperar exactamente 3 segundos
-        yield return new WaitForSecondsRealtime(delayBetweenVictoryDialogues);
+        yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSecondsRealtime(delayBetweenVictoryDialogues));
 
 
         // Cambiar expresión del guía
@@ -139,7 +140,7 @@ public class EndGameUIController : MonoBehaviour
 
 
         // SEGUNDO DIALOGO
-        yield return StartCoroutine(TypeText(victoryDialogueText, VictoryDialogue2));
+        yield return global::Santiago.Pausa.PausaGlobal.Esperar(StartCoroutine(TypeText(victoryDialogueText, VictoryDialogue2)));
     }
 
 
@@ -208,6 +209,7 @@ public class EndGameUIController : MonoBehaviour
 
     private IEnumerator TypeText(TMP_Text textComponent, string completeText)
     {
+        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
         textComponent.text = completeText;
 
         textComponent.maxVisibleCharacters = 0;
@@ -223,7 +225,7 @@ public class EndGameUIController : MonoBehaviour
         {
             textComponent.maxVisibleCharacters = i;
 
-            yield return new WaitForSecondsRealtime(secondsPerCharacter);
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSecondsRealtime(secondsPerCharacter));
         }
 
 
@@ -277,6 +279,7 @@ public class EndGameUIController : MonoBehaviour
 
     private IEnumerator GoToNextSceneSequence()
     {
+        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
         float waitTime = 0f;
 
         if (audioManager != null)
@@ -286,7 +289,7 @@ public class EndGameUIController : MonoBehaviour
 
         if (waitTime > 0f)
         {
-            yield return new WaitForSecondsRealtime(waitTime);
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSecondsRealtime(waitTime));
         }
 
         if (string.IsNullOrWhiteSpace(nextSceneName))

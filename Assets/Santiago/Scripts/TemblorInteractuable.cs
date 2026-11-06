@@ -29,6 +29,7 @@ namespace EcosDelOrigen.Santiago.Hilado
 
         private void LateUpdate()
         {
+            if (global::Santiago.Pausa.PausaGlobal.Suspendido) return;
             if (rect == null || !conFoco || enPausa || puedeTemblar == null || !puedeTemblar())
             {
                 Detener();
@@ -39,10 +40,10 @@ namespace EcosDelOrigen.Santiago.Hilado
                 // Tomar la posicion actual; no imponer coordenadas sobre los ajustes de la escena.
                 posicionBase = rect.localPosition;
                 rotacionBase = rect.localRotation;
-                inicio = Time.unscaledTime;
+                inicio = global::Santiago.Pausa.PausaGlobal.Tiempo;
                 temblando = true;
             }
-            float fase = (Time.unscaledTime - inicio) * Mathf.PI * 2f * frecuencia;
+            float fase = (global::Santiago.Pausa.PausaGlobal.Tiempo - inicio) * Mathf.PI * 2f * frecuencia;
             rect.localPosition = posicionBase + new Vector3(
                 Mathf.Sin(fase) * amplitudPosicion,
                 Mathf.Sin(fase * 1.37f) * amplitudPosicion * 0.4f, 0f);

@@ -41,24 +41,27 @@ public class DayNightTransition : MonoBehaviour
     // Día > noche
     public IEnumerator Transicionar()
     {
-        yield return Animar(ValorActual, 1f, duracion);
+        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
+        yield return global::Santiago.Pausa.PausaGlobal.Esperar(Animar(ValorActual, 1f, duracion));
     }
 
     // Noche > día (parte desde donde esté el cielo en ese momento)
     public IEnumerator TransicionarADia(float segundos = -1f)
     {
-        yield return Animar(ValorActual, 0f, segundos > 0f ? segundos : duracion);
+        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
+        yield return global::Santiago.Pausa.PausaGlobal.Esperar(Animar(ValorActual, 0f, segundos > 0f ? segundos : duracion));
     }
 
     private IEnumerator Animar(float desde, float hasta, float segundos)
     {
+        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
         float t = 0f;
         while (t < segundos)
         {
             t += Time.deltaTime;
             float p = curva.Evaluate(Mathf.Clamp01(t / segundos));
             Aplicar(Mathf.Lerp(desde, hasta, p));
-            yield return null;
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
         }
         Aplicar(hasta);
     }
