@@ -14,6 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DialogueSequence
   lineas:
   - personaje: Guia
-    texto: "\"Mira, los yatul han crecido, pero espera, todav\xEDa no podemos cortarlos
-      hasta que la luna est\xE9 en su ciclo menguante\""
+    texto: "¡Mira, las plantas han crecido! Pero espera... todavía no podemos cortarlas. Hay que esperar a que la luna esté en su ciclo menguante."
     retrato: {fileID: 21300000, guid: 1512d98ab39737a43ae2be785d0a9c8e, type: 3}
+    voz: {fileID: 8300000, guid: 70170ff1285d4782845582d11b2b37f1, type: 3}

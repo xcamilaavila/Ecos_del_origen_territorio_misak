@@ -1758,7 +1758,7 @@ MonoBehaviour:
   secondInstructionVoice: {fileID: 8300000, guid: bdcca7bf471d7c04eade240cd2d7980c, type: 3}
   victoryDialogueVoice: {fileID: 8300000, guid: 076c6476db79b6b4090edcb894970905, type: 3}
   blueToWhiteDialogueVoice: {fileID: 8300000, guid: 0beaf6e6d50ec28478c5544315303db8, type: 3}
-  finalDialogueVoice: {fileID: 0}
+  finalDialogueVoice: {fileID: 8300000, guid: f5f1c9e0c6975474b99895fec2d1cc4d, type: 3}
   defeatDialogueVoice: {fileID: 8300000, guid: 5e54c966d73487645b7876e880b16fdb, type: 3}
 --- !u!82 &509607609
 AudioSource:

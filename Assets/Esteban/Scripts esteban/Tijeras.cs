@@ -9,7 +9,8 @@ using UnityEngine.InputSystem;
 #endif
 
 // Tijeras del Nivel 1.
-//  1. Mostrar(): aparecen con un rebote y quedan "latiendo" para invitar a tocarlas.
+//  1. Mostrar(): aparecen con un rebote, pero todavía no se pueden tomar.
+//     Habilitar(): cuando empieza el minijuego; desde ahí "laten" para invitar a tocarlas.
 //  2. Al tocarlas: el jugador las toma y desde ahí siguen su dedo (o el mouse en el editor).
 //  3. AnimarCorte(): cambian un momento a la imagen de tijeras cerradas (el "tijeretazo").
 // Va en un objeto de UI con Image, dentro del Canvas.
@@ -55,6 +56,7 @@ public class Tijeras : MonoBehaviour, IPointerClickHandler
     private Coroutine rutinaCorte;
     private bool inicializado;
     private bool mostrando;
+    private bool habilitadas;
 
     private void Awake()
     {
@@ -79,6 +81,7 @@ public class Tijeras : MonoBehaviour, IPointerClickHandler
         Inicializar();
         mostrando = true;
         Tomadas = false;
+        habilitadas = false;
         gameObject.SetActive(true);
         imagen.sprite = imagenAbierta;
         imagen.raycastTarget = true;
@@ -93,7 +96,14 @@ public class Tijeras : MonoBehaviour, IPointerClickHandler
         rutina = null;
         mostrando = false;
         Disponibles = false;
+        habilitadas = false;
         gameObject.SetActive(false);
+    }
+
+    // Desde aquí el jugador ya puede tomarlas (se llama al empezar el minijuego)
+    public void Habilitar()
+    {
+        habilitadas = true;
     }
 
     // Para usar desde otra corrutina: yield return tijeras.EsperarAQueLasTomen();
@@ -106,7 +116,7 @@ public class Tijeras : MonoBehaviour, IPointerClickHandler
     public void OnPointerClick(PointerEventData eventData)
     {
         if (global::Santiago.Pausa.PausaGlobal.Suspendido) return;
-        if (!Disponibles || Tomadas) return;
+        if (!habilitadas || !Disponibles || Tomadas) return;
 
         Tomadas = true;
         Disponibles = false;
@@ -170,6 +180,9 @@ public class Tijeras : MonoBehaviour, IPointerClickHandler
         }
         transform.localScale = escalaNormal;
         Disponibles = true;
+
+        // Quietas hasta que empiece el minijuego
+        while (!habilitadas) yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
 
         // 2. Laten hasta que las toquen
         while (true)

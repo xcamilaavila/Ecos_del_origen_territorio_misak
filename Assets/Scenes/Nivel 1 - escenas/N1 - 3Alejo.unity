@@ -3060,7 +3060,7 @@ MonoBehaviour:
   victoryFirstDialogueVoice: {fileID: 8300000, guid: f2637bb01221e224e90c7adc3045b26a, type: 3}
   victorySecondDialogueVoice: {fileID: 8300000, guid: 305f1e05dc27f544a831993d7755cde5, type: 3}
   wrongSeedDialogueVoice: {fileID: 8300000, guid: 9afdbd14b07a23c4684f2c98129a883a, type: 3}
-  timeExpiredDialogueVoice: {fileID: 0}
+  timeExpiredDialogueVoice: {fileID: 8300000, guid: c6409601aa9206ccd9b1526952947b6d, type: 3}
 --- !u!82 &842404174
 AudioSource:
   m_ObjectHideFlags: 0

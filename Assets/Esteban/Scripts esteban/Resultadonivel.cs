@@ -8,7 +8,8 @@ using UnityEngine.UI;
 //  - Ganaste: "¡tapik kor! (¡BIEN HECHO!)" y el guía felicita al jugador.
 //  - Perdiste: "¡katɨken, katɨken! (INTÉNTALO NUEVAMENTE)" con botón Reintentar.
 //    El mensaje del guía cambia según si se acabó el tiempo o si cortó un yatul incorrecto.
-// El texto del globo del guía se escribe letra por letra, igual que en los diálogos.
+// El texto del globo del guía se escribe letra por letra, igual que en los diálogos,
+// y al mismo tiempo suena la voz del guía (si está asignada).
 public class ResultadoNivel : MonoBehaviour
 {
     [Header("Panel Ganaste")]
@@ -17,7 +18,7 @@ public class ResultadoNivel : MonoBehaviour
     [SerializeField] private TMP_Text textoMensajeGanaste;
     [TextArea(2, 4)]
     [SerializeField] private string mensajeGanaste =
-        "¡Lo lograste!, conseguiste cosechar todos los yatules antes que amaneciera, ¡ahora sigamos con la aventura!";
+        "¡Lo lograste! Cosechaste todas las plantas antes de que amaneciera. ¡Ahora sigamos con la aventura!";
     [Tooltip("Opcional: botón para seguir con la aventura.")]
     [SerializeField] private Button botonContinuar;
     [Tooltip("Opcional: botón para volver a jugar el nivel desde el panel de ganaste.")]
@@ -32,17 +33,32 @@ public class ResultadoNivel : MonoBehaviour
     [SerializeField] private TMP_Text textoMensajePerdiste;
     [TextArea(2, 4)]
     [SerializeField] private string mensajeTiempo =
-        "Oh no, el día ya se hizo, no fuiste lo suficientemente rápido para cortar los yatules, inténtalo de nuevo";
+        "Oh, ya amaneció... la noche terminó antes de que cortaras todas las plantas. Inténtalo de nuevo.";
     [TextArea(2, 4)]
     [SerializeField] private string mensajeIncorrecto =
-        "Cortaste el yatul incorrecto, pero está bien, vuelve a intentarlo";
+        "Cortaste una planta que no tenía marca. Pero está bien, vuelve a intentarlo.";
+
+    [Header("Voz del guía")]
+    [SerializeField] private AudioClip vozGanaste;
+    [SerializeField] private AudioClip vozTiempo;
+    [SerializeField] private AudioClip vozIncorrecto;
+    [Range(0f, 1f)]
+    [SerializeField] private float volumenVoz = 1f;
 
     [Header("Animación")]
     [SerializeField] private float duracionAparicion = 0.35f;
     [SerializeField] private float caracteresPorSegundo = 35f;
 
+    private AudioSource fuenteVoz;
+    private bool vozPausada;
+
     private void Awake()
     {
+        fuenteVoz = gameObject.AddComponent<AudioSource>();
+        fuenteVoz.playOnAwake = false;
+        fuenteVoz.loop = false;
+        fuenteVoz.spatialBlend = 0f;
+
         if (panelGanaste != null) panelGanaste.SetActive(false);
         if (panelPerdiste != null) panelPerdiste.SetActive(false);
 
@@ -51,26 +67,46 @@ public class ResultadoNivel : MonoBehaviour
         if (botonContinuar != null) botonContinuar.onClick.AddListener(Continuar);
     }
 
+    // La voz se pausa y se reanuda junto con la pausa global.
+    private void Update()
+    {
+        bool suspendido = global::Santiago.Pausa.PausaGlobal.Suspendido;
+        if (suspendido && fuenteVoz.isPlaying)
+        {
+            fuenteVoz.Pause();
+            vozPausada = true;
+        }
+        else if (!suspendido && vozPausada)
+        {
+            fuenteVoz.UnPause();
+            vozPausada = false;
+        }
+    }
+
     public void MostrarGanaste()
     {
         SonidosNivel.Reproducir(SonidosNivel.Sonido.Ganar);
-        Mostrar(panelGanaste, textoMensajeGanaste, mensajeGanaste);
+        Mostrar(panelGanaste, textoMensajeGanaste, mensajeGanaste, vozGanaste);
     }
 
     public void MostrarPerdiste(bool porTiempo)
     {
         SonidosNivel.Reproducir(SonidosNivel.Sonido.Perder);
-        Mostrar(panelPerdiste, textoMensajePerdiste, porTiempo ? mensajeTiempo : mensajeIncorrecto);
+        Mostrar(panelPerdiste, textoMensajePerdiste,
+            porTiempo ? mensajeTiempo : mensajeIncorrecto,
+            porTiempo ? vozTiempo : vozIncorrecto);
     }
 
     public void Reintentar()
     {
+        DetenerVoz();
         SonidosNivel.Reproducir(SonidosNivel.Sonido.Boton);
         StartCoroutine(CargarEscena(SceneManager.GetActiveScene().name));
     }
 
     public void Continuar()
     {
+        DetenerVoz();
         SonidosNivel.Reproducir(SonidosNivel.Sonido.Boton);
         if (string.IsNullOrEmpty(escenaSiguiente))
         {
@@ -88,17 +124,23 @@ public class ResultadoNivel : MonoBehaviour
         SceneManager.LoadScene(nombre);
     }
 
-    private void Mostrar(GameObject panel, TMP_Text texto, string mensaje)
+    private void DetenerVoz()
+    {
+        vozPausada = false;
+        if (fuenteVoz != null) fuenteVoz.Stop();
+    }
+
+    private void Mostrar(GameObject panel, TMP_Text texto, string mensaje, AudioClip voz)
     {
         if (panel == null) return;
         if (texto != null) texto.text = "";
 
         panel.transform.SetAsLastSibling(); // encima de todo
         panel.SetActive(true);
-        StartCoroutine(Aparecer(panel, texto, mensaje));
+        StartCoroutine(Aparecer(panel, texto, mensaje, voz));
     }
 
-    private IEnumerator Aparecer(GameObject panel, TMP_Text texto, string mensaje)
+    private IEnumerator Aparecer(GameObject panel, TMP_Text texto, string mensaje, AudioClip voz)
     {
         while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
         CanvasGroup grupo = panel.GetComponent<CanvasGroup>();
@@ -117,7 +159,14 @@ public class ResultadoNivel : MonoBehaviour
         grupo.alpha = 1f;
         tr.localScale = Vector3.one;
 
-        // El guía "habla": el texto se escribe letra por letra
+        // El guía "habla": suena su voz y el texto se escribe letra por letra al mismo tiempo
+        if (voz != null)
+        {
+            DetenerVoz();
+            fuenteVoz.clip = voz;
+            fuenteVoz.volume = volumenVoz;
+            fuenteVoz.Play();
+        }
         if (texto != null) yield return global::Santiago.Pausa.PausaGlobal.Esperar(Escribir(texto, mensaje));
     }
 
