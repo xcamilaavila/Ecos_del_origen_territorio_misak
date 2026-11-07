@@ -37,6 +37,12 @@ public class SeleccionCollaresN3 : MonoBehaviour
     [SerializeField] private AudioClip sonidoIncorrecto; // rojo o verde
     [SerializeField] private AudioClip sonidoExito;      // opcional: al acertar los dos
 
+    // NUEVO: voz del guía para los paneles de correcto e incorrecto
+    [Header("Voz del guía (arrastra el MISMO AudioSource de voz que usa 'Secuencia')")]
+    [SerializeField] private AudioSource audioSourceVoz;
+    [SerializeField] private AudioClip vozIncorrecto;    // suena al aparecer "Intro incorrecto"
+    [SerializeField] private AudioClip vozCorrecto;      // suena al aparecer "Intro correcto"
+
     private readonly HashSet<CollarClickable> seleccionados = new HashSet<CollarClickable>();
     private int totalCorrectos;
     private bool bloqueado;
@@ -71,7 +77,7 @@ public class SeleccionCollaresN3 : MonoBehaviour
         if (botonReintentar == null)
             Debug.LogError("[SeleccionCollaresN3] Falta asignar 'Boton Reintentar'.", this);
         else
-            botonReintentar.onClick.AddListener(ReiniciarEstado);
+            botonReintentar.onClick.AddListener(AlPresionarReintentar); // NUEVO: corta la voz y reinicia
     }
 
     // Cada vez que se muestra Intro 3, arranca limpio
@@ -115,6 +121,7 @@ public class SeleccionCollaresN3 : MonoBehaviour
         while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
         yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSeconds(retrasoPanelIncorrecto));
         introIncorrecto.SetActive(true);
+        ReproducirVoz(vozIncorrecto); // NUEVO
     }
 
     private IEnumerator MostrarCorrecto()
@@ -124,9 +131,15 @@ public class SeleccionCollaresN3 : MonoBehaviour
         yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSeconds(retrasoPanelCorrecto));
         introCorrecto.SetActive(true);
         Reproducir(sonidoExito);
+        ReproducirVoz(vozCorrecto); // NUEVO
+
+        // NUEVO: si la voz dura más que la duración configurada, espera a que termine
+        float espera = duracionPanelCorrecto;
+        if (vozCorrecto != null && vozCorrecto.length + 0.5f > espera)
+            espera = vozCorrecto.length + 0.5f;
 
         // deja visible "Intro correcto" un momento y luego pasa a Intro 4
-        yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSeconds(duracionPanelCorrecto));
+        yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSeconds(espera));
         ContinuarDesdeCorrecto();
     }
 
@@ -135,8 +148,21 @@ public class SeleccionCollaresN3 : MonoBehaviour
     {
         introCorrecto.SetActive(false);
 
+        // NUEVO: corta la voz del panel correcto antes de pasar a Intro 4
+        if (audioSourceVoz != null)
+            audioSourceVoz.Stop();
+
         if (secuencia != null)
             secuencia.AvanzarDesdePin(); // cierra Intro 3 y muestra Intro 4
+    }
+
+    // NUEVO: botón Reintentar (corta la voz del panel incorrecto y reinicia)
+    private void AlPresionarReintentar()
+    {
+        if (audioSourceVoz != null)
+            audioSourceVoz.Stop();
+
+        ReiniciarEstado();
     }
 
     private void ReiniciarEstado()
@@ -169,5 +195,15 @@ public class SeleccionCollaresN3 : MonoBehaviour
     {
         if (audioSourceEfectos != null && clip != null)
             audioSourceEfectos.PlayOneShot(clip);
+    }
+
+    // NUEVO: reproduce la voz del guía (corta la que esté sonando)
+    private void ReproducirVoz(AudioClip clip)
+    {
+        if (audioSourceVoz == null || clip == null) return;
+
+        audioSourceVoz.Stop();
+        audioSourceVoz.clip = clip;
+        audioSourceVoz.Play();
     }
 }

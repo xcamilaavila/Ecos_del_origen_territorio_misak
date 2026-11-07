@@ -30,6 +30,20 @@ public class SecuenciaPaneles : MonoBehaviour
     [Header("Paneles que NO avanzan solos (esperan que se haga clic en algo)")]
     public int[] panelesQueEsperanClic;
 
+    // NUEVO: voz guía
+    [Header("Voz guía: un audio por panel, EN EL MISMO ORDEN que los paneles")]
+    public AudioClip[] audiosPaneles;
+    public AudioSource audioSourceVoz;   // un AudioSource SOLO para la voz
+
+    [Tooltip("Ajusta la velocidad de las letras para que el texto termine cuando termina el audio")]
+    public bool sincronizarTextoConAudio = true;
+
+    // NUEVO: segundo audio para UN solo panel (suena cuando termina el primero)
+    [Header("Segundo audio (solo para UN panel): suena cuando termina el primero")]
+    public int panelConSegundoAudio = -1;   // posición del panel en la lista (-1 = ninguno)
+    public AudioClip segundoAudio;
+    private Coroutine coroutineVoz;
+
     private int panelActualIndex = 0;
     private bool escribiendoTexto = false;
     private Coroutine coroutineActual;
@@ -49,6 +63,9 @@ public class SecuenciaPaneles : MonoBehaviour
     {
         paneles[index].SetActive(true);
 
+        // NUEVO: reproduce el audio de este panel (corta el anterior)
+        ReproducirAudio(index);
+
         // botón de saltar si está en ese panel
         botonSaltarActual = BuscarBotonSaltar(paneles[index]);
         if (botonSaltarActual != null)
@@ -66,6 +83,54 @@ public class SecuenciaPaneles : MonoBehaviour
         {
             coroutineActual = StartCoroutine(EsperarYAvanzar());
         }
+    }
+
+    // NUEVO: devuelve el audio del panel (o null si no hay)
+    AudioClip ObtenerClip(int index)
+    {
+        if (audiosPaneles != null && index >= 0 && index < audiosPaneles.Length)
+            return audiosPaneles[index];
+        return null;
+    }
+
+    // NUEVO: reproduce la voz del panel
+    void ReproducirAudio(int index)
+    {
+        if (audioSourceVoz == null) return;
+
+        if (coroutineVoz != null) StopCoroutine(coroutineVoz);
+        audioSourceVoz.Stop();
+
+        AudioClip clip = ObtenerClip(index);
+        if (clip != null)
+        {
+            audioSourceVoz.clip = clip;
+            audioSourceVoz.Play();
+        }
+
+        // NUEVO: si este panel tiene segundo audio, lo reproduce al terminar el primero
+        if (index == panelConSegundoAudio && segundoAudio != null)
+            coroutineVoz = StartCoroutine(ReproducirSegundo(clip));
+    }
+
+    // NUEVO: espera a que termine el primer audio y reproduce el segundo
+    IEnumerator ReproducirSegundo(AudioClip primero)
+    {
+        if (primero != null)
+            yield return new WaitForSeconds(primero.length);
+
+        audioSourceVoz.clip = segundoAudio;
+        audioSourceVoz.Play();
+    }
+
+    // NUEVO: duración total de los audios de un panel (primero + segundo si aplica)
+    float DuracionAudios(int index)
+    {
+        float total = 0f;
+        AudioClip clip = ObtenerClip(index);
+        if (clip != null) total += clip.length;
+        if (index == panelConSegundoAudio && segundoAudio != null) total += segundoAudio.length;
+        return total;
     }
 
     Button BuscarBotonSaltar(GameObject panel)
@@ -112,12 +177,18 @@ public class SecuenciaPaneles : MonoBehaviour
         textBox.maxVisibleCharacters = 0;
         int total = textoCompleto.Length;
 
+        // NUEVO: el texto dura lo mismo que el audio (o los dos audios, si el panel tiene segundo)
+        float velocidad = velocidadLetra;
+        float duracion = DuracionAudios(panelActualIndex);
+        if (sincronizarTextoConAudio && duracion > 0f && total > 0)
+            velocidad = duracion / total;
+
         escribiendoTexto = true;
 
         for (int i = 0; i <= total; i++)
         {
             textBox.maxVisibleCharacters = i;
-            yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSeconds(velocidadLetra));
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSeconds(velocidad));
         }
 
         escribiendoTexto = false;
@@ -189,6 +260,11 @@ public class SecuenciaPaneles : MonoBehaviour
         {
             if (audioSourceMusica != null)
                 audioSourceMusica.Stop();
+
+            // NUEVO: corta la voz antes de cambiar de escena
+            if (coroutineVoz != null) StopCoroutine(coroutineVoz);
+            if (audioSourceVoz != null)
+                audioSourceVoz.Stop();
 
             SceneManager.LoadScene(nombreEscenaSiguiente);
         }
