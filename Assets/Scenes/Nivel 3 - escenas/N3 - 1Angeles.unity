@@ -3958,7 +3958,7 @@ MonoBehaviour:
   sonidoExito: {fileID: 8300000, guid: 0e4c4ed020ccf2e4ba5200cf735a67b5, type: 3}
   audioSourceVoz: {fileID: 1067148486}
   vozIncorrecto: {fileID: 8300000, guid: 57439b82afcf1bd438c3240166323c5e, type: 3}
-  vozCorrecto: {fileID: 0}
+  vozCorrecto: {fileID: 8300000, guid: 552268fbd401aa2f391c1832cd21295a, type: 3}
 --- !u!82 &1067148485
 AudioSource:
   m_ObjectHideFlags: 0
