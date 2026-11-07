@@ -66,7 +66,7 @@ public class ChaquiraGameManager : MonoBehaviour
     private TMP_Text progressPercentText;
 
 
-    [Tooltip("Cantidad de progreso que suma cada pulsación.")]
+    [Tooltip("Cantidad de progreso que suma cada pulsaciÃ³n.")]
     [SerializeField]
     [Range(0.01f, 1f)]
     private float progressPerPress = 0.07f;
@@ -77,7 +77,7 @@ public class ChaquiraGameManager : MonoBehaviour
     private float progressDecayPerSecond = 0.12f;
 
 
-    [Tooltip("Tiempo después de una pulsación antes de empezar a retroceder.")]
+    [Tooltip("Tiempo despuÃ©s de una pulsaciÃ³n antes de empezar a retroceder.")]
     [SerializeField]
     private float decayGraceTime = 0.20f;
 
@@ -410,7 +410,14 @@ public class ChaquiraGameManager : MonoBehaviour
 
 
         if (startPanel != null)
+        {
             startPanel.SetActive(true);
+
+            if (audioManager != null)
+            {
+                audioManager.PlayStartPanelSound();
+            }
+        }
 
 
         if (startPanelDuration > 0f)
@@ -809,7 +816,7 @@ public class ChaquiraGameManager : MonoBehaviour
     private IEnumerator HandleRoundWin()
     {
         while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
-        // La ronda ya terminó, gameActive queda en false, por lo que el tiempo deja de bajar, la barra deja de bajar y el progreso deja de retroceder
+        // La ronda ya terminÃ³, gameActive queda en false, por lo que el tiempo deja de bajar, la barra deja de bajar y el progreso deja de retroceder
 
         gameActive = false;
 
@@ -831,7 +838,7 @@ public class ChaquiraGameManager : MonoBehaviour
         }
 
         StopCompletionEffect();
-        // Después de esos 1.5 segundos ocultamos elementos de gameplay antes de mostrar Victoria.
+        // DespuÃ©s de esos 1.5 segundos ocultamos elementos de gameplay antes de mostrar Victoria.
         if (timerPanel != null)
         {
             timerPanel.SetActive(false);
@@ -842,7 +849,7 @@ public class ChaquiraGameManager : MonoBehaviour
             progressPanel.SetActive(false);
         }
 
-        // Ahora sí termina la música y comienza el sonido de victoria.
+        // Ahora sÃ­ termina la mÃºsica y comienza el sonido de victoria.
         if (audioManager != null)
         {
             audioManager.StopMusic();
@@ -858,7 +865,7 @@ public class ChaquiraGameManager : MonoBehaviour
         if (currentPhase == ChaquiraPhase.Azul)
         {
             HideRoundVisuals();
-            // Diálogo: "Ahora pasemos a las blancas"
+            // DiÃ¡logo: "Ahora pasemos a las blancas"
             yield return global::Santiago.Pausa.PausaGlobal.Esperar(StartCoroutine(introController.PlayBlueToWhite()));
 
             currentPhase =ChaquiraPhase.Blanca;
@@ -879,7 +886,7 @@ public class ChaquiraGameManager : MonoBehaviour
 
             if (string.IsNullOrWhiteSpace(nextSceneName))
             {
-                Debug.LogError("No se configuró la siguiente escena.");
+                Debug.LogError("No se configurÃ³ la siguiente escena.");
                 yield break;
             }
             SceneManager.LoadScene(nextSceneName);

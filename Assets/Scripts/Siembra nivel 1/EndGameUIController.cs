@@ -63,13 +63,13 @@ public class EndGameUIController : MonoBehaviour
     // TEXTOS
     // ------------------------------------------------
 
-    private const string VictoryDialogue1 = "¡Lo lograste!, lo hiciste antes de que el ciclo de la noche terminara, ahora sigue la cosecha...";
+    private const string VictoryDialogue1 = "Â¡Lo lograste!, lo hiciste antes de que el ciclo de la noche terminara, ahora sigue la cosecha...";
 
-    private const string VictoryDialogue2 = "Vamos, pasemos a la siguiente mecánica";
+    private const string VictoryDialogue2 = "Vamos, pasemos a la siguiente mecÃ¡nica";
 
-    private const string DefeatTimeDialogue = "La luna llegó al final, el ciclo de la noche terminó y no lograste cultivar todas las semillas a tiempo, inténtalo otra vez.";
+    private const string DefeatTimeDialogue = "La luna llegÃ³ al final, el ciclo de la noche terminÃ³ y no lograste cultivar todas las semillas a tiempo, intÃ©ntalo otra vez.";
 
-    private const string DefeatWrongSeedDialogue = "Intentaste sembrar una semilla en el lugar incorrecto. Asegúrate de sembrarlas en los lugares indicados marcados por el mismo color de sus mochilas.";
+    private const string DefeatWrongSeedDialogue = "Intentaste sembrar una semilla en el lugar incorrecto. AsegÃºrate de sembrarlas en los lugares indicados marcados por el mismo color de sus mochilas.";
 
 
     private void Awake()
@@ -86,7 +86,7 @@ public class EndGameUIController : MonoBehaviour
     {
         StopCurrentDialogue();
 
-        //Ocultar al guía de cuerpo completo
+        //Ocultar al guÃ­a de cuerpo completo
         if (mainGuide != null)
             mainGuide.SetActive(false);
 
@@ -112,27 +112,38 @@ public class EndGameUIController : MonoBehaviour
     private IEnumerator VictorySequence()
     {
         while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
+
         // PRIMER DIALOGO
+        if (audioManager != null)
+        {
+            audioManager.PlayVictoryFirstDialogueVoice();
+        }
+
         yield return global::Santiago.Pausa.PausaGlobal.Esperar(StartCoroutine(TypeText(victoryDialogueText, VictoryDialogue1)));
+
+
+        // El cambio de diÃ¡logo solo ocurre cuando terminaron tanto
+        // la escritura como la voz. Si no hay clip asignado, continÃºa enseguida.
+        yield return global::Santiago.Pausa.PausaGlobal.Esperar(WaitForVoiceToFinish());
 
 
         // Esperar exactamente 3 segundos
         yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSecondsRealtime(delayBetweenVictoryDialogues));
 
 
-        // Cambiar expresión del guía
+        // Cambiar expresiÃ³n del guÃ­a
         if (victoryGuideImage != null)
         {
             victoryGuideImage.sprite = victoryGuideSecondSprite;
         }
 
 
-        // Limpiar diálogo anterior
+        // Limpiar diÃ¡logo anterior
         victoryDialogueText.text = "";
 
 
-        // Mostrar botón ¡Vamos!
-        // justo cuando comienza el segundo diálogo
+        // Mostrar botÃ³n Â¡Vamos!
+        // justo cuando comienza el segundo diÃ¡logo
         if (vamosButton != null)
         {
             vamosButton.SetActive(true);
@@ -140,6 +151,11 @@ public class EndGameUIController : MonoBehaviour
 
 
         // SEGUNDO DIALOGO
+        if (audioManager != null)
+        {
+            audioManager.PlayVictorySecondDialogueVoice();
+        }
+
         yield return global::Santiago.Pausa.PausaGlobal.Esperar(StartCoroutine(TypeText(victoryDialogueText, VictoryDialogue2)));
     }
 
@@ -152,7 +168,7 @@ public class EndGameUIController : MonoBehaviour
     {
         StopCurrentDialogue();
 
-        //Ocultar al guía de cuerpo completo
+        //Ocultar al guÃ­a de cuerpo completo
         if (mainGuide != null)
             mainGuide.SetActive(false);
 
@@ -199,7 +215,22 @@ public class EndGameUIController : MonoBehaviour
         }
 
 
-        dialogueCoroutine = StartCoroutine(TypeText(defeatDialogueText, dialogue));
+        dialogueCoroutine = StartCoroutine(DefeatSequence(reason, dialogue));
+    }
+
+
+    private IEnumerator DefeatSequence(DefeatReason reason, string dialogue)
+    {
+        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
+
+        if (audioManager != null)
+        {
+            audioManager.PlayDefeatDialogueVoice(reason);
+        }
+
+        yield return global::Santiago.Pausa.PausaGlobal.Esperar(
+            StartCoroutine(TypeText(defeatDialogueText, dialogue))
+        );
     }
 
 
@@ -233,6 +264,15 @@ public class EndGameUIController : MonoBehaviour
     }
 
 
+    private IEnumerator WaitForVoiceToFinish()
+    {
+        while (audioManager != null && audioManager.IsVoicePlaying)
+        {
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
+        }
+    }
+
+
     // =========================================================
     // OCULTAR UI
     // =========================================================
@@ -250,7 +290,7 @@ public class EndGameUIController : MonoBehaviour
         if (vamosButton != null)
             vamosButton.SetActive(false);
 
-        //Mostrar nuevamente el guía principal
+        //Mostrar nuevamente el guÃ­a principal
         if (mainGuide != null)
             mainGuide.SetActive(true);
     }
@@ -264,6 +304,11 @@ public class EndGameUIController : MonoBehaviour
 
             dialogueCoroutine = null;
         }
+
+        if (audioManager != null)
+        {
+            audioManager.StopVoice();
+        }
     }
 
 
@@ -273,6 +318,8 @@ public class EndGameUIController : MonoBehaviour
 
     public void GoToNextScene()
     {
+        StopCurrentDialogue();
+
         StartCoroutine(
         GoToNextSceneSequence());
     }

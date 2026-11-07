@@ -195,7 +195,7 @@ public class SheepGameManager : MonoBehaviour
             timerPanel.SetActive(false);
 
         // Restaurar todas las ovejas
-        // detrás del panel.
+        // detrÃ¡s del panel.
         ResetAllSheep();
 
         DisableAllSheepInteraction();
@@ -203,6 +203,11 @@ public class SheepGameManager : MonoBehaviour
         if (startPanel != null)
         {
             startPanel.SetActive(true);
+
+            if (audioManager != null)
+            {
+                audioManager.PlayStartPanelSound();
+            }
         }
 
 
@@ -309,7 +314,7 @@ public class SheepGameManager : MonoBehaviour
 
         if (brownCounterText != null)
         {
-            brownCounterText.text = "CAFÉS: " + collectedBrown + "/" + requiredBrownSheep;
+            brownCounterText.text = "CAFÃ‰S: " + collectedBrown + "/" + requiredBrownSheep;
         }
     }
 

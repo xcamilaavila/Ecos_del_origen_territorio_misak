@@ -59,8 +59,8 @@ public class SheepIntroController : MonoBehaviour
     private float secondsPerCharacter = 0.035f;
 
     [Tooltip(
-        "Tiempo que el di·logo permanece " +
-        "en pantalla despuÈs de escribirse."
+        "Tiempo que el di√°logo permanece " +
+        "en pantalla despu√©s de escribirse."
     )]
     [SerializeField]
     private float dialogueHoldDuration = 2.5f;
@@ -77,16 +77,16 @@ public class SheepIntroController : MonoBehaviour
     private bool completeTypingRequested;
 
     // Se activa cuando el usuario quiere
-    // pasar al siguiente di·logo / terminar intro.
+    // pasar al siguiente di√°logo / terminar intro.
     private bool advanceRequested;
 
 
     private const string Dialogue1 =
-        "Selecciona las opis'a (ovejas) necesarias que est·n moviÈndose por el escenario antes de que se acabe el tiempo";
+        "Selecciona las opis'a (ovejas) necesarias que est√°n movi√©ndose por el escenario antes de que se acabe el tiempo";
 
 
     private const string Dialogue2 =
-        "DespuÈs de seleccionar la opis'a (ovejas), lleva la oveja seleccionada a la bolsa, para subir el contador";
+        "Despu√©s de seleccionar la opis'a (ovejas), lleva la oveja seleccionada a la bolsa, para subir el contador";
 
 
     // =====================================================
@@ -138,12 +138,22 @@ public class SheepIntroController : MonoBehaviour
 
         advanceRequested = false;
 
+        if (audioManager != null)
+        {
+            audioManager.PlayFirstInstructionVoice();
+        }
+
 
         yield return global::Santiago.Pausa.PausaGlobal.Esperar(StartCoroutine(
             TypeText(
                 Dialogue1
             )
         ));
+
+
+        yield return global::Santiago.Pausa.PausaGlobal.Esperar(
+            WaitForVoiceToFinish()
+        );
 
 
         // El texto queda visible el tiempo configurado.
@@ -182,6 +192,12 @@ public class SheepIntroController : MonoBehaviour
         }
 
 
+        if (audioManager != null)
+        {
+            audioManager.PlaySecondInstructionVoice();
+        }
+
+
         yield return global::Santiago.Pausa.PausaGlobal.Esperar(StartCoroutine(
             TypeText(
                 Dialogue2
@@ -189,11 +205,12 @@ public class SheepIntroController : MonoBehaviour
         ));
 
 
-        // Si la demostraciÛn de la oveja todavÌa
-        // est· ocurriendo, esperamos.
-        // Pero otra pulsaciÛn de Saltar puede
-        // terminar la introducciÛn inmediatamente.
-        while (demoCoroutine != null &&
+        // Si la demostraci√≥n de la oveja todav√≠a
+        // est√° ocurriendo, esperamos.
+        // Pero otra pulsaci√≥n de Saltar puede
+        // terminar la introducci√≥n inmediatamente.
+        while ((demoCoroutine != null ||
+                (audioManager != null && audioManager.IsVoicePlaying)) &&
                !advanceRequested)
         {
             yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
@@ -202,6 +219,11 @@ public class SheepIntroController : MonoBehaviour
 
         if (advanceRequested)
         {
+            if (audioManager != null)
+            {
+                audioManager.StopVoice();
+            }
+
             StopDemoCoroutine();
 
             advanceRequested = false;
@@ -246,7 +268,7 @@ public class SheepIntroController : MonoBehaviour
             return;
 
 
-        // Sonido de botÛn
+        // Sonido de bot√≥n
         if (audioManager != null)
         {
             audioManager
@@ -260,15 +282,20 @@ public class SheepIntroController : MonoBehaviour
 
         if (isTyping)
         {
-            // Primera pulsaciÛn:
+            // Primera pulsaci√≥n:
             // completar inmediatamente el texto.
             if (!completeTypingRequested)
             {
                 completeTypingRequested = true;
+
+                if (audioManager != null)
+                {
+                    audioManager.StopVoice();
+                }
             }
 
-            // Si pulsa dos veces muy r·pido,
-            // la segunda pulsaciÛn tambiÈn
+            // Si pulsa dos veces muy r√°pido,
+            // la segunda pulsaci√≥n tambi√©n
             // solicita avanzar.
             else
             {
@@ -283,9 +310,14 @@ public class SheepIntroController : MonoBehaviour
         // SI EL TEXTO YA ESTA COMPLETO
         // ---------------------------------------------
 
-        // La pulsaciÛn significa:
-        // pasar al siguiente di·logo,
-        // o terminar la introducciÛn.
+        // La pulsaci√≥n significa:
+        // pasar al siguiente di√°logo,
+        // o terminar la introducci√≥n.
+        if (audioManager != null)
+        {
+            audioManager.StopVoice();
+        }
+
         advanceRequested = true;
     }
 
@@ -317,6 +349,15 @@ public class SheepIntroController : MonoBehaviour
     }
 
 
+    private IEnumerator WaitForVoiceToFinish()
+    {
+        while (audioManager != null && audioManager.IsVoicePlaying)
+        {
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
+        }
+    }
+
+
     // =====================================================
     // OCULTAR INTRO
     // =====================================================
@@ -332,6 +373,11 @@ public class SheepIntroController : MonoBehaviour
         StopHandPulse();
 
         StopDemoCoroutine();
+
+        if (audioManager != null)
+        {
+            audioManager.StopVoice();
+        }
 
 
         if (introGroup != null)
@@ -405,7 +451,7 @@ public class SheepIntroController : MonoBehaviour
 
             // Esperar entre caracteres,
             // pero comprobar cada frame si
-            // el usuario pulsÛ Saltar.
+            // el usuario puls√≥ Saltar.
             float elapsed = 0f;
 
 
@@ -619,10 +665,10 @@ public class SheepIntroController : MonoBehaviour
             demoCoroutine = null;
 
 
-            // Si se salta la demostraciÛn,
+            // Si se salta la demostraci√≥n,
             // ocultamos esa oveja hasta que
             // SheepGameManager reinicie las ovejas
-            // detr·s del PanelComienza.
+            // detr√°s del PanelComienza.
             if (demoSheep != null)
             {
                 demoSheep.SetAlpha(0f);

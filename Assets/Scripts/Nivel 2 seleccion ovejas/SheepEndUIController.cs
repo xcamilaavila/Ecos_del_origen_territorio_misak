@@ -33,8 +33,8 @@ public class SheepEndUIController : MonoBehaviour
 
 
     [Tooltip(
-        "Tiempo despuÈs de terminar " +
-        "el di·logo de victoria antes " +
+        "Tiempo despu√©s de terminar " +
+        "el di√°logo de victoria antes " +
         "de cambiar de escena."
     )]
     [SerializeField]
@@ -63,10 +63,24 @@ public class SheepEndUIController : MonoBehaviour
 
 
     private const string DefeatDialogue =
-        "Vaya... Intenta ser m·s veloz la prÛxima vez y recolecta todas las ovejas a tiempo";
+        "Vaya... Intenta ser m√°s veloz la pr√≥xima vez y recolecta todas las ovejas a tiempo";
 
 
     public void HideAll()
+    {
+        StopCurrentDialogue();
+
+
+        if (victoryPanel != null)
+            victoryPanel.SetActive(false);
+
+
+        if (defeatPanel != null)
+            defeatPanel.SetActive(false);
+    }
+
+
+    private void StopCurrentDialogue()
     {
         if (dialogueCoroutine != null)
         {
@@ -77,13 +91,10 @@ public class SheepEndUIController : MonoBehaviour
             dialogueCoroutine = null;
         }
 
-
-        if (victoryPanel != null)
-            victoryPanel.SetActive(false);
-
-
-        if (defeatPanel != null)
-            defeatPanel.SetActive(false);
+        if (audioManager != null)
+        {
+            audioManager.StopVoice();
+        }
     }
 
 
@@ -111,12 +122,23 @@ public class SheepEndUIController : MonoBehaviour
     private IEnumerator VictorySequence()
     {
         while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
+
+        if (audioManager != null)
+        {
+            audioManager.PlayVictoryDialogueVoice();
+        }
+
         yield return global::Santiago.Pausa.PausaGlobal.Esperar(StartCoroutine(
             TypeText(
                 victoryDialogueText,
                 VictoryDialogue
             )
         ));
+
+
+        yield return global::Santiago.Pausa.PausaGlobal.Esperar(
+            WaitForVoiceToFinish()
+        );
 
 
         yield return
@@ -129,7 +151,7 @@ public class SheepEndUIController : MonoBehaviour
                 nextSceneName))
         {
             Debug.LogError(
-                "No se configurÛ " +
+                "No se configur√≥ " +
                 "la siguiente escena."
             );
 
@@ -164,13 +186,25 @@ public class SheepEndUIController : MonoBehaviour
         }
 
 
-        dialogueCoroutine =
-            StartCoroutine(
-                TypeText(
-                    defeatDialogueText,
-                    DefeatDialogue
-                )
-            );
+        dialogueCoroutine = StartCoroutine(DefeatSequence());
+    }
+
+
+    private IEnumerator DefeatSequence()
+    {
+        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
+
+        if (audioManager != null)
+        {
+            audioManager.PlayDefeatDialogueVoice();
+        }
+
+        yield return global::Santiago.Pausa.PausaGlobal.Esperar(StartCoroutine(
+            TypeText(
+                defeatDialogueText,
+                DefeatDialogue
+            )
+        ));
     }
 
 
@@ -180,6 +214,8 @@ public class SheepEndUIController : MonoBehaviour
 
     public void OnRetryPressed()
     {
+        StopCurrentDialogue();
+
         if (retryButton != null)
         {
             retryButton.interactable =
@@ -268,5 +304,14 @@ public class SheepEndUIController : MonoBehaviour
         textComponent
             .maxVisibleCharacters =
             int.MaxValue;
+    }
+
+
+    private IEnumerator WaitForVoiceToFinish()
+    {
+        while (audioManager != null && audioManager.IsVoicePlaying)
+        {
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
+        }
     }
 }
