@@ -6,7 +6,7 @@ using Santiago.Pausa;
 
 namespace Santiago.Voces
 {
-    // Un único canal de voz para N1 - 5. No utiliza las fuentes de música ni de efectos.
+    // Un único canal de voz por escena. No utiliza las fuentes de música ni de efectos.
     [DefaultExecutionOrder(-90)]
     public sealed class RemediosVozGuia : MonoBehaviour
     {
@@ -28,6 +28,21 @@ namespace Santiago.Voces
         private float esperaCarga;
         private int ultimoFrameSaltar = -1;
         private int frameInicio;
+        private bool suspensionLocal;
+
+        public bool VozEnCurso => actual != null && !actual.Cancelado && actual.VozPendiente;
+        public bool TieneGrabacion(int numero) => Buscar(numero) != null;
+
+        // El ensartado también suspende su experiencia al perder el foco en Android/PC.
+        // Los otros niveles no necesitan llamar a esta API: conservan su pausa global.
+        public void EstablecerSuspension(bool suspender)
+        {
+            if (suspensionLocal == suspender) return;
+            suspensionLocal = suspender;
+            if (fuenteVoz == null) return;
+            if (suspender) fuenteVoz.Pause();
+            else fuenteVoz.UnPause();
+        }
 
         private void Awake()
         {
@@ -75,7 +90,7 @@ namespace Santiago.Voces
 
         private void IntentarReproducir()
         {
-            if (!preparandoAudio || fuenteVoz.clip == null) return;
+            if (suspensionLocal || !preparandoAudio || fuenteVoz.clip == null) return;
             if (fuenteVoz.clip.loadState == AudioDataLoadState.Loaded)
             {
                 preparandoAudio = false;
@@ -91,7 +106,7 @@ namespace Santiago.Voces
 
         private void Update()
         {
-            if (PausaGlobal.Suspendido || AudioListener.pause || actual == null || actual.Cancelado || Time.frameCount == frameInicio) return;
+            if (suspensionLocal || PausaGlobal.Suspendido || AudioListener.pause || actual == null || actual.Cancelado || Time.frameCount == frameInicio) return;
             // La carga inicial y el regreso de Android no deben revelar de golpe todo el diálogo.
             float dt = Mathf.Min(0.1f, PausaGlobal.DeltaTime);
             if (preparandoAudio)
@@ -100,7 +115,8 @@ namespace Santiago.Voces
                 IntentarReproducir();
             }
             actual.Actualizar(dt, preparandoAudio || (audioIniciado && fuenteVoz.isPlaying));
-            if (textoActual != null) textoActual.maxVisibleCharacters = actual.CaracteresVisibles;
+            if (textoActual != null) textoActual.maxVisibleCharacters = actual.Escribiendo
+                ? actual.CaracteresVisibles : int.MaxValue;
         }
 
         public bool EsActual(DialogoGuia dialogo) => dialogo != null && ReferenceEquals(actual, dialogo) && !dialogo.Cancelado;
@@ -108,7 +124,7 @@ namespace Santiago.Voces
         public bool IntentarSaltar(DialogoGuia dialogo, out bool avanzar)
         {
             avanzar = false;
-            if (PausaGlobal.Suspendido || !EsActual(dialogo) || ultimoFrameSaltar == Time.frameCount) return false;
+            if (suspensionLocal || PausaGlobal.Suspendido || !EsActual(dialogo) || ultimoFrameSaltar == Time.frameCount) return false;
             // El botón es compartido por varios controladores: un clic no debe saltar dos momentos.
             ultimoFrameSaltar = Time.frameCount;
             fuenteVoz.Stop();

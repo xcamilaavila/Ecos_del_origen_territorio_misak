@@ -547,6 +547,7 @@ MonoBehaviour:
     duracionReceptor: 0.24
     duracionDestello: 0.9
     intensidadDestello: 0.7
+  vozGuia: {fileID: 2210000004}
 --- !u!1 &2000000009
 GameObject:
   m_ObjectHideFlags: 0
@@ -6426,6 +6427,191 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!1 &2210000001
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2210000002}
+  - component: {fileID: 2210000003}
+  - component: {fileID: 2210000004}
+  m_Layer: 0
+  m_Name: VozGuiaEnsartado
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2210000002
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2210000001}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!82 &2210000003
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2210000001}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 0
+  m_Volume: 0.9
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 268.30835
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+--- !u!114 &2210000004
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2210000001}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 00dab53c829f4460a711905674f5cc12, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  fuenteVoz: {fileID: 2210000003}
+  grabaciones:
+  - numero: 1
+    momento: "Bienvenida:"
+    textoReferencia: "Bienvenido a la siguiente mec\u00e1nica llamada \u201cEnsartado r\u00edtmico\u201d que consiste en armar un Pawel, un collar emblem\u00e1tico de mi comunidad."
+    audio: {fileID: 8300000, guid: d9d117636fafa1c42a8396ba7eaafc3f, type: 3}
+  - numero: 2
+    momento: "Explicaci\u00f3n del minijuego:"
+    textoReferencia: "Debes oprimir los botones cuando las teclas se alineen para ir hilando las chaquiras blancas. \u00a1Completa 30 aciertos! Si dejas pasar diez notas, tendr\u00e1s que intentarlo nuevamente."
+    audio: {fileID: 8300000, guid: 433ec1e099e4deb408bd60d0a1c2f942, type: 3}
+  - numero: 3
+    momento: "La gu\u00eda antes de comenzar \u2014 se repite en ambas rondas:"
+    textoReferencia: "\u00a1VAMOS!"
+    audio: {fileID: 8300000, guid: 56ab812bf30773d40812b5d962c85c95, type: 3}
+  - numero: 4
+    momento: "Al completar las hileras blancas:"
+    textoReferencia: "Lo hiciste super, completaste las hileras de las chaquiras blancas, ahora vamos con las chaquiras azules."
+    audio: {fileID: 8300000, guid: e7ee264ab0971d541a22613e143c87c3, type: 3}
+  - numero: 5
+    momento: "Al completar las hileras azules y mostrar la composici\u00f3n final:"
+    textoReferencia: "\u00a1Lo hiciste super! Completaste el ensartado de chaquiras."
+    audio: {fileID: 8300000, guid: 25dad668bb79d6c4cb913305df27447a, type: 3}
+  - numero: 6
+    momento: "Al perder con las chaquiras blancas:"
+    textoReferencia: "Dejaste pasar diez notas. Vuelve a intentarlo para completar las hileras de chaquiras blancas."
+    audio: {fileID: 8300000, guid: 759a88da7a8597c42bb88c7138a86576, type: 3}
+  - numero: 7
+    momento: "Al perder con las chaquiras azules:"
+    textoReferencia: "Dejaste pasar diez notas. Vuelve a intentarlo para completar las hileras de chaquiras azules."
+    audio: {fileID: 8300000, guid: 6792f0a13cb3e494b8a88041fd0f4b90, type: 3}
+  - numero: 8
+    momento: "Evaluaci\u00f3n al pulsar fuera de tiempo:"
+    textoReferencia: "Espera a que se alinee"
+    audio: {fileID: 0}
+  - numero: 9
+    momento: "Evaluaci\u00f3n al acertar:"
+    textoReferencia: "\u00a1Bien!"
+    audio: {fileID: 0}
+  - numero: 10
+    momento: "Evaluaci\u00f3n cuando se pierde una nota:"
+    textoReferencia: "\u00a1Sigue el ritmo!"
+    audio: {fileID: 8300000, guid: 68b21cb1cba3efd47a9c3b54ddd2007a, type: 3}
+  pausaTrasDialogo: 2
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -6435,3 +6621,4 @@ SceneRoots:
   - {fileID: 2000000007}
   - {fileID: 2000000162}
   - {fileID: 2070000002}
+  - {fileID: 2210000002}
