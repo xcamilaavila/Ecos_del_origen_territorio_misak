@@ -37,7 +37,11 @@ public class DatoCuriosoDialogo : MonoBehaviour
     [Header("Tiempos")]
     public float startDelay = 0.4f;
     public float charsPerSecond = 45f;       // velocidad de la maquina de escribir
-    public float secondsAfterTyping = 2.5f;  // pausa al terminar de escribir, antes de pasar a la siguiente
+    public float secondsAfterTyping = 2.5f;  // pausa al terminar de escribir (solo si NO hay voz)
+
+    [Header("Voz del guia (opcional)")]
+    public VozGuia voz;                      // si lo pones, la linea dura lo que dure el audio
+    public float pauseAfterVoice = 0.7f;     // pausa despues de que termina el audio, antes de pasar a la siguiente
 
     [Header("Animacion del retrato")]
     public float talkPulse = 0.03f;          // cuanto late mientras habla (0.03 = 3%)
@@ -89,7 +93,6 @@ public class DatoCuriosoDialogo : MonoBehaviour
 
     private void Update()
     {
-        if (global::Santiago.Pausa.PausaGlobal.Suspendido) return;
         if (portrait == null) return;
 
         clock += Time.deltaTime;
@@ -99,8 +102,7 @@ public class DatoCuriosoDialogo : MonoBehaviour
 
     private IEnumerator Run()
     {
-        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
-        yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSeconds(startDelay));
+        yield return new WaitForSeconds(startDelay);
 
         for (int i = 0; i < lines.Length; i++)
         {
@@ -134,19 +136,27 @@ public class DatoCuriosoDialogo : MonoBehaviour
                     shown = n;
                     if (text != null) text.maxVisibleCharacters = shown;
                 }
-                yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
+                yield return null;
             }
 
             if (text != null) text.maxVisibleCharacters = 99999;
             typing = false;
 
             // Pausa para leer; el boton pasa a la siguiente linea
+            // Si hay voz, espera a que termine el audio; despues hace una pausa corta.
             float t = 0f;
-            while (t < secondsAfterTyping)
+            float pause = (voz != null) ? pauseAfterVoice : secondsAfterTyping;
+            yield return null;   // da tiempo a que arranque el audio
+            while (true)
             {
                 if (skipFlag) { skipFlag = false; break; }
-                t += Time.deltaTime;
-                yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
+                if (voz != null && voz.IsTalking) t = 0f;
+                else
+                {
+                    t += Time.deltaTime;
+                    if (t >= pause) break;
+                }
+                yield return null;
             }
         }
 
@@ -155,13 +165,12 @@ public class DatoCuriosoDialogo : MonoBehaviour
 
     private IEnumerator Pop()
     {
-        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
         float t = 0f;
         while (t < 1f)
         {
             t += Time.deltaTime / 0.3f;
             popScale = 1f + popOnLine * Mathf.Sin(Mathf.Clamp01(t) * Mathf.PI);
-            yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
+            yield return null;
         }
         popScale = 1f;
     }

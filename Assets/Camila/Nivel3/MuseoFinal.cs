@@ -76,6 +76,8 @@ public class MuseoFinal : MonoBehaviour
     public string finalText = "Como puedes ver, ahora todo este museo está iluminado, pues lograste completar toda la experiencia y ahora la esencia Misak en el museo vive. ¡Felicidades!";
     public float charsPerSecond = 40f;
     public float finishDelay = 5f;
+    public VozGuia voz;                      // opcional: espera a que termine la voz del guia
+    public float pauseAfterVoice = 1.5f;     // pausa despues de que termina la voz
     public UnityEvent onFinished;
 
     [Header("Estrellitas")]
@@ -245,33 +247,32 @@ public class MuseoFinal : MonoBehaviour
 
     private IEnumerator Run()
     {
-        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
-        yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSeconds(startDelay));
+        yield return new WaitForSeconds(startDelay);
 
         // Los trofeos de los niveles anteriores ya estan en sus bases, con color, en la sala gris
         int start = Mathf.Clamp(startVisibleCount, 0, n);
         for (int i = 0; i < start; i++)
         {
-            yield return global::Santiago.Pausa.PausaGlobal.Esperar(StartCoroutine(TrophyPop(i)));
-            yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSeconds(betweenStart));
+            yield return StartCoroutine(TrophyPop(i));
+            yield return new WaitForSeconds(betweenStart);
         }
 
         // Pausa dramatica y cae el trofeo nuevo
-        if (start < n) yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSeconds(pauseBeforeLast));
+        if (start < n) yield return new WaitForSeconds(pauseBeforeLast);
         for (int i = start; i < n; i++)
         {
-            yield return global::Santiago.Pausa.PausaGlobal.Esperar(StartCoroutine(TrophyArrive(i)));
-            yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSeconds(betweenStart * 2f));
+            yield return StartCoroutine(TrophyArrive(i));
+            yield return new WaitForSeconds(betweenStart * 2f);
         }
 
         // Espera a que el color termine de invadir la sala
-        yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSeconds(colorRevealSeconds + 0.4f));
+        yield return new WaitForSeconds(colorRevealSeconds + 0.4f);
 
         // Entran los personajes
         StartCoroutine(SlideIn(guide, guideBase, guideStartOffset));
-        yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSeconds(0.25f));
-        yield return global::Santiago.Pausa.PausaGlobal.Esperar(StartCoroutine(SlideIn(player, playerBase, playerStartOffset)));
-        yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSeconds(0.2f));
+        yield return new WaitForSeconds(0.25f);
+        yield return StartCoroutine(SlideIn(player, playerBase, playerStartOffset));
+        yield return new WaitForSeconds(0.2f);
         StartCoroutine(Hop(guide, guideBase));
         if (audioSource != null && finalClip != null) audioSource.PlayOneShot(finalClip);
 
@@ -279,7 +280,7 @@ public class MuseoFinal : MonoBehaviour
         if (bubble != null)
         {
             bubble.SetActive(true);
-            yield return global::Santiago.Pausa.PausaGlobal.Esperar(StartCoroutine(PopBubble()));
+            yield return StartCoroutine(PopBubble());
         }
 
         if (bubbleText != null)
@@ -298,19 +299,24 @@ public class MuseoFinal : MonoBehaviour
                     shown = count;
                     bubbleText.maxVisibleCharacters = shown;
                 }
-                yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
+                yield return null;
             }
             bubbleText.maxVisibleCharacters = 99999;
         }
 
-        yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSeconds(finishDelay));
+        yield return new WaitForSeconds(finishDelay);
+        if (voz != null)
+        {
+            yield return null;
+            while (voz.IsTalking) yield return null;
+            yield return new WaitForSeconds(pauseAfterVoice);
+        }
         onFinished.Invoke();
     }
 
     // Aparicion con rebote de un trofeo que ya estaba en su base
     private IEnumerator TrophyPop(int i)
     {
-        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
         RectTransform tr = trophies[i];
         if (tr == null) yield break;
 
@@ -320,7 +326,7 @@ public class MuseoFinal : MonoBehaviour
             t += Time.deltaTime / Mathf.Max(0.05f, popSeconds);
             tr.anchoredPosition = trophyBase[i];
             tr.localScale = trophyScale[i] * EaseOutBack(Mathf.Clamp01(t));
-            yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
+            yield return null;
         }
 
         tr.localScale = trophyScale[i];
@@ -337,7 +343,6 @@ public class MuseoFinal : MonoBehaviour
     // El trofeo nuevo cae desde arriba con rebote
     private IEnumerator TrophyArrive(int i)
     {
-        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
         RectTransform tr = trophies[i];
         if (tr == null) yield break;
 
@@ -352,7 +357,7 @@ public class MuseoFinal : MonoBehaviour
             float y = Mathf.Lerp(dropHeight, 0f, EaseOutBounce(e));
             tr.anchoredPosition = basePos + new Vector2(0f, y);
             tr.localScale = baseScale * Mathf.Lerp(0.3f, 1f, Mathf.Clamp01(e * 2f));
-            yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
+            yield return null;
         }
 
         tr.anchoredPosition = basePos;
@@ -392,7 +397,6 @@ public class MuseoFinal : MonoBehaviour
 
     private void Update()
     {
-        if (global::Santiago.Pausa.PausaGlobal.Suspendido) return;
         float dt = Time.deltaTime;
         clock += dt;
 
@@ -493,7 +497,6 @@ public class MuseoFinal : MonoBehaviour
     // Golpe de zoom del fondo cuando explota el color
     private IEnumerator Punch()
     {
-        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
         float t = 0f;
         while (t < 1f)
         {
@@ -501,7 +504,7 @@ public class MuseoFinal : MonoBehaviour
             float k = 1f + zoomPunch * Mathf.Sin(Mathf.Clamp01(t) * Mathf.PI);
             if (museoGris != null) museoGris.rectTransform.localScale = grisBaseScale * k;
             if (museoColor != null) museoColor.localScale = colorBaseScale * k;
-            yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
+            yield return null;
         }
         if (museoGris != null) museoGris.rectTransform.localScale = grisBaseScale;
         if (museoColor != null) museoColor.localScale = colorBaseScale;
@@ -509,7 +512,6 @@ public class MuseoFinal : MonoBehaviour
 
     private IEnumerator SlideIn(RectTransform rt, Vector2 basePos, Vector2 offset)
     {
-        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
         if (rt == null) yield break;
         float t = 0f;
         while (t < 1f)
@@ -517,14 +519,13 @@ public class MuseoFinal : MonoBehaviour
             t += Time.deltaTime / Mathf.Max(0.05f, slideSeconds);
             float e = EaseOutBack(Mathf.Clamp01(t));
             rt.anchoredPosition = Vector2.LerpUnclamped(basePos + offset, basePos, e);
-            yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
+            yield return null;
         }
         rt.anchoredPosition = basePos;
     }
 
     private IEnumerator Hop(RectTransform rt, Vector2 basePos)
     {
-        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
         if (rt == null) yield break;
         float t = 0f;
         while (t < 1f)
@@ -533,35 +534,33 @@ public class MuseoFinal : MonoBehaviour
             float k = Mathf.Clamp01(t);
             float h = Mathf.Abs(Mathf.Sin(k * Mathf.PI * 2f)) * hopHeight * (1f - k);
             rt.anchoredPosition = basePos + new Vector2(0f, h);
-            yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
+            yield return null;
         }
         rt.anchoredPosition = basePos;
     }
 
     private IEnumerator PopBubble()
     {
-        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
         Transform bt = bubble.transform;
         float t = 0f;
         while (t < 1f)
         {
             t += Time.deltaTime / 0.35f;
             bt.localScale = bubbleBaseScale * EaseOutBack(Mathf.Clamp01(t));
-            yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
+            yield return null;
         }
         bt.localScale = bubbleBaseScale;
     }
 
     private IEnumerator Flash(float peak)
     {
-        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
         if (flash == null) yield break;
         float t = 0f;
         while (t < 1f)
         {
             t += Time.deltaTime / 0.45f;
             SetAlpha(flash, peak * Mathf.Sin(Mathf.Clamp01(t) * Mathf.PI));
-            yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
+            yield return null;
         }
         SetAlpha(flash, 0f);
     }

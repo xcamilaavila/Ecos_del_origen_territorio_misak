@@ -236,6 +236,7 @@ GameObject:
   - component: {fileID: 21505598}
   - component: {fileID: 21505600}
   - component: {fileID: 21505599}
+  - component: {fileID: 21505601}
   m_Layer: 0
   m_Name: TextoGlobo
   m_TagString: Untagged
@@ -362,6 +363,22 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 21505597}
   m_CullTransparentMesh: 1
+--- !u!114 &21505601
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 21505597}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 940b4e17640a46d4cb84ecee64ead667, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VozPorTexto
+  texto: {fileID: 21505599}
+  voz: {fileID: 1885051867}
+  ordenDeClips: 05000000
+  cortarAlApagar: 1
 --- !u!1 &38504874
 GameObject:
   m_ObjectHideFlags: 0
@@ -772,13 +789,27 @@ MonoBehaviour:
   hopHeight: 45
   bubble: {fileID: 1769393987}
   bubbleText: {fileID: 21505599}
-  finalText: "Como puedes ver, ahora todo este museo est\xE1 iluminado, pues lograste
-    completar toda la experiencia y ahora la esencia Misak en el museo vive. \xA1Felicidades!"
+  finalText: "Mira como todo este museo sea  iluminado, pues lograste completaste
+    toda la experiencia y ahora la esencia Misak vive aqu\xED. \xA1Felicidades!"
   charsPerSecond: 40
   finishDelay: 5
+  voz: {fileID: 0}
+  pauseAfterVoice: 0
   onFinished:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 884696438}
+        m_TargetAssemblyTypeName: ApagonYCambiarEscena, Assembly-CSharp
+        m_MethodName: Iniciar
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   sparkleParent: {fileID: 512299837}
   sparkleSprite: {fileID: 21300000, guid: d8fed1b791e1d2e45824b169a62b56fc, type: 3}
   sparklesIdlePerSecond: 3
@@ -2357,6 +2388,7 @@ GameObject:
   m_Component:
   - component: {fileID: 884696437}
   - component: {fileID: 884696436}
+  - component: {fileID: 884696438}
   m_Layer: 0
   m_Name: FlujoNivel3
   m_TagString: Untagged
@@ -2381,7 +2413,7 @@ MonoBehaviour:
   panelTrofeo: {fileID: 1723916012}
   panelMuseo: {fileID: 242574780}
   fadeSeconds: 0.5
-  nextSceneName: 
+  nextSceneName: CInematica FInal
 --- !u!4 &884696437
 Transform:
   m_ObjectHideFlags: 0
@@ -2397,6 +2429,21 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &884696438
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 884696435}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6ec52f1a7a27a104e935da04f5412607, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ApagonYCambiarEscena
+  nombreEscena: CInematica FInal
+  esperaAntes: 3
+  duracionApagon: 1.2
 --- !u!1 &889008042
 GameObject:
   m_ObjectHideFlags: 0
@@ -2940,6 +2987,7 @@ GameObject:
   - component: {fileID: 940627317}
   - component: {fileID: 940627319}
   - component: {fileID: 940627318}
+  - component: {fileID: 940627320}
   m_Layer: 0
   m_Name: TextoGlobo
   m_TagString: Untagged
@@ -2986,8 +3034,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "Felicidades, pudiste hacer el Pawei, oprime el collar para d\xE1rselo
-    a mam\xE1 Misak"
+  m_text: "Felicidades, lograste hacer el Pawei, toca el collar para d\xE1rselo a
+    mam\xE1 Misak"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -3067,6 +3115,22 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 940627316}
   m_CullTransparentMesh: 1
+--- !u!114 &940627320
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 940627316}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 940b4e17640a46d4cb84ecee64ead667, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VozPorTexto
+  texto: {fileID: 940627318}
+  voz: {fileID: 1885051867}
+  ordenDeClips: 0000000001000000
+  cortarAlApagar: 1
 --- !u!1 &941107949
 GameObject:
   m_ObjectHideFlags: 0
@@ -5507,6 +5571,8 @@ MonoBehaviour:
   - {fileID: 1771788520}
   collarTwinkleSpeed: 3
   finishDelay: 4
+  voz: {fileID: 0}
+  pauseAfterVoice: 0.8
   onDelivered:
     m_PersistentCalls:
       m_Calls:
@@ -5633,15 +5699,17 @@ MonoBehaviour:
   skipButton: {fileID: 959809877}
   lines:
   - "Un \xFAltimo dato curioso antes de terminar esta aventura. \xBFSab\xEDas que
-    tradicionalmente las piezas tejidas con chaquira hacen parte de la vestimenta?"
-  - "Seg\xFAn sus colores e im\xE1genes, son energ\xEDa para las personas que las
-    llevan. Tambi\xE9n sirven como protecci\xF3n, abundancia y sanaci\xF3n."
-  - "Bastante curioso, \xBFno es as\xED? Vamos, sabes que lo es. Ahora ya puedes
-    desbloquear tu \xFAltimo trofeo."
+    tradicionalmente las piezas tejidas con chaquira hacen parte de nuestra vestimenta?"
+  - "Seg\xFAn sus colores y figuras, les dan energ\xEDa a las personas que las llevan.
+    Tambi\xE9n sirven como protecci\xF3n, abundancia y sanaci\xF3n."
+  - "Bastante curioso, \xBFno es as\xED? Vamos, sabes que si. Ahora ya puedes desbloquear
+    tu \xFAltimo trofeo."
   portraits: []
   startDelay: 0.4
   charsPerSecond: 45
   secondsAfterTyping: 2.5
+  voz: {fileID: 1885051867}
+  pauseAfterVoice: 0.7
   talkPulse: 0.03
   talkSpeed: 12
   popOnLine: 0.08
@@ -6248,6 +6316,158 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1805285823}
   m_CullTransparentMesh: 1
+--- !u!1 &1885051865
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1885051866}
+  - component: {fileID: 1885051868}
+  - component: {fileID: 1885051867}
+  m_Layer: 0
+  m_Name: VozGuia
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1885051866
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1885051865}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 260.98898, y: 384.4381, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1885051867
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1885051865}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 32977b1cb824c584f9c6f64153110b22, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VozGuia
+  clips:
+  - {fileID: 8300000, guid: e36448d24d5e091e593ed23bac390885, type: 3}
+  - {fileID: 8300000, guid: 25b9a37542a62e136821b0deee2d941b, type: 3}
+  - {fileID: 8300000, guid: a59ddb15f48821067b17ef2f2ecb36e5, type: 3}
+  - {fileID: 8300000, guid: d79cba1e7f57f0518afcf7419a5e8b75, type: 3}
+  - {fileID: 8300000, guid: 20e27e8e42e59268685c7cc6a90f2ccf, type: 3}
+  - {fileID: 8300000, guid: df3ce5e27edf17eb1b3076aa8a2a4298, type: 3}
+  volume: 1
+  music: {fileID: 0}
+  musicVolumeWhileTalking: 0.3
+--- !u!82 &1885051868
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1885051865}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 1
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &2036094713
 GameObject:
   m_ObjectHideFlags: 0
@@ -6471,6 +6691,7 @@ GameObject:
   - component: {fileID: 2096852158}
   - component: {fileID: 2096852157}
   - component: {fileID: 2096852156}
+  - component: {fileID: 2096852159}
   m_Layer: 0
   m_Name: TextoDato
   m_TagString: Untagged
@@ -6597,6 +6818,22 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: -200, y: -110}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &2096852159
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2096852155}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 940b4e17640a46d4cb84ecee64ead667, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VozPorTexto
+  texto: {fileID: 2096852156}
+  voz: {fileID: 1885051867}
+  ordenDeClips: 020000000300000004000000
+  cortarAlApagar: 1
 --- !u!1 &2140479501
 GameObject:
   m_ObjectHideFlags: 0
@@ -7825,3 +8062,4 @@ SceneRoots:
   - {fileID: 884696437}
   - {fileID: 928399357}
   - {fileID: 2170000002}
+  - {fileID: 1885051866}
