@@ -13,6 +13,10 @@ public class SheepAudioManager : MonoBehaviour
     [SerializeField]
     private AudioSource sheepSource;
 
+    [Tooltip("Canal exclusivo para las voces de la guía.")]
+    [SerializeField]
+    private AudioSource voiceSource;
+
 
     [Header("MUSICA")]
     [SerializeField]
@@ -35,6 +39,24 @@ public class SheepAudioManager : MonoBehaviour
     [SerializeField]
     private AudioClip skipButtonSound;
 
+    [Tooltip("Sonido que se reproduce al aparecer el panel Comienza.")]
+    [SerializeField]
+    private AudioClip startPanelSound;
+
+
+    [Header("VOCES DE LA GUÍA")]
+    [SerializeField]
+    private AudioClip firstInstructionVoice;
+
+    [SerializeField]
+    private AudioClip secondInstructionVoice;
+
+    [SerializeField]
+    private AudioClip victoryDialogueVoice;
+
+    [SerializeField]
+    private AudioClip defeatDialogueVoice;
+
 
     [Header("SONIDOS DE OVEJAS")]
     [SerializeField]
@@ -43,16 +65,26 @@ public class SheepAudioManager : MonoBehaviour
     [SerializeField]
     private AudioClip sheepSound2;
 
-    [Tooltip("Tiempo m�nimo entre sonidos de ovejas")]
+    [Tooltip("Tiempo mínimo entre sonidos de ovejas")]
     [SerializeField]
     private float minimumSheepDelay = 1f;
 
-    [Tooltip("Tiempo m�ximo entre sonidos de ovejas")]
+    [Tooltip("Tiempo máximo entre sonidos de ovejas")]
     [SerializeField]
     private float maximumSheepDelay = 2f;
 
 
     private Coroutine sheepSoundsCoroutine;
+
+
+    private void Awake()
+    {
+        if (voiceSource != null)
+        {
+            voiceSource.playOnAwake = false;
+            voiceSource.loop = false;
+        }
+    }
 
 
     // =====================================================
@@ -110,6 +142,11 @@ public class SheepAudioManager : MonoBehaviour
         PlaySFX(skipButtonSound);
     }
 
+    public void PlayStartPanelSound()
+    {
+        PlaySFX(startPanelSound);
+    }
+
     public float PlayRetry()
     {
         PlaySFX(retryButtonSound);
@@ -124,6 +161,60 @@ public class SheepAudioManager : MonoBehaviour
             return;
 
         sfxSource.PlayOneShot(clip);
+    }
+
+
+    // =====================================================
+    // VOCES DE LA GUÍA
+    // =====================================================
+
+    public bool IsVoicePlaying =>
+        voiceSource != null && voiceSource.isPlaying;
+
+
+    public void PlayFirstInstructionVoice()
+    {
+        PlayVoice(firstInstructionVoice);
+    }
+
+
+    public void PlaySecondInstructionVoice()
+    {
+        PlayVoice(secondInstructionVoice);
+    }
+
+
+    public void PlayVictoryDialogueVoice()
+    {
+        PlayVoice(victoryDialogueVoice);
+    }
+
+
+    public void PlayDefeatDialogueVoice()
+    {
+        PlayVoice(defeatDialogueVoice);
+    }
+
+
+    public void StopVoice()
+    {
+        if (voiceSource == null)
+            return;
+
+        voiceSource.Stop();
+        voiceSource.clip = null;
+    }
+
+
+    private void PlayVoice(AudioClip clip)
+    {
+        StopVoice();
+
+        if (voiceSource == null || clip == null)
+            return;
+
+        voiceSource.clip = clip;
+        voiceSource.Play();
     }
 
 
@@ -176,7 +267,7 @@ public class SheepAudioManager : MonoBehaviour
 
             sheepSource.Play();
 
-            // Esperar a que termine el sonido antes de iniciar la pr�xima pausa.
+            // Esperar a que termine el sonido antes de iniciar la próxima pausa.
             yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSecondsRealtime(selectedClip.length));
         }
     }

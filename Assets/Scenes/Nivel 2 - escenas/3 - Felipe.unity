@@ -6179,28 +6179,28 @@ MonoBehaviour:
   dialogosTutorial:
   - text: Ahora continuemos con el siguiente paso!
     guiaSprite: {fileID: 21300000, guid: 0ef16326851261e4c813071b64794056, type: 3}
-    audioVoz: {fileID: 8300000, guid: 127c0687cdfc6694f9fcb0ee851f88de, type: 3}
+    audioVoz: {fileID: 8300000, guid: 5c4dc599a4dc9bc40ab4160e5ffa55bb, type: 3}
     fondoEscena: {fileID: 0}
     musicaEscena: {fileID: 0}
     mostrarOveja: 0
     spriteOveja: {fileID: 0}
   - text: Con las tijeras, sigue el trazo punteado sobre la lana de la oveja.
     guiaSprite: {fileID: 21300000, guid: 0ef16326851261e4c813071b64794056, type: 3}
-    audioVoz: {fileID: 0}
+    audioVoz: {fileID: 8300000, guid: e76cfc7c10c45f545900402c4da8c938, type: 3}
     fondoEscena: {fileID: 0}
     musicaEscena: {fileID: 0}
     mostrarOveja: 1
     spriteOveja: {fileID: 21300000, guid: c9c4a26e990073f49971688994a5d222, type: 3}
   - text: "Intenta seguir los trazos con precisi\xF3n para completar la tarea."
     guiaSprite: {fileID: 21300000, guid: 0ef16326851261e4c813071b64794056, type: 3}
-    audioVoz: {fileID: 0}
+    audioVoz: {fileID: 8300000, guid: 8d752809b86b355419498ba2b8895d6d, type: 3}
     fondoEscena: {fileID: 0}
     musicaEscena: {fileID: 0}
     mostrarOveja: 1
     spriteOveja: {fileID: 21300000, guid: f60ffa8b95f734440b02d43ac6b0a04d, type: 3}
   - text: "\xA1Adelante! Es tu turno de esquilar a la oveja."
     guiaSprite: {fileID: 21300000, guid: 0ef16326851261e4c813071b64794056, type: 3}
-    audioVoz: {fileID: 8300000, guid: 8b20e8ecd2df2864585341bdae6bdff8, type: 3}
+    audioVoz: {fileID: 8300000, guid: f136d9fb3aabf7443a3dd568ddcde14d, type: 3}
     fondoEscena: {fileID: 0}
     musicaEscena: {fileID: 0}
     mostrarOveja: 0

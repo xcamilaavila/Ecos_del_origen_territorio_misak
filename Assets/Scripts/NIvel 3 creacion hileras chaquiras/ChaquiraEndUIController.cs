@@ -43,7 +43,7 @@ public class ChaquiraEndUIController : MonoBehaviour
 
 
     private const string VictoryDialogue =
-        "¡tapik kor! lograste juntarlas antes que el tiempo acabara";
+        "Â¡tapik kor! lograste juntarlas antes que el tiempo acabara";
 
 
     private const string DefeatDialogue =
@@ -52,12 +52,7 @@ public class ChaquiraEndUIController : MonoBehaviour
 
     public void HideAll()
     {
-        if (dialogueCoroutine != null)
-        {
-            StopCoroutine(dialogueCoroutine);
-
-            dialogueCoroutine = null;
-        }
+        StopCurrentDialogue();
 
 
         if (victoryPanel != null)
@@ -66,6 +61,22 @@ public class ChaquiraEndUIController : MonoBehaviour
 
         if (defeatPanel != null)
             defeatPanel.SetActive(false);
+    }
+
+
+    private void StopCurrentDialogue()
+    {
+        if (dialogueCoroutine != null)
+        {
+            StopCoroutine(dialogueCoroutine);
+
+            dialogueCoroutine = null;
+        }
+
+        if (audioManager != null)
+        {
+            audioManager.StopVoice();
+        }
     }
 
 
@@ -78,12 +89,23 @@ public class ChaquiraEndUIController : MonoBehaviour
         victoryPanel.SetActive(true);
 
 
+        if (audioManager != null)
+        {
+            audioManager.PlayVictoryDialogueVoice();
+        }
+
+
         yield return global::Santiago.Pausa.PausaGlobal.Esperar(StartCoroutine(
             TypeText(
                 victoryDialogueText,
                 VictoryDialogue
             )
         ));
+
+
+        yield return global::Santiago.Pausa.PausaGlobal.Esperar(
+            WaitForVoiceToFinish()
+        );
 
 
         yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSecondsRealtime(
@@ -107,18 +129,32 @@ public class ChaquiraEndUIController : MonoBehaviour
             retryButton.interactable = true;
 
 
-        dialogueCoroutine =
-            StartCoroutine(
-                TypeText(
-                    defeatDialogueText,
-                    DefeatDialogue
-                )
-            );
+        dialogueCoroutine = StartCoroutine(DefeatSequence());
+    }
+
+
+    private IEnumerator DefeatSequence()
+    {
+        while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
+
+        if (audioManager != null)
+        {
+            audioManager.PlayDefeatDialogueVoice();
+        }
+
+        yield return global::Santiago.Pausa.PausaGlobal.Esperar(StartCoroutine(
+            TypeText(
+                defeatDialogueText,
+                DefeatDialogue
+            )
+        ));
     }
 
 
     public void OnRetryPressed()
     {
+        StopCurrentDialogue();
+
         if (retryButton != null)
             retryButton.interactable = false;
 
@@ -188,5 +224,14 @@ public class ChaquiraEndUIController : MonoBehaviour
 
         textComponent.maxVisibleCharacters =
             int.MaxValue;
+    }
+
+
+    private IEnumerator WaitForVoiceToFinish()
+    {
+        while (audioManager != null && audioManager.IsVoicePlaying)
+        {
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
+        }
     }
 }

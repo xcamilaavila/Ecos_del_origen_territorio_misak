@@ -3521,7 +3521,7 @@ MonoBehaviour:
   tomarTijeras: {fileID: 8300000, guid: 60581ee9b4c296acf8f0fed1a146765d, type: 3}
   marca: {fileID: 8300000, guid: b1b162dc6d545c5a2911505e2eb35cce, type: 3}
   comienza: {fileID: 8300000, guid: 8b8ac4511ae0806aa9015fc535018695, type: 3}
-  corte: {fileID: 8300000, guid: 1c30a9085a4eeaf1cb023895f6782fd9, type: 3}
+  corte: {fileID: 8300000, guid: 0d0e361401ee46a68e66637b773eed97, type: 3}
   corteMalo: {fileID: 8300000, guid: eaa71192b240a8fc08caf0b3a39ccf22, type: 3}
   ganar: {fileID: 8300000, guid: e4b524541e105ad429ad7acb9b59f276, type: 3}
   perder: {fileID: 8300000, guid: 25ed6b420fb2a6342ad1a10540200d95, type: 3}
@@ -3833,17 +3833,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ResultadoNivel
   panelGanaste: {fileID: 55609538}
   textoMensajeGanaste: {fileID: 419402408}
-  mensajeGanaste: "\xA1Lo lograste!, conseguiste cosechar todos los yatules antes
-    que amaneciera, \xA1ahora sigamos con la aventura!"
+  mensajeGanaste: "¡Lo lograste! Cosechaste todas las plantas antes de que amaneciera. ¡Ahora sigamos con la aventura!"
   botonContinuar: {fileID: 349439045}
   botonRepetir: {fileID: 895179751}
   escenaSiguiente: N1 - 5 Camila-Santiago
   panelPerdiste: {fileID: 115049767}
   botonReintentar: {fileID: 895179751}
   textoMensajePerdiste: {fileID: 503128056}
-  mensajeTiempo: "Oh no, el d\xEDa ya se hizo, no fuiste lo suficientemente r\xE1pido
-    para cortar los yatules, int\xE9ntalo de nuevo"
-  mensajeIncorrecto: "Cortaste el yatul incorrecto, pero est\xE1 bien, vuelve a intentarlo"
+  mensajeTiempo: "Oh, ya amaneció... la noche terminó antes de que cortaras todas las plantas. Inténtalo de nuevo."
+  mensajeIncorrecto: "Cortaste una planta que no tenía marca. Pero está bien, vuelve a intentarlo."
+  vozGanaste: {fileID: 8300000, guid: a4e40daecee942818f38ed7e980533f9, type: 3}
+  vozTiempo: {fileID: 8300000, guid: 5f483d2cbe4340b5b22c2e3394fbf6ec, type: 3}
+  vozIncorrecto: {fileID: 8300000, guid: e92f3e5d95694570a889b6822e348237, type: 3}
+  volumenVoz: 1
   duracionAparicion: 0.35
   caracteresPorSegundo: 35
 --- !u!1 &874486860
@@ -9237,7 +9239,10 @@ MonoBehaviour:
   textoNombre: {fileID: 0}
   textoDialogo: {fileID: 1833728165}
   caracteresPorSegundo: 40
-  segundosDespuesDeEscribir: 2.5
+  segundosDespuesDeEscribir: 2
+  fuenteVoz: {fileID: 0}
+  volumenVoz: 1
+  permitirToques: 1
 --- !u!1 &2001979660
 GameObject:
   m_ObjectHideFlags: 0

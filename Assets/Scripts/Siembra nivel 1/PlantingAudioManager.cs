@@ -5,6 +5,8 @@ public class PlantingAudioManager : MonoBehaviour
     [Header("AUDIO SOURCES")]
     [SerializeField] private AudioSource musicSource;
     [SerializeField] private AudioSource sfxSource;
+    [Tooltip("Canal exclusivo para la voz del guía. Permite detener el diálogo sin cortar los efectos.")]
+    [SerializeField] private AudioSource voiceSource;
 
 
     [Header("MUSICA")]
@@ -18,6 +20,22 @@ public class PlantingAudioManager : MonoBehaviour
     [SerializeField] private AudioClip defeatSound;
     [SerializeField] private AudioClip vamosButtonSound;
     [SerializeField] private AudioClip retryButtonSound;
+    [Tooltip("Sonido que se reproduce al aparecer el panel Comienza.")]
+    [SerializeField] private AudioClip startPanelSound;
+
+
+    [Header("VOZ DEL GUÍA")]
+    [Tooltip("Victoria: 'Lo lograste... ahora sigue la cosecha'.")]
+    [SerializeField] private AudioClip victoryFirstDialogueVoice;
+
+    [Tooltip("Victoria: 'Vamos, pasemos a la siguiente mecánica'.")]
+    [SerializeField] private AudioClip victorySecondDialogueVoice;
+
+    [Tooltip("Derrota por sembrar una semilla en el lugar incorrecto.")]
+    [SerializeField] private AudioClip wrongSeedDialogueVoice;
+
+    [Tooltip("Derrota porque la luna llegó al final. Puede quedar vacío hasta tener el audio.")]
+    [SerializeField] private AudioClip timeExpiredDialogueVoice;
 
 
     private void Awake()
@@ -32,6 +50,12 @@ public class PlantingAudioManager : MonoBehaviour
         {
             sfxSource.playOnAwake = false;
             sfxSource.loop = false;
+        }
+
+        if (voiceSource != null)
+        {
+            voiceSource.playOnAwake = false;
+            voiceSource.loop = false;
         }
     }
 
@@ -89,12 +113,72 @@ public class PlantingAudioManager : MonoBehaviour
     }
 
 
+    public void PlayStartPanelSound()
+    {
+        PlaySFX(startPanelSound);
+    }
+
+
     public void StopSFX()
     {
         if (sfxSource != null)
         {
             sfxSource.Stop();
         }
+    }
+
+
+    // =====================================================
+    // VOZ DEL GUÍA
+    // =====================================================
+
+    public bool IsVoicePlaying =>
+        voiceSource != null && voiceSource.isPlaying;
+
+
+    public void PlayVictoryFirstDialogueVoice()
+    {
+        PlayVoice(victoryFirstDialogueVoice);
+    }
+
+
+    public void PlayVictorySecondDialogueVoice()
+    {
+        PlayVoice(victorySecondDialogueVoice);
+    }
+
+
+    public void PlayDefeatDialogueVoice(DefeatReason reason)
+    {
+        AudioClip clip = reason == DefeatReason.WrongSeed
+            ? wrongSeedDialogueVoice
+            : timeExpiredDialogueVoice;
+
+        PlayVoice(clip);
+    }
+
+
+    public void StopVoice()
+    {
+        if (voiceSource == null)
+            return;
+
+        voiceSource.Stop();
+        voiceSource.clip = null;
+    }
+
+
+    private void PlayVoice(AudioClip clip)
+    {
+        StopVoice();
+
+        // Los campos de voz son opcionales. Si todavía no existe un clip,
+        // el diálogo escrito continúa normalmente y no se genera ningún error.
+        if (voiceSource == null || clip == null)
+            return;
+
+        voiceSource.clip = clip;
+        voiceSource.Play();
     }
 
 

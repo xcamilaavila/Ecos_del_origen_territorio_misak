@@ -980,19 +980,19 @@ MonoBehaviour:
   - speaker: 1
     text: "Hubo un tiempo en que mi pueblo era m\xE1s reconocido."
     guiaSprite: {fileID: 21300000, guid: 8743d93c4b875344f9fae459987a7f1f, type: 3}
-    audioVoz: {fileID: 8300000, guid: f1f8d6836dbea5940bef563156b492a0, type: 3}
+    audioVoz: {fileID: 8300000, guid: 7a6e98d52f39ea140b78d712e80bcc1a, type: 3}
     fondoEscena: {fileID: 0}
     musicaEscena: {fileID: 0}
   - speaker: 1
     text: "Sus costumbres, sus saberes y su forma de ver el mundo despertaban inter\xE9s... "
     guiaSprite: {fileID: 21300000, guid: 8743d93c4b875344f9fae459987a7f1f, type: 3}
-    audioVoz: {fileID: 0}
+    audioVoz: {fileID: 8300000, guid: 95a1a4823e878ce4bbbc577cc755a7a7, type: 3}
     fondoEscena: {fileID: 0}
     musicaEscena: {fileID: 0}
   - speaker: 1
     text: Pero con el paso del tiempo, muchas de esas cosas comenzaron a ser ignoradas.
     guiaSprite: {fileID: 21300000, guid: 8743d93c4b875344f9fae459987a7f1f, type: 3}
-    audioVoz: {fileID: 0}
+    audioVoz: {fileID: 8300000, guid: a22b650a28b9a4541a58cf9553f24b62, type: 3}
     fondoEscena: {fileID: 0}
     musicaEscena: {fileID: 0}
   - speaker: 0
@@ -1010,32 +1010,32 @@ MonoBehaviour:
   - speaker: 1
     text: "No te preocupes. Pronto sabr\xE1s qui\xE9n soy.\n"
     guiaSprite: {fileID: 21300000, guid: e4332e9e8adcbee4f9e7aaee1cf2317f, type: 3}
-    audioVoz: {fileID: 0}
+    audioVoz: {fileID: 8300000, guid: 6cdb499287c57514abf773858d1f7733, type: 3}
     fondoEscena: {fileID: 0}
     musicaEscena: {fileID: 0}
   - speaker: 1
     text: "Por ahora, observa esta sala con atenci\xF3n.\n"
     guiaSprite: {fileID: 21300000, guid: 37d8d9ea527a4404db966fe401211eb7, type: 3}
-    audioVoz: {fileID: 0}
+    audioVoz: {fileID: 8300000, guid: 135a9efeb3704334dab09f8bef6ef8b5, type: 3}
     fondoEscena: {fileID: 0}
     musicaEscena: {fileID: 0}
   - speaker: 1
     text: "Aqu\xED se encuentran fragmentos de mi pueblo. Puede que ahora los veas
       grises, silenciosos y sin vida... "
     guiaSprite: {fileID: 21300000, guid: e4332e9e8adcbee4f9e7aaee1cf2317f, type: 3}
-    audioVoz: {fileID: 0}
+    audioVoz: {fileID: 8300000, guid: ce0d46d2c1fb23c4890bd33690e9453f, type: 3}
     fondoEscena: {fileID: 0}
     musicaEscena: {fileID: 0}
   - speaker: 1
     text: Pero cada uno guarda una historia.
     guiaSprite: {fileID: 21300000, guid: e4332e9e8adcbee4f9e7aaee1cf2317f, type: 3}
-    audioVoz: {fileID: 0}
+    audioVoz: {fileID: 8300000, guid: fa80a8c9949681c42a017022a3a952d5, type: 3}
     fondoEscena: {fileID: 0}
     musicaEscena: {fileID: 0}
   - speaker: 1
     text: Historias que claman por ser reconocidas, recordadas y no pasadas por alto.
     guiaSprite: {fileID: 21300000, guid: 37d8d9ea527a4404db966fe401211eb7, type: 3}
-    audioVoz: {fileID: 0}
+    audioVoz: {fileID: 8300000, guid: 3d3701c3361533e4f9388ca60c062444, type: 3}
     fondoEscena: {fileID: 0}
     musicaEscena: {fileID: 0}
   - speaker: 0
@@ -1053,7 +1053,7 @@ MonoBehaviour:
   - speaker: 1
     text: Hablo del pueblo Misak.
     guiaSprite: {fileID: 21300000, guid: 37d8d9ea527a4404db966fe401211eb7, type: 3}
-    audioVoz: {fileID: 0}
+    audioVoz: {fileID: 8300000, guid: d0247f35bde586c46a84415f6b479790, type: 3}
     fondoEscena: {fileID: 7961773350661853329, guid: 3e27c3e126548ba49bd3e8d66c1554ca, type: 3}
     musicaEscena: {fileID: 8300000, guid: 39fb90f3c43d06a49a3c877d64195382, type: 3}
   - speaker: 1
@@ -1061,7 +1061,7 @@ MonoBehaviour:
       que forman parte de nuestra identidad y que queremos compartir con quienes
       est\xE9n dispuestos a conocerlos."
     guiaSprite: {fileID: 21300000, guid: 37d8d9ea527a4404db966fe401211eb7, type: 3}
-    audioVoz: {fileID: 0}
+    audioVoz: {fileID: 8300000, guid: c3084720858d6c94b90f592b554d9ece, type: 3}
     fondoEscena: {fileID: 0}
     musicaEscena: {fileID: 0}
   - speaker: 1
@@ -1069,19 +1069,19 @@ MonoBehaviour:
       volviera a cobrar vida... y que nuestra cultura recibiera el reconocimiento
       que merece."
     guiaSprite: {fileID: 21300000, guid: b343c5cc6a427ce4d80949dcc73deedd, type: 3}
-    audioVoz: {fileID: 0}
+    audioVoz: {fileID: 8300000, guid: c3084720858d6c94b90f592b554d9ece, type: 3}
     fondoEscena: {fileID: 0}
     musicaEscena: {fileID: 0}
   - speaker: 1
     text: "Pero para lograrlo necesitar\xE9 de tu ayuda."
     guiaSprite: {fileID: 21300000, guid: e4332e9e8adcbee4f9e7aaee1cf2317f, type: 3}
-    audioVoz: {fileID: 0}
+    audioVoz: {fileID: 8300000, guid: f44637980483b1c4d98a536cd58f2d0b, type: 3}
     fondoEscena: {fileID: 0}
     musicaEscena: {fileID: 0}
   - speaker: 1
     text: "Dime... \xBFestar\xEDas dispuesto a conocer un poco m\xE1s sobre mi pueblo?"
     guiaSprite: {fileID: 21300000, guid: 37d8d9ea527a4404db966fe401211eb7, type: 3}
-    audioVoz: {fileID: 0}
+    audioVoz: {fileID: 8300000, guid: 7438237dee4cc724db657d2fd01954f5, type: 3}
     fondoEscena: {fileID: 0}
     musicaEscena: {fileID: 0}
   - speaker: 0

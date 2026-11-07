@@ -14,6 +14,8 @@ public class DialogueSequence : ScriptableObject
         [TextArea(2, 6)] public string texto;
         [Tooltip("Opcional: imagen del guía para esta línea.")]
         public Sprite retrato;
+        [Tooltip("Opcional: voz del guía para esta línea. Si está vacía, la línea funciona solo con el texto.")]
+        public AudioClip voz;
     }
 
     public List<Linea> lineas = new List<Linea>();

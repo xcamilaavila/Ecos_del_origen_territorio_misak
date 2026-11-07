@@ -5,6 +5,13 @@ using UnityEngine.UI;
 
 public class ChaquiraIntroController : MonoBehaviour
 {
+    private enum GuideVoice
+    {
+        FirstInstruction,
+        SecondInstruction,
+        BlueToWhite
+    }
+
     // =====================================================
     // INTRO INICIAL
     // =====================================================
@@ -105,10 +112,10 @@ public class ChaquiraIntroController : MonoBehaviour
     // TEXTOS
     // =====================================================
 
-    private const string FirstDialogue = "Ahora continuemos con la fase de la construcción de las hileras de las chaquiras";
-    private const string InstructionDialogue = "Debes oprimir el botón constantemente para lograr juntar las hileras de chaquiras, ¡hazlo antes que el tiempo termine!";
-    private const string BlueToWhiteDialogue = "Muy bien, ya juntamos las chaquiras azules, ¡ahora pasemos a juntar las blancas!";
-    private const string FinalDialogue = "¡Lo hiciste super! pudiste juntar todas las chaquiras con su color respectivo, ahora vamos a juntarlo todo";
+    private const string FirstDialogue = "Ahora continuemos con la fase de la construcciÃ³n de las hileras de las chaquiras";
+    private const string InstructionDialogue = "Debes oprimir el botÃ³n constantemente para lograr juntar las hileras de chaquiras, Â¡hazlo antes que el tiempo termine!";
+    private const string BlueToWhiteDialogue = "Muy bien, ya juntamos las chaquiras azules, Â¡ahora pasemos a juntar las blancas!";
+    private const string FinalDialogue = "Â¡Lo hiciste super! pudiste juntar todas las chaquiras con su color respectivo, ahora vamos a juntarlo todo";
 
     private void Awake()
     {
@@ -130,6 +137,12 @@ public class ChaquiraIntroController : MonoBehaviour
     public void HideAll()
     {
         StopFinalPulse();
+
+        if (audioManager != null)
+        {
+            audioManager.StopVoice();
+        }
+
         if (firstIntroGroup != null)
             firstIntroGroup.SetActive(false);
 
@@ -146,7 +159,7 @@ public class ChaquiraIntroController : MonoBehaviour
             finalGroup.SetActive(false);
 
         // Saltar solamente existe durante
-        // los diálogos permitidos.
+        // los diÃ¡logos permitidos.
         if (skipButton != null)
         {
             skipButton.interactable = false;
@@ -167,7 +180,14 @@ public class ChaquiraIntroController : MonoBehaviour
     {
         while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
         HideAll();
-        yield return global::Santiago.Pausa.PausaGlobal.Esperar(StartCoroutine(PlaySkippableDialogue(firstIntroGroup, firstIntroText, FirstDialogue)));
+        yield return global::Santiago.Pausa.PausaGlobal.Esperar(StartCoroutine(
+            PlaySkippableDialogue(
+                firstIntroGroup,
+                firstIntroText,
+                FirstDialogue,
+                GuideVoice.FirstInstruction
+            )
+        ));
     }
 
 
@@ -179,7 +199,14 @@ public class ChaquiraIntroController : MonoBehaviour
     {
         while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
         HideAll();
-        yield return global::Santiago.Pausa.PausaGlobal.Esperar(StartCoroutine(PlaySkippableDialogue(instructionGroup, instructionText, InstructionDialogue)));
+        yield return global::Santiago.Pausa.PausaGlobal.Esperar(StartCoroutine(
+            PlaySkippableDialogue(
+                instructionGroup,
+                instructionText,
+                InstructionDialogue,
+                GuideVoice.SecondInstruction
+            )
+        ));
     }
 
     // =====================================================
@@ -190,14 +217,21 @@ public class ChaquiraIntroController : MonoBehaviour
     {
         while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
         HideAll();
-        yield return global::Santiago.Pausa.PausaGlobal.Esperar(StartCoroutine(PlaySkippableDialogue(blueToWhiteGroup, blueToWhiteText, BlueToWhiteDialogue)));
+        yield return global::Santiago.Pausa.PausaGlobal.Esperar(StartCoroutine(
+            PlaySkippableDialogue(
+                blueToWhiteGroup,
+                blueToWhiteText,
+                BlueToWhiteDialogue,
+                GuideVoice.BlueToWhite
+            )
+        ));
     }
 
     // =====================================================
     // DIALOGO FINAL
     // =====================================================
     //
-    // Este NO tiene botón Saltar,
+    // Este NO tiene botÃ³n Saltar,
     // tal como pediste.
     // =====================================================
 
@@ -210,17 +244,22 @@ public class ChaquiraIntroController : MonoBehaviour
             finalGroup.SetActive(true);
         }
 
-        // Sonido de confirmación justo cuando aparece la pantalla final.
+        // Sonido de confirmaciÃ³n justo cuando aparece la pantalla final.
         if (audioManager != null)
         {
             audioManager.PlayFinalConfirmation();
+            audioManager.PlayFinalDialogueVoice();
         }
 
-        // Empezar respiración de ambas chaquiras.
+        // Empezar respiraciÃ³n de ambas chaquiras.
         StartFinalPulse();
 
         // Texto progresivo
         yield return global::Santiago.Pausa.PausaGlobal.Esperar(StartCoroutine(TypeText(finalText, FinalDialogue)));
+
+        yield return global::Santiago.Pausa.PausaGlobal.Esperar(
+            WaitForVoiceToFinish()
+        );
 
         yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSecondsRealtime(dialogueHoldDuration));
         StopFinalPulse();
@@ -235,7 +274,11 @@ public class ChaquiraIntroController : MonoBehaviour
     // DIALOGO QUE SE PUEDE SALTAR
     // =====================================================
 
-    private IEnumerator PlaySkippableDialogue(GameObject group, TMP_Text textComponent, string dialogue)
+    private IEnumerator PlaySkippableDialogue(
+        GameObject group,
+        TMP_Text textComponent,
+        string dialogue,
+        GuideVoice voice)
     {
         while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;
         skipEnabled = true;
@@ -247,7 +290,7 @@ public class ChaquiraIntroController : MonoBehaviour
             group.SetActive(true);
         }
 
-        // Mostrar botón Saltar
+        // Mostrar botÃ³n Saltar
         if (skipButton != null)
         {
             skipButton.gameObject.SetActive(true);
@@ -258,13 +301,19 @@ public class ChaquiraIntroController : MonoBehaviour
         // ESCRIBIR TEXTO
         // -----------------------------------------
 
+        PlayGuideVoice(voice);
+
         yield return global::Santiago.Pausa.PausaGlobal.Esperar(StartCoroutine(TypeText(textComponent, dialogue)));
+
+        yield return global::Santiago.Pausa.PausaGlobal.Esperar(
+            WaitForVoiceToFinish()
+        );
 
         // -----------------------------------------
         // TEXTO COMPLETO
         // -----------------------------------------
         //
-        // Si ya se solicitó avanzar,
+        // Si ya se solicitÃ³ avanzar,
         // no esperamos los 2.5 segundos.
         // -----------------------------------------
 
@@ -282,7 +331,7 @@ public class ChaquiraIntroController : MonoBehaviour
             group.SetActive(false);
         }
 
-        // Ocultar botón
+        // Ocultar botÃ³n
         if (skipButton != null)
         {
             skipButton.interactable = false;
@@ -312,13 +361,18 @@ public class ChaquiraIntroController : MonoBehaviour
 
         if (isTyping)
         {
-            // Primera pulsación: completar el texto.
+            // Primera pulsaciÃ³n: completar el texto.
             if (!completeTypingRequested)
             {
                 completeTypingRequested = true;
+
+                if (audioManager != null)
+                {
+                    audioManager.StopVoice();
+                }
             }
 
-            // Si se pulsa nuevamente muy rápido, además solicitamos avanzar.
+            // Si se pulsa nuevamente muy rÃ¡pido, ademÃ¡s solicitamos avanzar.
             else
             {
                 advanceRequested = true;
@@ -331,7 +385,12 @@ public class ChaquiraIntroController : MonoBehaviour
         // TEXTO YA COMPLETO
         // -----------------------------------------
 
-        // Segunda pulsación, pasar inmediatamente a lo siguiente
+        // Segunda pulsaciÃ³n, pasar inmediatamente a lo siguiente
+        if (audioManager != null)
+        {
+            audioManager.StopVoice();
+        }
+
         advanceRequested = true;
     }
 
@@ -348,6 +407,37 @@ public class ChaquiraIntroController : MonoBehaviour
         while (elapsed < duration && !advanceRequested)
         {
             elapsed += global::Santiago.Pausa.PausaGlobal.DeltaTime;
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
+        }
+    }
+
+
+    private void PlayGuideVoice(GuideVoice voice)
+    {
+        if (audioManager == null)
+            return;
+
+        switch (voice)
+        {
+            case GuideVoice.FirstInstruction:
+                audioManager.PlayFirstInstructionVoice();
+                break;
+
+            case GuideVoice.SecondInstruction:
+                audioManager.PlaySecondInstructionVoice();
+                break;
+
+            case GuideVoice.BlueToWhite:
+                audioManager.PlayBlueToWhiteDialogueVoice();
+                break;
+        }
+    }
+
+
+    private IEnumerator WaitForVoiceToFinish()
+    {
+        while (audioManager != null && audioManager.IsVoicePlaying)
+        {
             yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
         }
     }
@@ -388,7 +478,7 @@ public class ChaquiraIntroController : MonoBehaviour
 
             textComponent.maxVisibleCharacters = i;
 
-            // En lugar de esperar directamente WaitForSeconds, comprobamos cada frame si el usuario pulsó Saltar.
+            // En lugar de esperar directamente WaitForSeconds, comprobamos cada frame si el usuario pulsÃ³ Saltar.
             float elapsed = 0f;
 
             while (elapsed < secondsPerCharacter)

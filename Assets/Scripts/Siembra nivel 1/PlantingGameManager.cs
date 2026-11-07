@@ -106,7 +106,7 @@ public class PlantingGameManager : MonoBehaviour
         }
 
 
-        // Todavía NO ha comenzado la partida
+        // TodavÃ­a NO ha comenzado la partida
         gameActive = false;
 
         plantedCount = 0;
@@ -185,6 +185,11 @@ public class PlantingGameManager : MonoBehaviour
         if (startPanel != null)
         {
             startPanel.SetActive(true);
+
+            if (audioManager != null)
+            {
+                audioManager.PlayStartPanelSound();
+            }
         }
 
 
@@ -253,7 +258,7 @@ public class PlantingGameManager : MonoBehaviour
         gameActive = true;
 
 
-        // Iniciar música
+        // Iniciar mÃºsica
         if (audioManager != null)
         {
             audioManager.PlayMusic();
@@ -278,7 +283,7 @@ public class PlantingGameManager : MonoBehaviour
             return;
 
 
-        // Sonido de selección
+        // Sonido de selecciÃ³n
         if (audioManager != null)
         {
             audioManager.PlayBagSelectSound();
@@ -320,7 +325,7 @@ public class PlantingGameManager : MonoBehaviour
             return;
 
 
-        // No seleccionó mochila
+        // No seleccionÃ³ mochila
         if (!selectedSeed.HasValue)
         {
             Debug.Log("Primero debes seleccionar una mochila.");
@@ -371,7 +376,7 @@ public class PlantingGameManager : MonoBehaviour
         Debug.Log(plantedCount + "/" + plantingSpots.Length);
 
 
-        // ¿Ya terminó?
+        // Â¿Ya terminÃ³?
         if (plantedCount >= plantingSpots.Length)
         {
             WinGame();
@@ -416,11 +421,11 @@ public class PlantingGameManager : MonoBehaviour
             yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
         }
         
-        // La propia corrutina terminó
+        // La propia corrutina terminÃ³
         moonCoroutine = null;
 
-        // Si seguía jugando,
-        // perdió por tiempo
+        // Si seguÃ­a jugando,
+        // perdiÃ³ por tiempo
         if (gameActive)
         {
             moon.position = endPosition;
@@ -448,11 +453,11 @@ public class PlantingGameManager : MonoBehaviour
         StopMoon();
 
 
-        // Bloquear interacción
+        // Bloquear interacciÃ³n
         LockGame();
 
 
-        // Detener música + sonido victoria
+        // Detener mÃºsica + sonido victoria
         if (audioManager != null)
         {
             audioManager.StopMusic();
@@ -469,7 +474,7 @@ public class PlantingGameManager : MonoBehaviour
 
 
         Debug.Log(
-            "¡Victoria!"
+            "Â¡Victoria!"
         );
     }
 
@@ -488,10 +493,10 @@ public class PlantingGameManager : MonoBehaviour
         // Detener Luna
         StopMoon();
 
-        // Bloquear interacción
+        // Bloquear interacciÃ³n
         LockGame();
 
-        // Detener música + sonido derrota
+        // Detener mÃºsica + sonido derrota
         if (audioManager != null)
         {
             audioManager.StopMusic();
@@ -560,6 +565,13 @@ public class PlantingGameManager : MonoBehaviour
 
     public void RetryRound()
     {
+        // La voz se corta en el mismo instante en que se pulsa Reintentar.
+        // El sonido del botÃ³n conserva la espera que ya tenÃ­a la mecÃ¡nica.
+        if (audioManager != null)
+        {
+            audioManager.StopVoice();
+        }
+
         StartCoroutine(RetryRoundSequence());
     }
 

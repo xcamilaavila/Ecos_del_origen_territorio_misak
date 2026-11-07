@@ -804,7 +804,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &272858444
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1513,6 +1513,7 @@ GameObject:
   - component: {fileID: 509607606}
   - component: {fileID: 509607605}
   - component: {fileID: 509607608}
+  - component: {fileID: 509607609}
   m_Layer: 0
   m_Name: ChaquiraAudioManager
   m_TagString: Untagged
@@ -1628,7 +1629,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 0}
+  m_Resource: {fileID: 8300000, guid: 36492d77f7bfd664b9f39332704549a6, type: 3}
   m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
@@ -1743,14 +1744,119 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ChaquiraAudioManager
   musicSource: {fileID: 509607606}
   sfxSource: {fileID: 509607605}
+  voiceSource: {fileID: 509607609}
   backgroundMusic: {fileID: 8300000, guid: 36492d77f7bfd664b9f39332704549a6, type: 3}
   mashButtonSound: {fileID: 8300000, guid: a4a9fda34e79b014aa315a05e9e0fead, type: 3}
   victorySound: {fileID: 8300000, guid: e4b524541e105ad429ad7acb9b59f276, type: 3}
   defeatSound: {fileID: 8300000, guid: 25ed6b420fb2a6342ad1a10540200d95, type: 3}
   retryButtonSound: {fileID: 8300000, guid: 79b4840718c46a642ad93f93977cdabd, type: 3}
   skipButtonSound: {fileID: 8300000, guid: a4a9fda34e79b014aa315a05e9e0fead, type: 3}
+  startPanelSound: {fileID: 8300000, guid: 8b8ac4511ae0806aa9015fc535018695, type: 3}
   completionSparkleSound: {fileID: 8300000, guid: f66a5a3b3a500c74d9db6d53515af762, type: 3}
   finalConfirmationSound: {fileID: 8300000, guid: 2818a61a552e5a946828a72132236e96, type: 3}
+  firstInstructionVoice: {fileID: 8300000, guid: a480430e03422c041a4d77e05a32be71, type: 3}
+  secondInstructionVoice: {fileID: 8300000, guid: bdcca7bf471d7c04eade240cd2d7980c, type: 3}
+  victoryDialogueVoice: {fileID: 8300000, guid: 076c6476db79b6b4090edcb894970905, type: 3}
+  blueToWhiteDialogueVoice: {fileID: 8300000, guid: 0beaf6e6d50ec28478c5544315303db8, type: 3}
+  finalDialogueVoice: {fileID: 8300000, guid: f5f1c9e0c6975474b99895fec2d1cc4d, type: 3}
+  defeatDialogueVoice: {fileID: 8300000, guid: 5e54c966d73487645b7876e880b16fdb, type: 3}
+--- !u!82 &509607609
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 509607604}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 0
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &528358942
 GameObject:
   m_ObjectHideFlags: 0
@@ -2254,7 +2360,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &628403296
 RectTransform:
   m_ObjectHideFlags: 0
@@ -4980,7 +5086,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1518330783
 RectTransform:
   m_ObjectHideFlags: 0

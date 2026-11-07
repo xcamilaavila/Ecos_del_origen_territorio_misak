@@ -14,6 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DialogueSequence
   lineas:
   - personaje: Guia
-    texto: "\"Para nosotros, la pil <b>(luna)</b> menguante es buena para cosechar.
-      Es el tiempo que nos gu\xEDa la tradici\xF3n.\""
+    texto: "Para nosotros, pɨl, la luna, en menguante es buena para cosechar. Es el tiempo que nos marca la tradición."
     retrato: {fileID: 6960018245207491921, guid: 87941ddf6c19f4444b9d387b0523170e, type: 3}
+    voz: {fileID: 8300000, guid: 136b606c957c41579f09fef3348a725e, type: 3}

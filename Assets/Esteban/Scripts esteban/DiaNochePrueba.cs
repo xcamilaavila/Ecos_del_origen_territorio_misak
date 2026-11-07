@@ -105,6 +105,7 @@ public class DiaNochePrueba : MonoBehaviour
             cartelComienza.SetActive(false);
         }
 
+        tijeras.Habilitar();   // recién ahora se pueden tomar las tijeras
         corteManager.Activar();
         lunaRecorrido.Iniciar();
         Debug.Log("[Nivel] ¡Comienza! La luna empezó su recorrido");

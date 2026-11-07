@@ -14,6 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DialogueSequence
   lineas:
   - personaje: Guia
-    texto: "Toma las tijeras y corta los yatules por las l\xEDneas blancas antes
-      de que la luna termine su camino.\""
+    texto: "Ahora sí, es hora de cosechar. Toma las tijeras y pasa tu dedo por las marcas blancas para cortar las plantas señaladas. Ten cuidado de no cortar las que no tienen marca."
     retrato: {fileID: 21300000, guid: 1b1f220a4f78742469fdb911fb6b941a, type: 3}
+    voz: {fileID: 8300000, guid: f4921cefd84f4fd3887e88047c8934ea, type: 3}

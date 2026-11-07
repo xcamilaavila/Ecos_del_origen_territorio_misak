@@ -4208,6 +4208,7 @@ GameObject:
   - component: {fileID: 1734571031}
   - component: {fileID: 1734571030}
   - component: {fileID: 1734571032}
+  - component: {fileID: 1734571033}
   - component: {fileID: 1734571029}
   m_Layer: 5
   m_Name: SheepAudioManager
@@ -4250,12 +4251,18 @@ MonoBehaviour:
   musicSource: {fileID: 1734571031}
   sfxSource: {fileID: 1734571030}
   sheepSource: {fileID: 1734571032}
+  voiceSource: {fileID: 1734571033}
   backgroundMusic: {fileID: 8300000, guid: bde767409d97b034080a4816370b8f96, type: 3}
   victorySound: {fileID: 8300000, guid: e4b524541e105ad429ad7acb9b59f276, type: 3}
   defeatSound: {fileID: 8300000, guid: 25ed6b420fb2a6342ad1a10540200d95, type: 3}
   retryButtonSound: {fileID: 8300000, guid: 79b4840718c46a642ad93f93977cdabd, type: 3}
   bagStoreSound: {fileID: 8300000, guid: 9a0775364cd59f74c94d711265f030be, type: 3}
   skipButtonSound: {fileID: 8300000, guid: a4a9fda34e79b014aa315a05e9e0fead, type: 3}
+  startPanelSound: {fileID: 8300000, guid: 8b8ac4511ae0806aa9015fc535018695, type: 3}
+  firstInstructionVoice: {fileID: 8300000, guid: ed67d3ef22de05e42864c929e262244d, type: 3}
+  secondInstructionVoice: {fileID: 8300000, guid: 73fb654253a0d7a4abdad5b2e5d5d8d6, type: 3}
+  victoryDialogueVoice: {fileID: 8300000, guid: ded02b86023437f48a6c1181a5171718, type: 3}
+  defeatDialogueVoice: {fileID: 8300000, guid: cea7b335c9da18241b04a696561d96bc, type: 3}
   sheepSound1: {fileID: 8300000, guid: 52430ac212ebe9840ba183758d3431b0, type: 3}
   sheepSound2: {fileID: 8300000, guid: 2733657a507f53547a3f3b18e1784f1b, type: 3}
   minimumSheepDelay: 1
@@ -4368,7 +4375,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 0}
+  m_Resource: {fileID: 8300000, guid: bde767409d97b034080a4816370b8f96, type: 3}
   m_PlayOnAwake: 0
   m_Volume: 0.5
   m_Pitch: 1
@@ -4455,6 +4462,103 @@ AudioSource:
     m_PostInfinity: 2
     m_RotationOrder: 4
 --- !u!82 &1734571032
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1734571027}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 0
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+--- !u!82 &1734571033
 AudioSource:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
