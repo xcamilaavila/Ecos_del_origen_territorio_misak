@@ -1324,7 +1324,7 @@ MonoBehaviour:
   nombreEscenaSiguiente: 2-Alejandro
   panelesQueEsperanClic: 01000000
   audiosPaneles:
-  - {fileID: 0}
+  - {fileID: 8300000, guid: 8a33659d9bd08ce249ff5a69177250a3, type: 3}
   - {fileID: 0}
   - {fileID: 8300000, guid: b4df1def734cb054c91878aac8f701ac, type: 3}
   - {fileID: 8300000, guid: 3aaee5987dd817a40bfd26fde68b1efe, type: 3}

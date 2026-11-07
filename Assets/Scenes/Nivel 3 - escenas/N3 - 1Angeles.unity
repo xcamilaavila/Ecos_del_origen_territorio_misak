@@ -2073,7 +2073,7 @@ MonoBehaviour:
   nombreEscenaSiguiente: N3 - 2Santiago
   panelesQueEsperanClic: 0100000004000000
   audiosPaneles:
-  - {fileID: 0}
+  - {fileID: 8300000, guid: a4425e741c0f91daea0825c487d865fd, type: 3}
   - {fileID: 0}
   - {fileID: 8300000, guid: d9ec6257273df6a4093aadbc1c47a18d, type: 3}
   - {fileID: 8300000, guid: 11fd14908a9b8da418f58e9bf8625be9, type: 3}
