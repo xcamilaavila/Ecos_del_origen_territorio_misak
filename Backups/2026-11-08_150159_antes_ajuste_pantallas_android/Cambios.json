@@ -1,0 +1,200 @@
+[
+  {
+    "path": "Assets/Scenes/SampleScene.unity",
+    "changes": [
+      "CanvasScaler 2170000001"
+    ]
+  },
+  {
+    "path": "Assets/Scenes/Nivel 1 - escenas/Escena iniciall.unity",
+    "changes": [
+      "CanvasScaler 2170000001",
+      "Video FitOutside sin deformar",
+      "Negro durante preparacion del video"
+    ]
+  },
+  {
+    "path": "Assets/Scenes/Nivel 1 - escenas/N1 - 1Juanfe.unity",
+    "changes": [
+      "CanvasScaler 97343036",
+      "CanvasScaler 1198255742",
+      "CanvasScaler 2170000001",
+      "FondoPantallaCompleta Menu/INICIO/Panel",
+      "FondoPantallaCompleta PanelCinematica/Canvas/Fondo",
+      "PanelCinematica inactivo hasta Empezar"
+    ]
+  },
+  {
+    "path": "Assets/Scenes/Nivel 1 - escenas/N1 - 2Angeles.unity",
+    "changes": [
+      "CanvasScaler 152623127",
+      "CanvasScaler 2170000001",
+      "FondoPantallaCompleta Canvas/panel10",
+      "FondoPantallaCompleta Canvas/'panel1 '",
+      "FondoPantallaCompleta Canvas/panel5",
+      "FondoPantallaCompleta Canvas/panel8",
+      "FondoPantallaCompleta Canvas/panel7",
+      "FondoPantallaCompleta Canvas/panel6",
+      "FondoPantallaCompleta Canvas/Panel4",
+      "FondoPantallaCompleta Canvas/panel9",
+      "FondoPantallaCompleta Canvas/Panel3",
+      "FondoPantallaCompleta Canvas/Panel2"
+    ]
+  },
+  {
+    "path": "Assets/Scenes/Nivel 1 - escenas/N1 - 3Alejo.unity",
+    "changes": [
+      "CanvasScaler 1913888430",
+      "CanvasScaler 2170000001",
+      "FondoPantallaCompleta CanvasGeneral/PanelFondo"
+    ]
+  },
+  {
+    "path": "Assets/Scenes/Nivel 1 - escenas/N1 - 4Esteban.unity",
+    "changes": [
+      "CanvasScaler 2100215691",
+      "CanvasScaler 2170000001",
+      "FondoPantallaCompleta CanvasGeneral/Panelnoche",
+      "FondoPantallaCompleta CanvasGeneral/Paneldia"
+    ]
+  },
+  {
+    "path": "Assets/Scenes/Nivel 1 - escenas/N1 - 5 Camila-Santiago.unity",
+    "changes": [
+      "CanvasScaler 1373159799",
+      "CanvasScaler 2170000001",
+      "FondoPantallaCompleta CanvasRemedios/Fondo",
+      "FondoPantallaCompleta CanvasRemedios/Momento8Trofeo/Fondo",
+      "FondoPantallaCompleta CanvasRemedios/Momento 5 batirCalendula"
+    ]
+  },
+  {
+    "path": "Assets/Scenes/Nivel 1 - escenas/N1- 6Juanfe (desbloqueo trofeo).unity",
+    "changes": [
+      "CanvasScaler 641280212",
+      "CanvasScaler 2170000001",
+      "FondoPantallaCompleta Canvas/Fondo"
+    ]
+  },
+  {
+    "path": "Assets/Scenes/Nivel 2 - escenas/1-Angeles.unity",
+    "changes": [
+      "CanvasScaler 682370522",
+      "CanvasScaler 2170000001",
+      "FondoPantallaCompleta Canvas/intro 4",
+      "FondoPantallaCompleta Canvas/intro 5",
+      "FondoPantallaCompleta Canvas/intro 1",
+      "FondoPantallaCompleta Canvas/Museo",
+      "FondoPantallaCompleta Canvas/intro 2",
+      "FondoPantallaCompleta Canvas/Mapa"
+    ]
+  },
+  {
+    "path": "Assets/Scenes/Nivel 2 - escenas/2-Alejandro.unity",
+    "changes": [
+      "CanvasScaler 883473976",
+      "CanvasScaler 2170000001",
+      "FondoPantallaCompleta CanvasGeneral/PanelFondo"
+    ]
+  },
+  {
+    "path": "Assets/Scenes/Nivel 2 - escenas/3 - Felipe.unity",
+    "changes": [
+      "CanvasScaler 1334201211",
+      "CanvasScaler 2170000001",
+      "FondoPantallaCompleta Canvas/Panel",
+      "FondoPantallaCompleta Canvas/PanelTutorial/Fondo",
+      "Encuadre World Space adaptable sin mover Canvas ni oveja"
+    ]
+  },
+  {
+    "path": "Assets/Scenes/Nivel 2 - escenas/4- Santiago.unity",
+    "changes": [
+      "CanvasScaler 1077329961",
+      "CanvasScaler 2170000001",
+      "FondoPantallaCompleta CanvasRemedios/Fondo"
+    ]
+  },
+  {
+    "path": "Assets/Scenes/Nivel 2 - escenas/5- Camila.unity",
+    "changes": [
+      "CanvasScaler 1259267232",
+      "CanvasScaler 2170000001",
+      "FondoPantallaCompleta Canvas/EscenaMochila",
+      "FondoPantallaCompleta Canvas/PanelFinal",
+      "FondoPantallaCompleta Canvas/Mecanica/Fondo",
+      "FondoPantallaCompleta Canvas/PanelTrofeo/PanelTrofeo (1)"
+    ]
+  },
+  {
+    "path": "Assets/Scenes/Nivel 3 - escenas/N3 - 1Angeles.unity",
+    "changes": [
+      "CanvasScaler 699372985",
+      "CanvasScaler 2170000001",
+      "FondoPantallaCompleta Canvas/'Intro 1 '",
+      "FondoPantallaCompleta Canvas/Intro 4",
+      "FondoPantallaCompleta Canvas/Museo",
+      "FondoPantallaCompleta Canvas/Intro correcto",
+      "FondoPantallaCompleta Canvas/Intro 3",
+      "FondoPantallaCompleta Canvas/Mapa",
+      "FondoPantallaCompleta Canvas/Intro 2",
+      "FondoPantallaCompleta Canvas/Intro incorrecto"
+    ]
+  },
+  {
+    "path": "Assets/Scenes/Nivel 3 - escenas/N3 - 2Santiago.unity",
+    "changes": [
+      "CanvasScaler 2000000001",
+      "CanvasScaler 2070000001",
+      "FondoPantallaCompleta CanvasEnsartadoRitmico/Fondo"
+    ]
+  },
+  {
+    "path": "Assets/Scenes/Nivel 3 - escenas/N3 - 3Alejandro.unity",
+    "changes": [
+      "CanvasScaler 475207165",
+      "CanvasScaler 2170000001",
+      "FondoPantallaCompleta CanvasGeneral/PanelFondo"
+    ]
+  },
+  {
+    "path": "Assets/Scenes/Nivel 3 - escenas/N3 - 4Juanfe.unity",
+    "changes": [
+      "CanvasScaler 449620425",
+      "CanvasScaler 2170000001",
+      "FondoPantallaCompleta Canvas/Fondo"
+    ]
+  },
+  {
+    "path": "Assets/Scenes/Nivel 3 - escenas/N3 - 5Camila.unity",
+    "changes": [
+      "CanvasScaler 284335",
+      "CanvasScaler 2170000001",
+      "FondoPantallaCompleta Canvas/PanelDatoCurioso/FondoDato",
+      "FondoPantallaCompleta Canvas/EscenaPawei/Fondo",
+      "FondoPantallaCompleta Canvas/PanelTrofeo/PanelTrofeo (1)"
+    ]
+  },
+  {
+    "path": "Assets/Scenes/CInematica FInal/CInematica FInal.unity",
+    "changes": [
+      "CanvasScaler 424676331",
+      "CanvasScaler 2170000001",
+      "FondoPantallaCompleta Canvas/Panel/RawImage",
+      "Negro durante preparacion del video"
+    ]
+  },
+  {
+    "path": "Assets/Scenes/Puntuacion.unity",
+    "changes": [
+      "CanvasScaler 1033778318",
+      "FondoPantallaCompleta CanvasCierre/Fondo"
+    ]
+  },
+  {
+    "path": "ProjectSettings/EditorBuildSettings.asset",
+    "changes": [
+      "SampleScene excluida; arranque por Escena iniciall"
+    ]
+  }
+]

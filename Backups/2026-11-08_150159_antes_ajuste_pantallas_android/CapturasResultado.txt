@@ -1,0 +1,1 @@
+OK: 17 escenas x 2 formatos; render de comprobacion sin guardar escenas.

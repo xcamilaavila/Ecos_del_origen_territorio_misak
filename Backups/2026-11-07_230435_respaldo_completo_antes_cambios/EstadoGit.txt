@@ -1,0 +1,17 @@
+Commit HEAD: 438bb97b41c791fb45645de586e2acfc88c7033e
+
+Archivos locales al iniciar (incluidos en el ZIP):
+M "Assets/Scenes/Nivel 3 - escenas/N3 - 2Santiago.unity"
+ M "Assets/TextMesh Pro/Examples & Extras/Resources/Fonts & Materials/LiberationSans SDF - Metalic Green.mat"
+ M Ecos_del_origen_territorio_misak.slnx
+ M ProjectSettings/EditorBuildSettings.asset
+?? Assets/Santiago/Scripts/VolumenExperiencia.cs
+?? Assets/Santiago/Scripts/VolumenExperiencia.cs.meta
+?? Assets/Santiago/Scripts/VolumenPausaSlider.cs
+?? Assets/Santiago/Scripts/VolumenPausaSlider.cs.meta
+?? Assets/Sprites/Objetos/Fondo1.png
+?? Assets/Sprites/Objetos/Fondo1.png.meta
+?? "Assets/Sprites/Objetos/Panel de volumen floral en tonos cálidos.png"
+?? "Assets/Sprites/Objetos/Panel de volumen floral en tonos cálidos.png.meta"
+?? "Assets/Sprites/Objetos/Panel de volumen floral textil.png"
+?? "Assets/Sprites/Objetos/Panel de volumen floral textil.png.meta"

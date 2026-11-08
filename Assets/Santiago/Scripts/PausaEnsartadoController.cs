@@ -18,7 +18,9 @@ namespace Santiago.Ensartado
         [Tooltip("Opcional. Se conserva la referencia del prototipo; los demás Canvas se bloquean automáticamente.")]
         [SerializeField] private CanvasGroup interaccionJuego;
         [SerializeField] private GameObject panelPausa;
-        [SerializeField] private Button botonPausa, botonReanudar, botonMenuPrincipal;
+        [SerializeField] private Button botonPausa, botonReanudar;
+        [Tooltip("Opcional. En el video inicial se deja vacío para ofrecer únicamente Reanudar.")]
+        [SerializeField] private Button botonMenuPrincipal;
         [Header("Destino de Volver al menú principal")]
         [Tooltip("Nombre o ruta de una escena incluida y habilitada en Build Settings.")]
         [SerializeField] private string escenaMenuPrincipal = "N1 - 1Juanfe";
@@ -49,16 +51,16 @@ namespace Santiago.Ensartado
         private void Start()
         {
             if (panelPausa == null ||
-                botonPausa == null || botonReanudar == null || botonMenuPrincipal == null)
+                botonPausa == null || botonReanudar == null)
             {
-                Debug.LogError("Pausa: asigna el panel y los tres botones.", this);
+                Debug.LogError("Pausa: asigna el panel y los botones de pausa y reanudar.", this);
                 enabled = false;
                 return;
             }
             panelPausa.SetActive(false);
             botonPausa.onClick.AddListener(Pausar);
             botonReanudar.onClick.AddListener(Reanudar);
-            botonMenuPrincipal.onClick.AddListener(VolverAlMenuPrincipal);
+            if (botonMenuPrincipal != null) botonMenuPrincipal.onClick.AddListener(VolverAlMenuPrincipal);
             configurado = true;
         }
 
@@ -186,7 +188,7 @@ namespace Santiago.Ensartado
 
         public void VolverAlMenuPrincipal()
         {
-            if (!configurado || !poseePausa) return;
+            if (!configurado || !poseePausa || botonMenuPrincipal == null) return;
             string destino = escenaMenuPrincipal == null ? "" : escenaMenuPrincipal.Trim();
             if (string.IsNullOrEmpty(destino) || !Application.CanStreamedLevelBeLoaded(destino))
             {

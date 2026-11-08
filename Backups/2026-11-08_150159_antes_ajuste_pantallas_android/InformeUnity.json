@@ -1,0 +1,866 @@
+{
+    "unity": "6000.5.10f1",
+    "checks": 2715,
+    "cases": [
+        {
+            "scene": "Assets/Scenes/Nivel 1 - escenas/Escena iniciall.unity",
+            "width": 1920,
+            "height": 1080,
+            "backgrounds": 0,
+            "canvases": 1,
+            "error": "",
+            "outsideButtons": []
+        },
+        {
+            "scene": "Assets/Scenes/Nivel 1 - escenas/Escena iniciall.unity",
+            "width": 1280,
+            "height": 720,
+            "backgrounds": 0,
+            "canvases": 1,
+            "error": "",
+            "outsideButtons": []
+        },
+        {
+            "scene": "Assets/Scenes/Nivel 1 - escenas/Escena iniciall.unity",
+            "width": 2400,
+            "height": 1080,
+            "backgrounds": 0,
+            "canvases": 1,
+            "error": "",
+            "outsideButtons": []
+        },
+        {
+            "scene": "Assets/Scenes/Nivel 1 - escenas/Escena iniciall.unity",
+            "width": 2340,
+            "height": 1080,
+            "backgrounds": 0,
+            "canvases": 1,
+            "error": "",
+            "outsideButtons": []
+        },
+        {
+            "scene": "Assets/Scenes/Nivel 1 - escenas/Escena iniciall.unity",
+            "width": 1600,
+            "height": 1200,
+            "backgrounds": 0,
+            "canvases": 1,
+            "error": "",
+            "outsideButtons": []
+        },
+        {
+            "scene": "Assets/Scenes/Nivel 1 - escenas/N1 - 1Juanfe.unity",
+            "width": 1920,
+            "height": 1080,
+            "backgrounds": 2,
+            "canvases": 3,
+            "error": "",
+            "outsideButtons": []
+        },
+        {
+            "scene": "Assets/Scenes/Nivel 1 - escenas/N1 - 1Juanfe.unity",
+            "width": 1280,
+            "height": 720,
+            "backgrounds": 2,
+            "canvases": 3,
+            "error": "",
+            "outsideButtons": []
+        },
+        {
+            "scene": "Assets/Scenes/Nivel 1 - escenas/N1 - 1Juanfe.unity",
+            "width": 2400,
+            "height": 1080,
+            "backgrounds": 2,
+            "canvases": 3,
+            "error": "",
+            "outsideButtons": []
+        },
+        {
+            "scene": "Assets/Scenes/Nivel 1 - escenas/N1 - 1Juanfe.unity",
+            "width": 2340,
+            "height": 1080,
+            "backgrounds": 2,
+            "canvases": 3,
+            "error": "",
+            "outsideButtons": []
+        },
+        {
+            "scene": "Assets/Scenes/Nivel 1 - escenas/N1 - 1Juanfe.unity",
+            "width": 1600,
+            "height": 1200,
+            "backgrounds": 2,
+            "canvases": 3,
+            "error": "",
+            "outsideButtons": []
+        },
+        {
+            "scene": "Assets/Scenes/Nivel 1 - escenas/N1 - 2Angeles.unity",
+            "width": 1920,
+            "height": 1080,
+            "backgrounds": 10,
+            "canvases": 2,
+            "error": "",
+            "outsideButtons": []
+        },
+        {
+            "scene": "Assets/Scenes/Nivel 1 - escenas/N1 - 2Angeles.unity",
+            "width": 1280,
+            "height": 720,
+            "backgrounds": 10,
+            "canvases": 2,
+            "error": "",
+            "outsideButtons": []
+        },
+        {
+            "scene": "Assets/Scenes/Nivel 1 - escenas/N1 - 2Angeles.unity",
+            "width": 2400,
+            "height": 1080,
+            "backgrounds": 10,
+            "canvases": 2,
+            "error": "",
+            "outsideButtons": []
+        },
+        {
+            "scene": "Assets/Scenes/Nivel 1 - escenas/N1 - 2Angeles.unity",
+            "width": 2340,
+            "height": 1080,
+            "backgrounds": 10,
+            "canvases": 2,
+            "error": "",
+            "outsideButtons": []
+        },
+        {
+            "scene": "Assets/Scenes/Nivel 1 - escenas/N1 - 2Angeles.unity",
+            "width": 1600,
+            "height": 1200,
+            "backgrounds": 10,
+            "canvases": 2,
+            "error": "",
+            "outsideButtons": []
+        },
+        {
+            "scene": "Assets/Scenes/Nivel 1 - escenas/N1 - 3Alejo.unity",
+            "width": 1920,
+            "height": 1080,
+            "backgrounds": 1,
+            "canvases": 2,
+            "error": "",
+            "outsideButtons": []
+        },
+        {
+            "scene": "Assets/Scenes/Nivel 1 - escenas/N1 - 3Alejo.unity",
+            "width": 1280,
+            "height": 720,
+            "backgrounds": 1,
+            "canvases": 2,
+            "error": "",
+            "outsideButtons": []
+        },
+        {
+            "scene": "Assets/Scenes/Nivel 1 - escenas/N1 - 3Alejo.unity",
+            "width": 2400,
+            "height": 1080,
+            "backgrounds": 1,
+            "canvases": 2,
+            "error": "",
+            "outsideButtons": []
+        },
+        {
+            "scene": "Assets/Scenes/Nivel 1 - escenas/N1 - 3Alejo.unity",
+            "width": 2340,
+            "height": 1080,
+            "backgrounds": 1,
+            "canvases": 2,
+            "error": "",
+            "outsideButtons": []
+        },
+        {
+            "scene": "Assets/Scenes/Nivel 1 - escenas/N1 - 3Alejo.unity",
+            "width": 1600,
+            "height": 1200,
+            "backgrounds": 1,
+            "canvases": 2,
+            "error": "",
+            "outsideButtons": []
+        },
+        {
+            "scene": "Assets/Scenes/Nivel 1 - escenas/N1 - 4Esteban.unity",
+            "width": 1920,
+            "height": 1080,
+            "backgrounds": 2,
+            "canvases": 2,
+            "error": "",
+            "outsideButtons": []
+        },
+        {
+            "scene": "Assets/Scenes/Nivel 1 - escenas/N1 - 4Esteban.unity",
+            "width": 1280,
+            "height": 720,
+            "backgrounds": 2,
+            "canvases": 2,
+            "error": "",
+            "outsideButtons": []
+        },
+        {
+            "scene": "Assets/Scenes/Nivel 1 - escenas/N1 - 4Esteban.unity",
+            "width": 2400,
+            "height": 1080,
+            "backgrounds": 2,
+            "canvases": 2,
+            "error": "",
+            "outsideButtons": []
+        },
+        {
+            "scene": "Assets/Scenes/Nivel 1 - escenas/N1 - 4Esteban.unity",
+            "width": 2340,
+            "height": 1080,
+            "backgrounds": 2,
+            "canvases": 2,
+            "error": "",
+            "outsideButtons": []
+        },
+        {
+            "scene": "Assets/Scenes/Nivel 1 - escenas/N1 - 4Esteban.unity",
+            "width": 1600,
+            "height": 1200,
+            "backgrounds": 2,
+            "canvases": 2,
+            "error": "",
+            "outsideButtons": []
+        },
+        {
+            "scene": "Assets/Scenes/Nivel 1 - escenas/N1 - 5 Camila-Santiago.unity",
+            "width": 1920,
+            "height": 1080,
+            "backgrounds": 3,
+            "canvases": 2,
+            "error": "",
+            "outsideButtons": []
+        },
+        {
+            "scene": "Assets/Scenes/Nivel 1 - escenas/N1 - 5 Camila-Santiago.unity",
+            "width": 1280,
+            "height": 720,
+            "backgrounds": 3,
+            "canvases": 2,
+            "error": "",
+            "outsideButtons": []
+        },
+        {
+            "scene": "Assets/Scenes/Nivel 1 - escenas/N1 - 5 Camila-Santiago.unity",
+            "width": 2400,
+            "height": 1080,
+            "backgrounds": 3,
+            "canvases": 2,
+            "error": "",
+            "outsideButtons": []
+        },
+        {
+            "scene": "Assets/Scenes/Nivel 1 - escenas/N1 - 5 Camila-Santiago.unity",
+            "width": 2340,
+            "height": 1080,
+            "backgrounds": 3,
+            "canvases": 2,
+            "error": "",
+            "outsideButtons": []
+        },
+        {
+            "scene": "Assets/Scenes/Nivel 1 - escenas/N1 - 5 Camila-Santiago.unity",
+            "width": 1600,
+            "height": 1200,
+            "backgrounds": 3,
+            "canvases": 2,
+            "error": "",
+            "outsideButtons": []
+        },
+        {
+            "scene": "Assets/Scenes/Nivel 1 - escenas/N1- 6Juanfe (desbloqueo trofeo).unity",
+            "width": 1920,
+            "height": 1080,
+            "backgrounds": 1,
+            "canvases": 2,
+            "error": "",
+            "outsideButtons": []
+        },
+        {
+            "scene": "Assets/Scenes/Nivel 1 - escenas/N1- 6Juanfe (desbloqueo trofeo).unity",
+            "width": 1280,
+            "height": 720,
+            "backgrounds": 1,
+            "canvases": 2,
+            "error": "",
+            "outsideButtons": []
+        },
+        {
+            "scene": "Assets/Scenes/Nivel 1 - escenas/N1- 6Juanfe (desbloqueo trofeo).unity",
+            "width": 2400,
+            "height": 1080,
+            "backgrounds": 1,
+            "canvases": 2,
+            "error": "",
+            "outsideButtons": []
+        },
+        {
+            "scene": "Assets/Scenes/Nivel 1 - escenas/N1- 6Juanfe (desbloqueo trofeo).unity",
+            "width": 2340,
+            "height": 1080,
+            "backgrounds": 1,
+            "canvases": 2,
+            "error": "",
+            "outsideButtons": []
+        },
+        {
+            "scene": "Assets/Scenes/Nivel 1 - escenas/N1- 6Juanfe (desbloqueo trofeo).unity",
+            "width": 1600,
+            "height": 1200,
+            "backgrounds": 1,
+            "canvases": 2,
+            "error": "",
+            "outsideButtons": []
+        },
+        {
+            "scene": "Assets/Scenes/Nivel 2 - escenas/1-Angeles.unity",
+            "width": 1920,
+            "height": 1080,
+            "backgrounds": 6,
+            "canvases": 2,
+            "error": "",
+            "outsideButtons": []
+        },
+        {
+            "scene": "Assets/Scenes/Nivel 2 - escenas/1-Angeles.unity",
+            "width": 1280,
+            "height": 720,
+            "backgrounds": 6,
+            "canvases": 2,
+            "error": "",
+            "outsideButtons": []
+        },
+        {
+            "scene": "Assets/Scenes/Nivel 2 - escenas/1-Angeles.unity",
+            "width": 2400,
+            "height": 1080,
+            "backgrounds": 6,
+            "canvases": 2,
+            "error": "",
+            "outsideButtons": []
+        },
+        {
+            "scene": "Assets/Scenes/Nivel 2 - escenas/1-Angeles.unity",
+            "width": 2340,
+            "height": 1080,
+            "backgrounds": 6,
+            "canvases": 2,
+            "error": "",
+            "outsideButtons": []
+        },
+        {
+            "scene": "Assets/Scenes/Nivel 2 - escenas/1-Angeles.unity",
+            "width": 1600,
+            "height": 1200,
+            "backgrounds": 6,
+            "canvases": 2,
+            "error": "",
+            "outsideButtons": []
+        },
+        {
+            "scene": "Assets/Scenes/Nivel 2 - escenas/2-Alejandro.unity",
+            "width": 1920,
+            "height": 1080,
+            "backgrounds": 1,
+            "canvases": 2,
+            "error": "",
+            "outsideButtons": []
+        },
+        {
+            "scene": "Assets/Scenes/Nivel 2 - escenas/2-Alejandro.unity",
+            "width": 1280,
+            "height": 720,
+            "backgrounds": 1,
+            "canvases": 2,
+            "error": "",
+            "outsideButtons": []
+        },
+        {
+            "scene": "Assets/Scenes/Nivel 2 - escenas/2-Alejandro.unity",
+            "width": 2400,
+            "height": 1080,
+            "backgrounds": 1,
+            "canvases": 2,
+            "error": "",
+            "outsideButtons": []
+        },
+        {
+            "scene": "Assets/Scenes/Nivel 2 - escenas/2-Alejandro.unity",
+            "width": 2340,
+            "height": 1080,
+            "backgrounds": 1,
+            "canvases": 2,
+            "error": "",
+            "outsideButtons": []
+        },
+        {
+            "scene": "Assets/Scenes/Nivel 2 - escenas/2-Alejandro.unity",
+            "width": 1600,
+            "height": 1200,
+            "backgrounds": 1,
+            "canvases": 2,
+            "error": "",
+            "outsideButtons": []
+        },
+        {
+            "scene": "Assets/Scenes/Nivel 2 - escenas/3 - Felipe.unity",
+            "width": 1920,
+            "height": 1080,
+            "backgrounds": 2,
+            "canvases": 2,
+            "error": "",
+            "outsideButtons": []
+        },
+        {
+            "scene": "Assets/Scenes/Nivel 2 - escenas/3 - Felipe.unity",
+            "width": 1280,
+            "height": 720,
+            "backgrounds": 2,
+            "canvases": 2,
+            "error": "",
+            "outsideButtons": []
+        },
+        {
+            "scene": "Assets/Scenes/Nivel 2 - escenas/3 - Felipe.unity",
+            "width": 2400,
+            "height": 1080,
+            "backgrounds": 2,
+            "canvases": 2,
+            "error": "",
+            "outsideButtons": []
+        },
+        {
+            "scene": "Assets/Scenes/Nivel 2 - escenas/3 - Felipe.unity",
+            "width": 2340,
+            "height": 1080,
+            "backgrounds": 2,
+            "canvases": 2,
+            "error": "",
+            "outsideButtons": []
+        },
+        {
+            "scene": "Assets/Scenes/Nivel 2 - escenas/3 - Felipe.unity",
+            "width": 1600,
+            "height": 1200,
+            "backgrounds": 2,
+            "canvases": 2,
+            "error": "",
+            "outsideButtons": []
+        },
+        {
+            "scene": "Assets/Scenes/Nivel 2 - escenas/4- Santiago.unity",
+            "width": 1920,
+            "height": 1080,
+            "backgrounds": 1,
+            "canvases": 2,
+            "error": "",
+            "outsideButtons": []
+        },
+        {
+            "scene": "Assets/Scenes/Nivel 2 - escenas/4- Santiago.unity",
+            "width": 1280,
+            "height": 720,
+            "backgrounds": 1,
+            "canvases": 2,
+            "error": "",
+            "outsideButtons": []
+        },
+        {
+            "scene": "Assets/Scenes/Nivel 2 - escenas/4- Santiago.unity",
+            "width": 2400,
+            "height": 1080,
+            "backgrounds": 1,
+            "canvases": 2,
+            "error": "",
+            "outsideButtons": []
+        },
+        {
+            "scene": "Assets/Scenes/Nivel 2 - escenas/4- Santiago.unity",
+            "width": 2340,
+            "height": 1080,
+            "backgrounds": 1,
+            "canvases": 2,
+            "error": "",
+            "outsideButtons": []
+        },
+        {
+            "scene": "Assets/Scenes/Nivel 2 - escenas/4- Santiago.unity",
+            "width": 1600,
+            "height": 1200,
+            "backgrounds": 1,
+            "canvases": 2,
+            "error": "",
+            "outsideButtons": []
+        },
+        {
+            "scene": "Assets/Scenes/Nivel 2 - escenas/5- Camila.unity",
+            "width": 1920,
+            "height": 1080,
+            "backgrounds": 4,
+            "canvases": 2,
+            "error": "",
+            "outsideButtons": []
+        },
+        {
+            "scene": "Assets/Scenes/Nivel 2 - escenas/5- Camila.unity",
+            "width": 1280,
+            "height": 720,
+            "backgrounds": 4,
+            "canvases": 2,
+            "error": "",
+            "outsideButtons": []
+        },
+        {
+            "scene": "Assets/Scenes/Nivel 2 - escenas/5- Camila.unity",
+            "width": 2400,
+            "height": 1080,
+            "backgrounds": 4,
+            "canvases": 2,
+            "error": "",
+            "outsideButtons": []
+        },
+        {
+            "scene": "Assets/Scenes/Nivel 2 - escenas/5- Camila.unity",
+            "width": 2340,
+            "height": 1080,
+            "backgrounds": 4,
+            "canvases": 2,
+            "error": "",
+            "outsideButtons": []
+        },
+        {
+            "scene": "Assets/Scenes/Nivel 2 - escenas/5- Camila.unity",
+            "width": 1600,
+            "height": 1200,
+            "backgrounds": 4,
+            "canvases": 2,
+            "error": "",
+            "outsideButtons": []
+        },
+        {
+            "scene": "Assets/Scenes/Nivel 3 - escenas/N3 - 1Angeles.unity",
+            "width": 1920,
+            "height": 1080,
+            "backgrounds": 8,
+            "canvases": 2,
+            "error": "",
+            "outsideButtons": []
+        },
+        {
+            "scene": "Assets/Scenes/Nivel 3 - escenas/N3 - 1Angeles.unity",
+            "width": 1280,
+            "height": 720,
+            "backgrounds": 8,
+            "canvases": 2,
+            "error": "",
+            "outsideButtons": []
+        },
+        {
+            "scene": "Assets/Scenes/Nivel 3 - escenas/N3 - 1Angeles.unity",
+            "width": 2400,
+            "height": 1080,
+            "backgrounds": 8,
+            "canvases": 2,
+            "error": "",
+            "outsideButtons": []
+        },
+        {
+            "scene": "Assets/Scenes/Nivel 3 - escenas/N3 - 1Angeles.unity",
+            "width": 2340,
+            "height": 1080,
+            "backgrounds": 8,
+            "canvases": 2,
+            "error": "",
+            "outsideButtons": []
+        },
+        {
+            "scene": "Assets/Scenes/Nivel 3 - escenas/N3 - 1Angeles.unity",
+            "width": 1600,
+            "height": 1200,
+            "backgrounds": 8,
+            "canvases": 2,
+            "error": "",
+            "outsideButtons": []
+        },
+        {
+            "scene": "Assets/Scenes/Nivel 3 - escenas/N3 - 2Santiago.unity",
+            "width": 1920,
+            "height": 1080,
+            "backgrounds": 1,
+            "canvases": 2,
+            "error": "",
+            "outsideButtons": []
+        },
+        {
+            "scene": "Assets/Scenes/Nivel 3 - escenas/N3 - 2Santiago.unity",
+            "width": 1280,
+            "height": 720,
+            "backgrounds": 1,
+            "canvases": 2,
+            "error": "",
+            "outsideButtons": []
+        },
+        {
+            "scene": "Assets/Scenes/Nivel 3 - escenas/N3 - 2Santiago.unity",
+            "width": 2400,
+            "height": 1080,
+            "backgrounds": 1,
+            "canvases": 2,
+            "error": "",
+            "outsideButtons": []
+        },
+        {
+            "scene": "Assets/Scenes/Nivel 3 - escenas/N3 - 2Santiago.unity",
+            "width": 2340,
+            "height": 1080,
+            "backgrounds": 1,
+            "canvases": 2,
+            "error": "",
+            "outsideButtons": []
+        },
+        {
+            "scene": "Assets/Scenes/Nivel 3 - escenas/N3 - 2Santiago.unity",
+            "width": 1600,
+            "height": 1200,
+            "backgrounds": 1,
+            "canvases": 2,
+            "error": "",
+            "outsideButtons": []
+        },
+        {
+            "scene": "Assets/Scenes/Nivel 3 - escenas/N3 - 3Alejandro.unity",
+            "width": 1920,
+            "height": 1080,
+            "backgrounds": 1,
+            "canvases": 2,
+            "error": "",
+            "outsideButtons": []
+        },
+        {
+            "scene": "Assets/Scenes/Nivel 3 - escenas/N3 - 3Alejandro.unity",
+            "width": 1280,
+            "height": 720,
+            "backgrounds": 1,
+            "canvases": 2,
+            "error": "",
+            "outsideButtons": []
+        },
+        {
+            "scene": "Assets/Scenes/Nivel 3 - escenas/N3 - 3Alejandro.unity",
+            "width": 2400,
+            "height": 1080,
+            "backgrounds": 1,
+            "canvases": 2,
+            "error": "",
+            "outsideButtons": []
+        },
+        {
+            "scene": "Assets/Scenes/Nivel 3 - escenas/N3 - 3Alejandro.unity",
+            "width": 2340,
+            "height": 1080,
+            "backgrounds": 1,
+            "canvases": 2,
+            "error": "",
+            "outsideButtons": []
+        },
+        {
+            "scene": "Assets/Scenes/Nivel 3 - escenas/N3 - 3Alejandro.unity",
+            "width": 1600,
+            "height": 1200,
+            "backgrounds": 1,
+            "canvases": 2,
+            "error": "",
+            "outsideButtons": []
+        },
+        {
+            "scene": "Assets/Scenes/Nivel 3 - escenas/N3 - 4Juanfe.unity",
+            "width": 1920,
+            "height": 1080,
+            "backgrounds": 1,
+            "canvases": 2,
+            "error": "",
+            "outsideButtons": []
+        },
+        {
+            "scene": "Assets/Scenes/Nivel 3 - escenas/N3 - 4Juanfe.unity",
+            "width": 1280,
+            "height": 720,
+            "backgrounds": 1,
+            "canvases": 2,
+            "error": "",
+            "outsideButtons": []
+        },
+        {
+            "scene": "Assets/Scenes/Nivel 3 - escenas/N3 - 4Juanfe.unity",
+            "width": 2400,
+            "height": 1080,
+            "backgrounds": 1,
+            "canvases": 2,
+            "error": "",
+            "outsideButtons": []
+        },
+        {
+            "scene": "Assets/Scenes/Nivel 3 - escenas/N3 - 4Juanfe.unity",
+            "width": 2340,
+            "height": 1080,
+            "backgrounds": 1,
+            "canvases": 2,
+            "error": "",
+            "outsideButtons": []
+        },
+        {
+            "scene": "Assets/Scenes/Nivel 3 - escenas/N3 - 4Juanfe.unity",
+            "width": 1600,
+            "height": 1200,
+            "backgrounds": 1,
+            "canvases": 2,
+            "error": "",
+            "outsideButtons": []
+        },
+        {
+            "scene": "Assets/Scenes/Nivel 3 - escenas/N3 - 5Camila.unity",
+            "width": 1920,
+            "height": 1080,
+            "backgrounds": 3,
+            "canvases": 2,
+            "error": "",
+            "outsideButtons": []
+        },
+        {
+            "scene": "Assets/Scenes/Nivel 3 - escenas/N3 - 5Camila.unity",
+            "width": 1280,
+            "height": 720,
+            "backgrounds": 3,
+            "canvases": 2,
+            "error": "",
+            "outsideButtons": []
+        },
+        {
+            "scene": "Assets/Scenes/Nivel 3 - escenas/N3 - 5Camila.unity",
+            "width": 2400,
+            "height": 1080,
+            "backgrounds": 3,
+            "canvases": 2,
+            "error": "",
+            "outsideButtons": []
+        },
+        {
+            "scene": "Assets/Scenes/Nivel 3 - escenas/N3 - 5Camila.unity",
+            "width": 2340,
+            "height": 1080,
+            "backgrounds": 3,
+            "canvases": 2,
+            "error": "",
+            "outsideButtons": []
+        },
+        {
+            "scene": "Assets/Scenes/Nivel 3 - escenas/N3 - 5Camila.unity",
+            "width": 1600,
+            "height": 1200,
+            "backgrounds": 3,
+            "canvases": 2,
+            "error": "",
+            "outsideButtons": []
+        },
+        {
+            "scene": "Assets/Scenes/CInematica FInal/CInematica FInal.unity",
+            "width": 1920,
+            "height": 1080,
+            "backgrounds": 1,
+            "canvases": 2,
+            "error": "",
+            "outsideButtons": []
+        },
+        {
+            "scene": "Assets/Scenes/CInematica FInal/CInematica FInal.unity",
+            "width": 1280,
+            "height": 720,
+            "backgrounds": 1,
+            "canvases": 2,
+            "error": "",
+            "outsideButtons": []
+        },
+        {
+            "scene": "Assets/Scenes/CInematica FInal/CInematica FInal.unity",
+            "width": 2400,
+            "height": 1080,
+            "backgrounds": 1,
+            "canvases": 2,
+            "error": "",
+            "outsideButtons": []
+        },
+        {
+            "scene": "Assets/Scenes/CInematica FInal/CInematica FInal.unity",
+            "width": 2340,
+            "height": 1080,
+            "backgrounds": 1,
+            "canvases": 2,
+            "error": "",
+            "outsideButtons": []
+        },
+        {
+            "scene": "Assets/Scenes/CInematica FInal/CInematica FInal.unity",
+            "width": 1600,
+            "height": 1200,
+            "backgrounds": 1,
+            "canvases": 2,
+            "error": "",
+            "outsideButtons": []
+        },
+        {
+            "scene": "Assets/Scenes/Puntuacion.unity",
+            "width": 1920,
+            "height": 1080,
+            "backgrounds": 1,
+            "canvases": 1,
+            "error": "",
+            "outsideButtons": []
+        },
+        {
+            "scene": "Assets/Scenes/Puntuacion.unity",
+            "width": 1280,
+            "height": 720,
+            "backgrounds": 1,
+            "canvases": 1,
+            "error": "",
+            "outsideButtons": []
+        },
+        {
+            "scene": "Assets/Scenes/Puntuacion.unity",
+            "width": 2400,
+            "height": 1080,
+            "backgrounds": 1,
+            "canvases": 1,
+            "error": "",
+            "outsideButtons": []
+        },
+        {
+            "scene": "Assets/Scenes/Puntuacion.unity",
+            "width": 2340,
+            "height": 1080,
+            "backgrounds": 1,
+            "canvases": 1,
+            "error": "",
+            "outsideButtons": []
+        },
+        {
+            "scene": "Assets/Scenes/Puntuacion.unity",
+            "width": 1600,
+            "height": 1200,
+            "backgrounds": 1,
+            "canvases": 1,
+            "error": "",
+            "outsideButtons": []
+        }
+    ],
+    "runtimeErrors": [
+        "SampleScene: ArgumentOutOfRangeException: Index was out of range. Must be non-negative and less than the size of the collection.\r\nParameter name: index\nSystem.Collections.Generic.List`1[T].get_Item (System.Int32 index) (at <ee034d2b335a4869bde47687e6ac9c30>:0)\nUnityEditor.Search.SearchDatabase+<EnumerateAll>d__76.MoveNext () (at <040e6e74fe5842668db19387787a95f5>:0)\nSystem.Linq.Enumerable.TryGetFirst[TSource] (System.Collections.Generic.IEnumerable`1[T] source, System.Boolean& found) (at <d272082c47ef4e428bd2b5b770241b5a>:0)\nSystem.Linq.Enumerable.First[TSource] (System.Collections.Generic.IEnumerable`1[T] source) (at <d272082c47ef4e428bd2b5b770241b5a>:0)\nUnityEditor.Search.SearchDatabase.GetDefaultSearchDatabase () (at <040e6e74fe5842668db19387787a95f5>:0)\nUnityEditor.Search.SearchInit.IndexationOnStartup () (at <040e6e74fe5842668db19387787a95f5>:0)\nUnityEditor.EditorApplication.Internal_CallDelayFunctions () (at <886e347bbf034f119b276a61ef97646f>:0)\n",
+        "Escena iniciall: Pausa: asigna el panel y los tres botones.\nUnityEngine.Debug:LogError (object,UnityEngine.Object)\nSantiago.Ensartado.PausaEnsartadoController:Start () (at Assets/Santiago/Scripts/PausaEnsartadoController.cs:54)\n"
+    ],
+    "fatal": ""
+}

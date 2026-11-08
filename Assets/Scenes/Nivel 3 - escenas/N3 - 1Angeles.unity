@@ -130,6 +130,7 @@ GameObject:
   - component: {fileID: 12080320}
   - component: {fileID: 12080322}
   - component: {fileID: 12080321}
+  - component: {fileID: 2400000000}
   m_Layer: 5
   m_Name: 'Intro 1 '
   m_TagString: Untagged
@@ -358,6 +359,7 @@ GameObject:
   - component: {fileID: 165708603}
   - component: {fileID: 165708606}
   - component: {fileID: 165708605}
+  - component: {fileID: 2400000001}
   m_Layer: 5
   m_Name: Intro 4
   m_TagString: Untagged
@@ -1473,6 +1475,7 @@ GameObject:
   - component: {fileID: 512878774}
   - component: {fileID: 512878773}
   - component: {fileID: 512878772}
+  - component: {fileID: 2400000002}
   m_Layer: 5
   m_Name: Museo
   m_TagString: Untagged
@@ -1664,6 +1667,7 @@ GameObject:
   - component: {fileID: 537215651}
   - component: {fileID: 537215653}
   - component: {fileID: 537215652}
+  - component: {fileID: 2400000003}
   m_Layer: 5
   m_Name: Intro correcto
   m_TagString: Untagged
@@ -2379,11 +2383,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0cd44c1031e13a943bb63640046fad76, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.CanvasScaler
-  m_UiScaleMode: 0
+  m_UiScaleMode: 1
   m_ReferencePixelsPerUnit: 100
   m_ScaleFactor: 1
-  m_ReferenceResolution: {x: 800, y: 600}
-  m_ScreenMatchMode: 0
+  m_ReferenceResolution: {x: 1920, y: 1080}
+  m_ScreenMatchMode: 1
   m_MatchWidthOrHeight: 0
   m_PhysicalUnit: 3
   m_FallbackScreenDPI: 96
@@ -3861,6 +3865,7 @@ GameObject:
   - component: {fileID: 1067148484}
   - component: {fileID: 1067148485}
   - component: {fileID: 1067148486}
+  - component: {fileID: 2400000004}
   m_Layer: 5
   m_Name: Intro 3
   m_TagString: Untagged
@@ -4165,6 +4170,7 @@ GameObject:
   - component: {fileID: 1138803355}
   - component: {fileID: 1138803354}
   - component: {fileID: 1138803353}
+  - component: {fileID: 2400000005}
   m_Layer: 5
   m_Name: Mapa
   m_TagString: Untagged
@@ -4375,6 +4381,7 @@ GameObject:
   - component: {fileID: 1311121403}
   - component: {fileID: 1311121405}
   - component: {fileID: 1311121404}
+  - component: {fileID: 2400000006}
   m_Layer: 5
   m_Name: Intro 2
   m_TagString: Untagged
@@ -5331,6 +5338,7 @@ GameObject:
   - component: {fileID: 1764596842}
   - component: {fileID: 1764596844}
   - component: {fileID: 1764596843}
+  - component: {fileID: 2400000007}
   m_Layer: 5
   m_Name: Intro incorrecto
   m_TagString: Untagged
@@ -7195,7 +7203,7 @@ MonoBehaviour:
   m_ReferencePixelsPerUnit: 100
   m_ScaleFactor: 1
   m_ReferenceResolution: {x: 1920, y: 1080}
-  m_ScreenMatchMode: 0
+  m_ScreenMatchMode: 1
   m_MatchWidthOrHeight: 0.5
   m_PhysicalUnit: 3
   m_FallbackScreenDPI: 96
@@ -8684,6 +8692,102 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &2400000000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 12080319}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 29d439c278c34d2ba529a1b7849448d7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &2400000001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 165708602}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 29d439c278c34d2ba529a1b7849448d7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &2400000002
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 512878770}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 29d439c278c34d2ba529a1b7849448d7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &2400000003
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 537215650}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 29d439c278c34d2ba529a1b7849448d7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &2400000004
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1067148480}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 29d439c278c34d2ba529a1b7849448d7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &2400000005
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1138803351}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 29d439c278c34d2ba529a1b7849448d7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &2400000006
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1311121402}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 29d439c278c34d2ba529a1b7849448d7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &2400000007
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1764596841}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 29d439c278c34d2ba529a1b7849448d7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

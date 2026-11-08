@@ -394,6 +394,7 @@ GameObject:
   - component: {fileID: 47641129}
   - component: {fileID: 47641131}
   - component: {fileID: 47641130}
+  - component: {fileID: 2400000000}
   m_Layer: 0
   m_Name: Fondo
   m_TagString: Untagged
@@ -909,6 +910,7 @@ GameObject:
   - component: {fileID: 195411129}
   - component: {fileID: 195411131}
   - component: {fileID: 195411130}
+  - component: {fileID: 2400000001}
   m_Layer: 5
   m_Name: Fondo
   m_TagString: Untagged
@@ -3319,6 +3321,7 @@ GameObject:
   - component: {fileID: 588135166}
   - component: {fileID: 588135168}
   - component: {fileID: 588135167}
+  - component: {fileID: 2400000002}
   m_Layer: 0
   m_Name: Momento 5 batirCalendula
   m_TagString: Untagged
@@ -7196,7 +7199,7 @@ MonoBehaviour:
   m_ReferencePixelsPerUnit: 100
   m_ScaleFactor: 1
   m_ReferenceResolution: {x: 1920, y: 1080}
-  m_ScreenMatchMode: 0
+  m_ScreenMatchMode: 1
   m_MatchWidthOrHeight: 0.5
   m_PhysicalUnit: 3
   m_FallbackScreenDPI: 96
@@ -10719,7 +10722,7 @@ MonoBehaviour:
   m_ReferencePixelsPerUnit: 100
   m_ScaleFactor: 1
   m_ReferenceResolution: {x: 1920, y: 1080}
-  m_ScreenMatchMode: 0
+  m_ScreenMatchMode: 1
   m_MatchWidthOrHeight: 0.5
   m_PhysicalUnit: 3
   m_FallbackScreenDPI: 96
@@ -12511,6 +12514,42 @@ MonoBehaviour:
       al siguiente nivel!"
     audio: {fileID: 8300000, guid: 1e29d967eb0f3d04bb579d6d27bd67c0, type: 3}
   pausaTrasDialogo: 2
+--- !u!114 &2400000000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 47641128}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 29d439c278c34d2ba529a1b7849448d7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &2400000001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 195411128}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 29d439c278c34d2ba529a1b7849448d7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &2400000002
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 588135165}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 29d439c278c34d2ba529a1b7849448d7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

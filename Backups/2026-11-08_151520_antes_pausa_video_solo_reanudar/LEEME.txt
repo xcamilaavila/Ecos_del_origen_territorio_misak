@@ -1,0 +1,14 @@
+Ajuste de pausa del video inicial - 8 de noviembre de 2026
+
+El usuario confirma que elimino intencionalmente Volver al menu de la cinematica inicial: se debe ver el video completo antes de entrar al menu principal.
+Flujo: Escena iniciall (video) -> N1 - 1Juanfe (menu) -> Empezar -> cinematica de introduccion y juego.
+
+Se modifica solamente Assets/Santiago/Scripts/PausaEnsartadoController.cs:
+- Volver al menu es una referencia opcional.
+- Pausa y Reanudar siguen siendo obligatorios.
+- No se registra listener ni se permite volver al menu mediante ese controlador si no hay boton asignado.
+- Los demas niveles conservan su boton y comportamiento de retorno.
+
+Verificacion Unity real: 22 comprobaciones correctas, sin errores del juego. Se usa la escena inicial guardada con solo Reanudar; se pulsa Pausa, se comprueba que el video y el audio se detienen, se mueve volumen, se reanuda, y se verifica la llegada real al menu con el evento de fin del video. En la copia de prueba se adelanta hasta los ultimos instantes del clip para verificar ese evento sin esperar toda su duracion; no se agrega ninguna opcion para saltarlo al juego. Se pulsa Empezar y se verifica que oculta el menu y habilita la pausa. N3 - 2Santiago mantiene su retorno al menu y restaura la pausa correctamente.
+
+Ningun archivo de escena se modifica en este ajuste; EscenasSHA256.json contiene los hashes anteriores. El archivo .cs guardado aqui es la version previa.
