@@ -1,0 +1,1015 @@
+{
+  "scenes": [
+    {
+      "scene": "Assets/Scenes/CInematica FInal/CInematica FInal.unity",
+      "sources": [],
+      "videos": [
+        {
+          "id": "1663601787",
+          "object": "Video Player",
+          "mode": "2",
+          "tracks": "1"
+        }
+      ],
+      "scripts": [
+        "Assets/Santiago/Scripts/PausaEnsartadoController.cs",
+        "Assets/Santiago/Scripts/VolumenPausaSlider.cs",
+        "Assets/Scripts/cinematica finak/Cinematicafinal.cs"
+      ]
+    },
+    {
+      "scene": "Assets/Scenes/Nivel 1 - escenas/Escena iniciall.unity",
+      "sources": [],
+      "videos": [
+        {
+          "id": "1394176928",
+          "object": "Main Camera",
+          "mode": "2",
+          "tracks": "1"
+        }
+      ],
+      "scripts": [
+        "Assets/Santiago/Scripts/PausaEnsartadoController.cs",
+        "Assets/Santiago/Scripts/VolumenPausaSlider.cs",
+        "Assets/Scripts/cinematica inicial/CinematicaInicial.cs"
+      ]
+    },
+    {
+      "scene": "Assets/Scenes/Nivel 1 - escenas/N1 - 1Juanfe.unity",
+      "sources": [
+        {
+          "id": "682377360",
+          "object": "Vacio",
+          "volume": "0",
+          "clip": "{fileID: 8300000, guid: ff30bb8eb8a4a8f458d5676add733b37, type: 3}"
+        },
+        {
+          "id": "968423385",
+          "object": "Silvia",
+          "volume": "0",
+          "clip": "{fileID: 8300000, guid: 39fb90f3c43d06a49a3c877d64195382, type: 3}"
+        },
+        {
+          "id": "1097512508",
+          "object": "Audio Source",
+          "volume": "1",
+          "clip": "{fileID: 8300000, guid: 36492d77f7bfd664b9f39332704549a6, type: 3}"
+        },
+        {
+          "id": "1433720520",
+          "object": "Audio Source",
+          "volume": "1",
+          "clip": "{fileID: 0}"
+        }
+      ],
+      "videos": [],
+      "scripts": [
+        "Assets/Santiago/Scripts/PausaEnsartadoController.cs",
+        "Assets/Santiago/Scripts/VolumenPausaSlider.cs",
+        "Assets/Scripts/Menu/CinematicManager.cs"
+      ]
+    },
+    {
+      "scene": "Assets/Scenes/Nivel 1 - escenas/N1 - 2Angeles.unity",
+      "sources": [
+        {
+          "id": "190033802",
+          "object": "ControladorSecuencia",
+          "volume": "1",
+          "clip": "{fileID: 8300000, guid: a4a9fda34e79b014aa315a05e9e0fead, type: 3}"
+        },
+        {
+          "id": "190033803",
+          "object": "ControladorSecuencia",
+          "volume": "1",
+          "clip": "{fileID: 8300000, guid: fca44c28506c0b84bb13bb76898f4ce2, type: 3}"
+        },
+        {
+          "id": "190033804",
+          "object": "ControladorSecuencia",
+          "volume": "1",
+          "clip": "{fileID: 0}"
+        }
+      ],
+      "videos": [],
+      "scripts": [
+        "Assets/Santiago/Scripts/PausaEnsartadoController.cs",
+        "Assets/Santiago/Scripts/VolumenPausaSlider.cs",
+        "Assets/Scripts/intro nivel 1/SecuenciaPaneles.cs"
+      ]
+    },
+    {
+      "scene": "Assets/Scenes/Nivel 1 - escenas/N1 - 3Alejo.unity",
+      "sources": [
+        {
+          "id": "842404174",
+          "object": "AudioManagerSiembra",
+          "volume": "0.748",
+          "clip": "{fileID: 0}"
+        },
+        {
+          "id": "842404175",
+          "object": "AudioManagerSiembra",
+          "volume": "0.11",
+          "clip": "{fileID: 8300000, guid: bde767409d97b034080a4816370b8f96, type: 3}"
+        },
+        {
+          "id": "842404177",
+          "object": "AudioManagerSiembra",
+          "volume": "1",
+          "clip": "{fileID: 0}"
+        }
+      ],
+      "videos": [],
+      "scripts": [
+        "Assets/Santiago/Scripts/PausaEnsartadoController.cs",
+        "Assets/Santiago/Scripts/VolumenPausaSlider.cs",
+        "Assets/Scripts/Siembra nivel 1/EndGameUIController.cs",
+        "Assets/Scripts/Siembra nivel 1/PlantingAudioManager.cs",
+        "Assets/Scripts/Siembra nivel 1/PlantingGameManager.cs",
+        "Assets/Scripts/Siembra nivel 1/PlantingSpot.cs",
+        "Assets/Scripts/Siembra nivel 1/SeedBagButton.cs"
+      ]
+    },
+    {
+      "scene": "Assets/Scenes/Nivel 1 - escenas/N1 - 4Esteban.unity",
+      "sources": [],
+      "videos": [],
+      "scripts": [
+        "Assets/Esteban/Scripts esteban/Cortemanager.cs",
+        "Assets/Esteban/Scripts esteban/CrecimientoCultivo.cs",
+        "Assets/Esteban/Scripts esteban/DayNightTransition.cs",
+        "Assets/Esteban/Scripts esteban/DiaNochePrueba.cs",
+        "Assets/Esteban/Scripts esteban/DialogueController.cs",
+        "Assets/Esteban/Scripts esteban/Lineacorte.cs",
+        "Assets/Esteban/Scripts esteban/Lineascortegrupo.cs",
+        "Assets/Esteban/Scripts esteban/LunaAparicion.cs",
+        "Assets/Esteban/Scripts esteban/LunaRecorrido.cs",
+        "Assets/Esteban/Scripts esteban/Resultadonivel.cs",
+        "Assets/Esteban/Scripts esteban/Semillaplanta.cs",
+        "Assets/Esteban/Scripts esteban/Sonidosnivel.cs",
+        "Assets/Esteban/Scripts esteban/Tijeras.cs",
+        "Assets/Esteban/Scripts esteban/Yatulcortable.cs",
+        "Assets/Santiago/Scripts/PausaEnsartadoController.cs",
+        "Assets/Santiago/Scripts/VolumenPausaSlider.cs",
+        "Assets/Scripts/Siembra nivel 1/PlantingSpot.cs"
+      ]
+    },
+    {
+      "scene": "Assets/Scenes/Nivel 1 - escenas/N1 - 5 Camila-Santiago.unity",
+      "sources": [
+        {
+          "id": "221488325",
+          "object": "Agua",
+          "volume": "1",
+          "clip": "{fileID: 0}"
+        },
+        {
+          "id": "392076474",
+          "object": "Musica",
+          "volume": "0.25",
+          "clip": "{fileID: 8300000, guid: 6b140ee204d9aa844b22bc2f6db5e59f, type: 3}"
+        },
+        {
+          "id": "588019531",
+          "object": "'Efectos '",
+          "volume": "0.8",
+          "clip": "{fileID: 0}"
+        },
+        {
+          "id": "2190000003",
+          "object": "VozGuiaRemedios",
+          "volume": "0.9",
+          "clip": "{fileID: 0}"
+        }
+      ],
+      "videos": [],
+      "scripts": [
+        "Assets/Santiago/Scripts/PausaEnsartadoController.cs",
+        "Assets/Santiago/Scripts/RemediosVozGuia.cs",
+        "Assets/Santiago/Scripts/VolumenPausaSlider.cs",
+        "Assets/Scripts/Parte 2 Nivel 1/RemediosAudioController.cs",
+        "Assets/Scripts/Parte 2 Nivel 1/RemediosCierreController.cs",
+        "Assets/Scripts/Plantas y batir/Agua_Controller/RemediosAguaController.cs",
+        "Assets/Scripts/Plantas y batir/Calendula_controller/RemediosCalendulaController.cs",
+        "Assets/Scripts/Plantas y batir/RemediosBatidoController.cs",
+        "Assets/Scripts/Plantas y batir/RemediosIntroduccion.cs",
+        "Assets/Sprites/Vasos/correcion_vasos/RemediosHumo.cs"
+      ]
+    },
+    {
+      "scene": "Assets/Scenes/Nivel 1 - escenas/N1- 6Juanfe (desbloqueo trofeo).unity",
+      "sources": [
+        {
+          "id": "262759282",
+          "object": "EfectoSonido",
+          "volume": "1",
+          "clip": "{fileID: 0}"
+        },
+        {
+          "id": "980344564",
+          "object": "MusicaFondo",
+          "volume": "0.766",
+          "clip": "{fileID: 0}"
+        }
+      ],
+      "videos": [],
+      "scripts": [
+        "Assets/Santiago/Scripts/PausaEnsartadoController.cs",
+        "Assets/Santiago/Scripts/VolumenPausaSlider.cs",
+        "Assets/Scripts/Menu/TrophyUnlockPanel.cs"
+      ]
+    },
+    {
+      "scene": "Assets/Scenes/Nivel 2 - escenas/1-Angeles.unity",
+      "sources": [
+        {
+          "id": "547401850",
+          "object": "Secuencia",
+          "volume": "1",
+          "clip": "{fileID: 8300000, guid: fca44c28506c0b84bb13bb76898f4ce2, type: 3}"
+        },
+        {
+          "id": "547401851",
+          "object": "Secuencia",
+          "volume": "1",
+          "clip": "{fileID: 8300000, guid: a4a9fda34e79b014aa315a05e9e0fead, type: 3}"
+        },
+        {
+          "id": "547401852",
+          "object": "Secuencia",
+          "volume": "1",
+          "clip": "{fileID: 0}"
+        }
+      ],
+      "videos": [],
+      "scripts": [
+        "Assets/Angeles/Scripts Angeles N2/MuseoAnimacion.cs",
+        "Assets/Angeles/Scripts Angeles N2/PinMapaAnimado.cs",
+        "Assets/Angeles/Scripts Angeles N2/SaltoOveja.cs",
+        "Assets/Santiago/Scripts/PausaEnsartadoController.cs",
+        "Assets/Santiago/Scripts/VolumenPausaSlider.cs",
+        "Assets/Scripts/intro nivel 1/SecuenciaPaneles.cs"
+      ]
+    },
+    {
+      "scene": "Assets/Scenes/Nivel 2 - escenas/2-Alejandro.unity",
+      "sources": [
+        {
+          "id": "1734571030",
+          "object": "SheepAudioManager",
+          "volume": "1",
+          "clip": "{fileID: 0}"
+        },
+        {
+          "id": "1734571031",
+          "object": "SheepAudioManager",
+          "volume": "0.5",
+          "clip": "{fileID: 8300000, guid: bde767409d97b034080a4816370b8f96, type: 3}"
+        },
+        {
+          "id": "1734571032",
+          "object": "SheepAudioManager",
+          "volume": "1",
+          "clip": "{fileID: 0}"
+        },
+        {
+          "id": "1734571033",
+          "object": "SheepAudioManager",
+          "volume": "1",
+          "clip": "{fileID: 0}"
+        }
+      ],
+      "videos": [],
+      "scripts": [
+        "Assets/Santiago/Scripts/PausaEnsartadoController.cs",
+        "Assets/Santiago/Scripts/VolumenPausaSlider.cs",
+        "Assets/Scripts/Nivel 2 seleccion ovejas/SheepAudioManager.cs",
+        "Assets/Scripts/Nivel 2 seleccion ovejas/SheepController.cs",
+        "Assets/Scripts/Nivel 2 seleccion ovejas/SheepEndUIController.cs",
+        "Assets/Scripts/Nivel 2 seleccion ovejas/SheepGameManager.cs",
+        "Assets/Scripts/Nivel 2 seleccion ovejas/SheepIntroController.cs"
+      ]
+    },
+    {
+      "scene": "Assets/Scenes/Nivel 2 - escenas/3 - Felipe.unity",
+      "sources": [
+        {
+          "id": "1574594",
+          "object": "AudioTuto (1)",
+          "volume": "1",
+          "clip": "{fileID: 0}"
+        },
+        {
+          "id": "1056982348",
+          "object": "AudioGameplay",
+          "volume": "1",
+          "clip": "{fileID: 0}"
+        },
+        {
+          "id": "1249589780",
+          "object": "AudioTuto",
+          "volume": "1",
+          "clip": "{fileID: 0}"
+        },
+        {
+          "id": "1450652715",
+          "object": "Tijeras",
+          "volume": "0.64",
+          "clip": "{fileID: 8300000, guid: ea08d98c0de457446818d5f584e56476, type: 3}"
+        },
+        {
+          "id": "1642883415",
+          "object": "VozGuia",
+          "volume": "1",
+          "clip": "{fileID: 0}"
+        }
+      ],
+      "videos": [],
+      "scripts": [
+        "Assets/JuanFe/PRUEBAS/NIVEL2/GameManagerOveja.cs",
+        "Assets/JuanFe/PRUEBAS/NIVEL2/HUDOveja.cs",
+        "Assets/JuanFe/PRUEBAS/NIVEL2/LineaSegmentos.cs",
+        "Assets/JuanFe/PRUEBAS/NIVEL2/SegmentoCorte.cs",
+        "Assets/JuanFe/PRUEBAS/NIVEL2/TijerasOvejas.cs",
+        "Assets/Santiago/Scripts/PausaEnsartadoController.cs",
+        "Assets/Santiago/Scripts/VolumenPausaSlider.cs"
+      ]
+    },
+    {
+      "scene": "Assets/Scenes/Nivel 2 - escenas/4- Santiago.unity",
+      "sources": [
+        {
+          "id": "2106000002",
+          "object": "MusicaHilado",
+          "volume": "0.1",
+          "clip": "{fileID: 8300000, guid: 50b6c8275196a69438f71618e5783f10, type: 3}"
+        },
+        {
+          "id": "2106000012",
+          "object": "EfectosHilado",
+          "volume": "1",
+          "clip": "{fileID: 0}"
+        },
+        {
+          "id": "2106000022",
+          "object": "ResultadosHilado",
+          "volume": "0.8",
+          "clip": "{fileID: 0}"
+        },
+        {
+          "id": "2107000002",
+          "object": "FriccionHilado",
+          "volume": "1",
+          "clip": "{fileID: 8300000, guid: 7695768831be28f4c929fdd581d6d798, type: 3}"
+        },
+        {
+          "id": "2107000012",
+          "object": "CampanillaHilado",
+          "volume": "1",
+          "clip": "{fileID: 0}"
+        },
+        {
+          "id": "2200000003",
+          "object": "VozGuiaHilado",
+          "volume": "0.9",
+          "clip": "{fileID: 0}"
+        }
+      ],
+      "videos": [],
+      "scripts": [
+        "Assets/Santiago/Scripts/HiladoAudioController.cs",
+        "Assets/Santiago/Scripts/HiladoGameManager.cs",
+        "Assets/Santiago/Scripts/HiladoGananciaAudio.cs",
+        "Assets/Santiago/Scripts/HiladoTutorialManager.cs",
+        "Assets/Santiago/Scripts/PausaEnsartadoController.cs",
+        "Assets/Santiago/Scripts/RemediosVozGuia.cs",
+        "Assets/Santiago/Scripts/TemblorInteractuable.cs",
+        "Assets/Santiago/Scripts/TintadoLanaManager.cs",
+        "Assets/Santiago/Scripts/VolumenPausaSlider.cs"
+      ]
+    },
+    {
+      "scene": "Assets/Scenes/Nivel 2 - escenas/5- Camila.unity",
+      "sources": [
+        {
+          "id": "494645152",
+          "object": "Audio Source",
+          "volume": "1",
+          "clip": "{fileID: 8300000, guid: 50b6c8275196a69438f71618e5783f10, type: 3}"
+        },
+        {
+          "id": "1007157383",
+          "object": "VozGuia",
+          "volume": "1",
+          "clip": "{fileID: 0}"
+        },
+        {
+          "id": "1701074781",
+          "object": "musica",
+          "volume": "0.3",
+          "clip": "{fileID: 8300000, guid: 2e2321bcc423bc642b1f5a20e26968f9, type: 3}"
+        }
+      ],
+      "videos": [],
+      "scripts": [
+        "Assets/Camila/Nivel2/Scripts-Nivel 2/GlowPulse.cs",
+        "Assets/Camila/Nivel2/Scripts-Nivel 2/GuideDialogue.cs",
+        "Assets/Camila/Nivel2/Scripts-Nivel 2/Level2Flow.cs",
+        "Assets/Camila/Nivel2/Scripts-Nivel 2/SpriteBlink.cs",
+        "Assets/Camila/Nivel2/Scripts-Nivel 2/StartBanner.cs",
+        "Assets/Camila/Nivel2/Scripts-Nivel 2/TrophyPanelAnimator.cs",
+        "Assets/Camila/Nivel2/Scripts-Nivel 2/WeavingMinigame.cs",
+        "Assets/Camila/Nivel3/DialogoSigueLaVoz.cs",
+        "Assets/Camila/Nivel3/VozGuia.cs",
+        "Assets/Camila/Nivel3/VozPorTexto.cs",
+        "Assets/Santiago/Scripts/PausaEnsartadoController.cs",
+        "Assets/Santiago/Scripts/VolumenPausaSlider.cs"
+      ]
+    },
+    {
+      "scene": "Assets/Scenes/Nivel 3 - escenas/N3 - 1Angeles.unity",
+      "sources": [
+        {
+          "id": "575518855",
+          "object": "Secuencia",
+          "volume": "1",
+          "clip": "{fileID: 0}"
+        },
+        {
+          "id": "1067148485",
+          "object": "Intro 3",
+          "volume": "1",
+          "clip": "{fileID: 0}"
+        },
+        {
+          "id": "1067148486",
+          "object": "Intro 3",
+          "volume": "1",
+          "clip": "{fileID: 0}"
+        },
+        {
+          "id": "2044165527",
+          "object": "AudioMusica",
+          "volume": "1",
+          "clip": "{fileID: 8300000, guid: fca44c28506c0b84bb13bb76898f4ce2, type: 3}"
+        }
+      ],
+      "videos": [],
+      "scripts": [
+        "Assets/Angeles/Scripts Angeles N2/AnimacionCollar.cs",
+        "Assets/Angeles/Scripts Angeles N2/CollarClickable.cs",
+        "Assets/Angeles/Scripts Angeles N2/MuseoAnimacion.cs",
+        "Assets/Angeles/Scripts Angeles N2/PinMapaAnimado.cs",
+        "Assets/Angeles/Scripts Angeles N2/SeleccionCollaresN3.cs",
+        "Assets/Santiago/Scripts/PausaEnsartadoController.cs",
+        "Assets/Santiago/Scripts/VolumenPausaSlider.cs",
+        "Assets/Scripts/intro nivel 1/SecuenciaPaneles.cs"
+      ]
+    },
+    {
+      "scene": "Assets/Scenes/Nivel 3 - escenas/N3 - 2Santiago.unity",
+      "sources": [
+        {
+          "id": "2000000157",
+          "object": "Musica",
+          "volume": "0.16",
+          "clip": "{fileID: 8300000, guid: 706e4605e4b9728499e4a9ea0ea38dbe, type: 3}"
+        },
+        {
+          "id": "2000000160",
+          "object": "Efectos",
+          "volume": "0.8",
+          "clip": "{fileID: 0}"
+        },
+        {
+          "id": "2210000003",
+          "object": "VozGuiaEnsartado",
+          "volume": "0.9",
+          "clip": "{fileID: 0}"
+        }
+      ],
+      "videos": [],
+      "scripts": [
+        "Assets/Santiago/Scripts/EnsartadoCarril.cs",
+        "Assets/Santiago/Scripts/EnsartadoRitmicoManager.cs",
+        "Assets/Santiago/Scripts/PausaEnsartadoController.cs",
+        "Assets/Santiago/Scripts/RemediosVozGuia.cs",
+        "Assets/Santiago/Scripts/VolumenPausaSlider.cs"
+      ]
+    },
+    {
+      "scene": "Assets/Scenes/Nivel 3 - escenas/N3 - 3Alejandro.unity",
+      "sources": [
+        {
+          "id": "509607605",
+          "object": "ChaquiraAudioManager",
+          "volume": "1",
+          "clip": "{fileID: 0}"
+        },
+        {
+          "id": "509607606",
+          "object": "ChaquiraAudioManager",
+          "volume": "1",
+          "clip": "{fileID: 8300000, guid: 36492d77f7bfd664b9f39332704549a6, type: 3}"
+        },
+        {
+          "id": "509607609",
+          "object": "ChaquiraAudioManager",
+          "volume": "1",
+          "clip": "{fileID: 0}"
+        }
+      ],
+      "videos": [],
+      "scripts": [
+        "Assets/Santiago/Scripts/PausaEnsartadoController.cs",
+        "Assets/Santiago/Scripts/VolumenPausaSlider.cs",
+        "Assets/Scripts/NIvel 3 creacion hileras chaquiras/ChaquiraAudioManager.cs",
+        "Assets/Scripts/NIvel 3 creacion hileras chaquiras/ChaquiraEndUIController.cs",
+        "Assets/Scripts/NIvel 3 creacion hileras chaquiras/ChaquiraGameManager.cs",
+        "Assets/Scripts/NIvel 3 creacion hileras chaquiras/ChaquiraIntroController.cs"
+      ]
+    },
+    {
+      "scene": "Assets/Scenes/Nivel 3 - escenas/N3 - 4Juanfe.unity",
+      "sources": [
+        {
+          "id": "251194476",
+          "object": "Audio Source (1)",
+          "volume": "0.316",
+          "clip": "{fileID: 0}"
+        },
+        {
+          "id": "1270550909",
+          "object": "VozGuia",
+          "volume": "1",
+          "clip": "{fileID: 0}"
+        },
+        {
+          "id": "1903763492",
+          "object": "Audio Source",
+          "volume": "1",
+          "clip": "{fileID: 0}"
+        }
+      ],
+      "videos": [],
+      "scripts": [
+        "Assets/JuanFe/PRUEBAS/NIVEL3/CollarManager.cs",
+        "Assets/Santiago/Scripts/PausaEnsartadoController.cs",
+        "Assets/Santiago/Scripts/VolumenPausaSlider.cs"
+      ]
+    },
+    {
+      "scene": "Assets/Scenes/Nivel 3 - escenas/N3 - 5Camila.unity",
+      "sources": [
+        {
+          "id": "243654611",
+          "object": "musica",
+          "volume": "0.3",
+          "clip": "{fileID: 8300000, guid: 2e2321bcc423bc642b1f5a20e26968f9, type: 3}"
+        },
+        {
+          "id": "928399356",
+          "object": "Audio Source",
+          "volume": "1",
+          "clip": "{fileID: 0}"
+        },
+        {
+          "id": "934304380",
+          "object": "Victoria",
+          "volume": "0",
+          "clip": "{fileID: 8300000, guid: 6c828f6f83767ef4393f302d351779a5, type: 3}"
+        },
+        {
+          "id": "1090692535",
+          "object": "musica",
+          "volume": "0.3",
+          "clip": "{fileID: 8300000, guid: 6b140ee204d9aa844b22bc2f6db5e59f, type: 3}"
+        },
+        {
+          "id": "1534989693",
+          "object": "musica",
+          "volume": "0.3",
+          "clip": "{fileID: 8300000, guid: 6b140ee204d9aa844b22bc2f6db5e59f, type: 3}"
+        },
+        {
+          "id": "1885051868",
+          "object": "VozGuia",
+          "volume": "1",
+          "clip": "{fileID: 0}"
+        }
+      ],
+      "videos": [],
+      "scripts": [
+        "Assets/Camila/Nivel2/Scripts-Nivel 2/TrophyPanelAnimator.cs",
+        "Assets/Camila/Nivel3/ApagonYCambiarEscena.cs",
+        "Assets/Camila/Nivel3/AudioFadeIn.cs",
+        "Assets/Camila/Nivel3/DatoCuriosoDialogo.cs",
+        "Assets/Camila/Nivel3/EntregaPawei.cs",
+        "Assets/Camila/Nivel3/Level3Flow.cs",
+        "Assets/Camila/Nivel3/MiradaJugador.cs",
+        "Assets/Camila/Nivel3/MuseoFinal.cs",
+        "Assets/Camila/Nivel3/PaweiShowcase.cs",
+        "Assets/Camila/Nivel3/VozGuia.cs",
+        "Assets/Camila/Nivel3/VozPorTexto.cs",
+        "Assets/Santiago/Scripts/PausaEnsartadoController.cs",
+        "Assets/Santiago/Scripts/VolumenPausaSlider.cs"
+      ]
+    },
+    {
+      "scene": "Assets/Scenes/Puntuacion.unity",
+      "sources": [],
+      "videos": [],
+      "scripts": [
+        "Assets/Esteban/Scripts esteban/Cierre/CierreExperiencia.cs",
+        "Assets/Esteban/Scripts esteban/Cierre/FilaClasificacion.cs"
+      ]
+    },
+    {
+      "scene": "Assets/Scenes/SampleScene.unity",
+      "sources": [],
+      "videos": [],
+      "scripts": [
+        "Assets/Santiago/Scripts/PausaEnsartadoController.cs",
+        "Assets/Santiago/Scripts/VolumenPausaSlider.cs"
+      ]
+    }
+  ],
+  "scripts": [
+    {
+      "path": "Assets/Scripts/cinematica finak/Cinematicafinal.cs",
+      "lines": 154,
+      "sourceVolumeAssignments": [],
+      "createsSource": false,
+      "usesOneShot": false,
+      "usesGain": false
+    },
+    {
+      "path": "Assets/Scripts/cinematica inicial/CinematicaInicial.cs",
+      "lines": 35,
+      "sourceVolumeAssignments": [],
+      "createsSource": false,
+      "usesOneShot": false,
+      "usesGain": false
+    },
+    {
+      "path": "Assets/Scripts/intro nivel 1/SecuenciaPaneles.cs",
+      "lines": 272,
+      "sourceVolumeAssignments": [],
+      "createsSource": false,
+      "usesOneShot": true,
+      "usesGain": false
+    },
+    {
+      "path": "Assets/Scripts/Menu/CinematicManager.cs",
+      "lines": 554,
+      "sourceVolumeAssignments": [
+        347,
+        348,
+        388,
+        399,
+        400,
+        407,
+        410,
+        424,
+        428,
+        431
+      ],
+      "createsSource": false,
+      "usesOneShot": false,
+      "usesGain": false
+    },
+    {
+      "path": "Assets/Scripts/Menu/TrophyUnlockPanel.cs",
+      "lines": 454,
+      "sourceVolumeAssignments": [
+        129,
+        144,
+        147,
+        160,
+        163
+      ],
+      "createsSource": false,
+      "usesOneShot": true,
+      "usesGain": false
+    },
+    {
+      "path": "Assets/Scripts/Nivel 2 seleccion ovejas/SheepAudioManager.cs",
+      "lines": 274,
+      "sourceVolumeAssignments": [],
+      "createsSource": false,
+      "usesOneShot": true,
+      "usesGain": false
+    },
+    {
+      "path": "Assets/Scripts/NIvel 3 creacion hileras chaquiras/ChaquiraAudioManager.cs",
+      "lines": 171,
+      "sourceVolumeAssignments": [],
+      "createsSource": false,
+      "usesOneShot": true,
+      "usesGain": false
+    },
+    {
+      "path": "Assets/Scripts/Parte 2 Nivel 1/RemediosAudioController.cs",
+      "lines": 76,
+      "sourceVolumeAssignments": [],
+      "createsSource": false,
+      "usesOneShot": true,
+      "usesGain": false
+    },
+    {
+      "path": "Assets/Scripts/Plantas y batir/RemediosBatidoController.cs",
+      "lines": 730,
+      "sourceVolumeAssignments": [
+        684
+      ],
+      "createsSource": true,
+      "usesOneShot": true,
+      "usesGain": false
+    },
+    {
+      "path": "Assets/Scripts/Siembra nivel 1/PlantingAudioManager.cs",
+      "lines": 211,
+      "sourceVolumeAssignments": [],
+      "createsSource": false,
+      "usesOneShot": true,
+      "usesGain": false
+    },
+    {
+      "path": "Assets/Scripts/Plantas y batir/Agua_Controller/RemediosAguaController.cs",
+      "lines": 249,
+      "sourceVolumeAssignments": [
+        202,
+        216,
+        220
+      ],
+      "createsSource": true,
+      "usesOneShot": true,
+      "usesGain": false
+    },
+    {
+      "path": "Assets/Scripts/Plantas y batir/Calendula_controller/RemediosCalendulaController.cs",
+      "lines": 663,
+      "sourceVolumeAssignments": [
+        605
+      ],
+      "createsSource": true,
+      "usesOneShot": false,
+      "usesGain": false
+    },
+    {
+      "path": "Assets/Santiago/Scripts/EnsartadoRitmicoManager.cs",
+      "lines": 518,
+      "sourceVolumeAssignments": [],
+      "createsSource": false,
+      "usesOneShot": true,
+      "usesGain": false
+    },
+    {
+      "path": "Assets/Santiago/Scripts/HiladoAudioController.cs",
+      "lines": 176,
+      "sourceVolumeAssignments": [],
+      "createsSource": false,
+      "usesOneShot": true,
+      "usesGain": false
+    },
+    {
+      "path": "Assets/Santiago/Scripts/HiladoGananciaAudio.cs",
+      "lines": 42,
+      "sourceVolumeAssignments": [],
+      "createsSource": false,
+      "usesOneShot": false,
+      "usesGain": true
+    },
+    {
+      "path": "Assets/Santiago/Scripts/PausaEnsartadoController.cs",
+      "lines": 243,
+      "sourceVolumeAssignments": [],
+      "createsSource": false,
+      "usesOneShot": false,
+      "usesGain": false
+    },
+    {
+      "path": "Assets/Santiago/Scripts/RemediosVozGuia.cs",
+      "lines": 154,
+      "sourceVolumeAssignments": [],
+      "createsSource": true,
+      "usesOneShot": false,
+      "usesGain": false
+    },
+    {
+      "path": "Assets/Santiago/Scripts/VolumenExperiencia.cs",
+      "lines": 102,
+      "sourceVolumeAssignments": [
+        35,
+        51
+      ],
+      "createsSource": false,
+      "usesOneShot": false,
+      "usesGain": false
+    },
+    {
+      "path": "Assets/JuanFe/PRUEBAS/NIVEL2/GameManagerOveja.cs",
+      "lines": 661,
+      "sourceVolumeAssignments": [
+        403,
+        404,
+        435,
+        444,
+        445,
+        449,
+        450,
+        461,
+        462,
+        463
+      ],
+      "createsSource": false,
+      "usesOneShot": false,
+      "usesGain": false
+    },
+    {
+      "path": "Assets/JuanFe/PRUEBAS/NIVEL2/LineaSegmentos.cs",
+      "lines": 169,
+      "sourceVolumeAssignments": [],
+      "createsSource": false,
+      "usesOneShot": false,
+      "usesGain": false
+    },
+    {
+      "path": "Assets/JuanFe/PRUEBAS/NIVEL2/TijerasOvejas.cs",
+      "lines": 72,
+      "sourceVolumeAssignments": [
+        30
+      ],
+      "createsSource": false,
+      "usesOneShot": false,
+      "usesGain": false
+    },
+    {
+      "path": "Assets/JuanFe/PRUEBAS/NIVEL3/CollarManager.cs",
+      "lines": 590,
+      "sourceVolumeAssignments": [
+        505,
+        510
+      ],
+      "createsSource": false,
+      "usesOneShot": true,
+      "usesGain": false
+    },
+    {
+      "path": "Assets/Esteban/Scripts esteban/DialogoConVoz.cs",
+      "lines": 280,
+      "sourceVolumeAssignments": [],
+      "createsSource": false,
+      "usesOneShot": false,
+      "usesGain": false
+    },
+    {
+      "path": "Assets/Esteban/Scripts esteban/DialogueController.cs",
+      "lines": 220,
+      "sourceVolumeAssignments": [
+        165
+      ],
+      "createsSource": true,
+      "usesOneShot": false,
+      "usesGain": false
+    },
+    {
+      "path": "Assets/Esteban/Scripts esteban/DialogueSequence.cs",
+      "lines": 22,
+      "sourceVolumeAssignments": [],
+      "createsSource": false,
+      "usesOneShot": false,
+      "usesGain": false
+    },
+    {
+      "path": "Assets/Esteban/Scripts esteban/Resultadonivel.cs",
+      "lines": 189,
+      "sourceVolumeAssignments": [
+        167
+      ],
+      "createsSource": true,
+      "usesOneShot": false,
+      "usesGain": false
+    },
+    {
+      "path": "Assets/Esteban/Scripts esteban/Sonidosnivel.cs",
+      "lines": 153,
+      "sourceVolumeAssignments": [
+        74,
+        104,
+        147,
+        150
+      ],
+      "createsSource": true,
+      "usesOneShot": true,
+      "usesGain": false
+    },
+    {
+      "path": "Assets/Esteban/Scripts esteban/Cierre/FlujoCierre.cs",
+      "lines": 78,
+      "sourceVolumeAssignments": [],
+      "createsSource": false,
+      "usesOneShot": false,
+      "usesGain": false
+    },
+    {
+      "path": "Assets/Camila/Nivel3/AudioFadeIn.cs",
+      "lines": 55,
+      "sourceVolumeAssignments": [
+        38,
+        49,
+        53
+      ],
+      "createsSource": false,
+      "usesOneShot": false,
+      "usesGain": false
+    },
+    {
+      "path": "Assets/Camila/Nivel3/EntregaPawei.cs",
+      "lines": 545,
+      "sourceVolumeAssignments": [],
+      "createsSource": false,
+      "usesOneShot": true,
+      "usesGain": false
+    },
+    {
+      "path": "Assets/Camila/Nivel3/MuseoFinal.cs",
+      "lines": 673,
+      "sourceVolumeAssignments": [],
+      "createsSource": false,
+      "usesOneShot": true,
+      "usesGain": false
+    },
+    {
+      "path": "Assets/Camila/Nivel3/PaweiShowcase.cs",
+      "lines": 340,
+      "sourceVolumeAssignments": [],
+      "createsSource": false,
+      "usesOneShot": true,
+      "usesGain": false
+    },
+    {
+      "path": "Assets/Camila/Nivel3/VozGuia.cs",
+      "lines": 116,
+      "sourceVolumeAssignments": [
+        62,
+        97,
+        110,
+        113
+      ],
+      "createsSource": false,
+      "usesOneShot": false,
+      "usesGain": false
+    },
+    {
+      "path": "Assets/Camila/Nivel2/Scripts-Nivel 2/StartBanner.cs",
+      "lines": 90,
+      "sourceVolumeAssignments": [],
+      "createsSource": false,
+      "usesOneShot": true,
+      "usesGain": false
+    },
+    {
+      "path": "Assets/Camila/Nivel2/Scripts-Nivel 2/TrophyPanelAnimator.cs",
+      "lines": 441,
+      "sourceVolumeAssignments": [],
+      "createsSource": false,
+      "usesOneShot": true,
+      "usesGain": false
+    },
+    {
+      "path": "Assets/Camila/Nivel2/Scripts-Nivel 2/WeavingMinigame.cs",
+      "lines": 336,
+      "sourceVolumeAssignments": [],
+      "createsSource": false,
+      "usesOneShot": true,
+      "usesGain": false
+    },
+    {
+      "path": "Assets/Angeles/Scripts Angeles N2/SeleccionCollaresN3.cs",
+      "lines": 209,
+      "sourceVolumeAssignments": [],
+      "createsSource": false,
+      "usesOneShot": true,
+      "usesGain": false
+    }
+  ],
+  "masterWriters": [
+    {
+      "path": "Assets/Santiago/Scripts/VolumenExperiencia.cs",
+      "line": 35
+    },
+    {
+      "path": "Assets/Santiago/Scripts/VolumenExperiencia.cs",
+      "line": 51
+    }
+  ],
+  "listenerBypasses": [],
+  "directAudioWriters": [
+    {
+      "path": "Assets/Santiago/Scripts/VolumenExperiencia.cs",
+      "line": 99
+    }
+  ]
+}

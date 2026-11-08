@@ -1,0 +1,10 @@
+{
+    "checks": 1946,
+    "observations": [
+        "Escena iniciall: prepared base=1, master=0,8, native=0,8",
+        "Escena iniciall: slider .6/0/1/.25/.8 passed during actual pause; resumed",
+        "CInematica FInal: prepared base=1, master=0,8, native=0,8",
+        "CInematica FInal: slider .6/0/1/.25/.8 passed during actual pause; resumed"
+    ],
+    "error": ""
+}

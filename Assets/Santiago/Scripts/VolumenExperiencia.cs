@@ -85,7 +85,9 @@ namespace Santiago.Audio
         private static void AplicarVideo(VideoPlayer video)
         {
             // Las cinemáticas actuales usan salida Direct, que no pasa por AudioListener.
-            if (video == null || video.audioOutputMode != VideoAudioOutputMode.Direct || !video.canSetDirectAudioVolume) return;
+            // Antes de prepareCompleted, Unity puede devolver cero aunque la pista tenga volumen.
+            // Esperamos a la preparación para guardar su nivel real y aplicar el volumen actual.
+            if (video == null || video.audioOutputMode != VideoAudioOutputMode.Direct || !video.isPrepared || !video.canSetDirectAudioVolume) return;
             if (!videos.TryGetValue(video, out float[] originales)) return;
             int cantidad = video.controlledAudioTrackCount;
             if (originales.Length < cantidad)

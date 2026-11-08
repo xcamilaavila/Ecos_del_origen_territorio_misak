@@ -1,0 +1,1 @@
+Copia previa de FlujoCierre.cs. Se cambia FindFirstObjectByType<VideoPlayer>() por FindAnyObjectByType<VideoPlayer>() para usar la API vigente. La cinematica final tiene un unico VideoPlayer; se mantiene la espera y el destino de puntuacion.

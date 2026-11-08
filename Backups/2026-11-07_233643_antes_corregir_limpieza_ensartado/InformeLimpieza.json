@@ -1,0 +1,14 @@
+{
+    "success": true,
+    "originalMissingReferenceReproduced": true,
+    "checks": 69,
+    "engine": "6000.5.10f1",
+    "error": "",
+    "cases": [
+        "Objetos vivos: restauración correcta y repetible",
+        "Canvas destruido antes de la limpieza: sin excepción",
+        "Destrucción parcial: se omiten objetos destruidos y se restauran los restantes",
+        "OnDestroy del Manager, UI primero=True: seguro y repetible",
+        "OnDestroy del Manager, UI primero=False: seguro y repetible"
+    ]
+}

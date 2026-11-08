@@ -57,7 +57,7 @@ public static class FlujoCierre
     {
         private IEnumerator Start()
         {
-            VideoPlayer video = FindFirstObjectByType<VideoPlayer>();
+            VideoPlayer video = FindAnyObjectByType<VideoPlayer>();
             if (video == null || video.clip == null)
             {
                 Debug.LogWarning("[Cierre] No encontré el video de la cinemática final.");

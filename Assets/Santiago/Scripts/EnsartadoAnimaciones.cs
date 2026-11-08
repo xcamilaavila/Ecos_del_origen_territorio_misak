@@ -103,13 +103,32 @@ namespace Santiago.Ensartado
         public void CancelarDestellos()
         {
             destelloActivo=-1;
-            for(int i=0;i<2;i++)if(destellos[i]!=null)
-            {destellos[i].gameObject.SetActive(false);destellos[i].rectTransform.localScale=escalasDestellos[i];destellos[i].color=coloresDestellos[i];}
+            for(int i=0;i<2;i++)
+            {
+                Image imagen=destellos[i];
+                if(imagen==null)continue;
+                RectTransform rect=imagen.rectTransform;
+                if(rect==null)continue;
+                imagen.gameObject.SetActive(false);
+                rect.localScale=escalasDestellos[i];
+                imagen.color=coloresDestellos[i];
+            }
         }
         public void Restaurar()
         {
-            foreach(Hilera[] grupo in grupos)foreach(Hilera hilera in grupo)hilera.Imagen.rectTransform.localRotation=hilera.Rotacion;
-            foreach(Nota nota in notas.Values)nota.Imagen.rectTransform.localScale=nota.Escala;
+            // Al descargar la escena, Unity puede destruir el Canvas antes que el Manager.
+            foreach(Hilera[] grupo in grupos)foreach(Hilera hilera in grupo)
+            {
+                if(hilera.Imagen==null)continue;
+                RectTransform rect=hilera.Imagen.rectTransform;
+                if(rect!=null)rect.localRotation=hilera.Rotacion;
+            }
+            foreach(Nota nota in notas.Values)
+            {
+                if(nota.Imagen==null)continue;
+                RectTransform rect=nota.Imagen.rectTransform;
+                if(rect!=null)rect.localScale=nota.Escala;
+            }
             CancelarDestellos();
         }
     }

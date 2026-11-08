@@ -1,0 +1,17 @@
+Correccion del volumen de videos - 2026-11-08
+
+Archivo modificado: Assets/Santiago/Scripts/VolumenExperiencia.cs
+El archivo homonimo en esta carpeta contiene la version anterior.
+
+Causa: GetDirectAudioVolume podia devolver cero antes de que el video estuviera preparado. Se guardaba ese cero como base permanente.
+Cambio: esperar isPrepared antes de capturar la base y aplicar el volumen; prepareCompleted aplica el valor general mas reciente.
+
+Verificacion:
+- Compilan 140 fuentes C# contra 362 referencias reales de Unity.
+- Pasan 116 comprobaciones de volumen, persistencia, pausa, pistas, slider e inicializacion diferida.
+- Unity real, copia temporal, Play Mode: videos inicial y final preparados con base 1 y volumen 0.8; durante pausa se prueban 0.6, 0, 1, 0.25 y 0.8, sin reanudar ni reiniciar el video; reanudar funciona.
+- Ninguna escena modificada: hashes comparados con EscenasSHA256.json.
+- El boton de pausa y los volumenes individuales permanecen sin cambios.
+
+La copia temporal usa otra identidad de PlayerPrefs; no se cambiaron las preferencias del juego real.
+El informe nativo incluye comprobaciones repetidas de espera por fotograma; su numero no representa escenarios distintos.

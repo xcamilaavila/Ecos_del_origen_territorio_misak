@@ -511,8 +511,8 @@ namespace Santiago.Ensartado
             if (vozGuia != null) vozGuia.Detener(dialogoVoz);
             if (!configurado) return;
             animaciones.Restaurar();
-            saltar.onClick.RemoveListener(Saltar);
-            reintentar.onClick.RemoveListener(IniciarCuenta);
+            if (saltar != null) saltar.onClick.RemoveListener(Saltar);
+            if (reintentar != null) reintentar.onClick.RemoveListener(IniciarCuenta);
         }
     }
 }

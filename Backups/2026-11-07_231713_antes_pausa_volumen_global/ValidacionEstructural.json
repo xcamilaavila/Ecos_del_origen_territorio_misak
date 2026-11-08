@@ -1,0 +1,169 @@
+{
+  "success": true,
+  "scenes": [
+    {
+      "scene": "Assets/Scenes/CInematica FInal/CInematica FInal.unity",
+      "pause": true,
+      "documents": 112,
+      "pauseObjects": 17,
+      "newlyUpdated": true,
+      "originalGameDataUnchanged": true
+    },
+    {
+      "scene": "Assets/Scenes/Nivel 1 - escenas/Escena iniciall.unity",
+      "pause": true,
+      "documents": 86,
+      "pauseObjects": 17,
+      "newlyUpdated": true,
+      "originalGameDataUnchanged": true
+    },
+    {
+      "scene": "Assets/Scenes/Nivel 1 - escenas/N1 - 1Juanfe.unity",
+      "pause": true,
+      "documents": 165,
+      "pauseObjects": 17,
+      "newlyUpdated": true,
+      "originalGameDataUnchanged": true
+    },
+    {
+      "scene": "Assets/Scenes/Nivel 1 - escenas/N1 - 2Angeles.unity",
+      "pause": true,
+      "documents": 745,
+      "pauseObjects": 17,
+      "newlyUpdated": true,
+      "originalGameDataUnchanged": true
+    },
+    {
+      "scene": "Assets/Scenes/Nivel 1 - escenas/N1 - 3Alejo.unity",
+      "pause": true,
+      "documents": 469,
+      "pauseObjects": 17,
+      "newlyUpdated": true,
+      "originalGameDataUnchanged": true
+    },
+    {
+      "scene": "Assets/Scenes/Nivel 1 - escenas/N1 - 4Esteban.unity",
+      "pause": true,
+      "documents": 564,
+      "pauseObjects": 17,
+      "newlyUpdated": true,
+      "originalGameDataUnchanged": true
+    },
+    {
+      "scene": "Assets/Scenes/Nivel 1 - escenas/N1 - 5 Camila-Santiago.unity",
+      "pause": true,
+      "documents": 555,
+      "pauseObjects": 17,
+      "newlyUpdated": true,
+      "originalGameDataUnchanged": true
+    },
+    {
+      "scene": "Assets/Scenes/Nivel 1 - escenas/N1- 6Juanfe (desbloqueo trofeo).unity",
+      "pause": true,
+      "documents": 133,
+      "pauseObjects": 17,
+      "newlyUpdated": true,
+      "originalGameDataUnchanged": true
+    },
+    {
+      "scene": "Assets/Scenes/Nivel 2 - escenas/1-Angeles.unity",
+      "pause": true,
+      "documents": 269,
+      "pauseObjects": 17,
+      "newlyUpdated": true,
+      "originalGameDataUnchanged": true
+    },
+    {
+      "scene": "Assets/Scenes/Nivel 2 - escenas/2-Alejandro.unity",
+      "pause": true,
+      "documents": 307,
+      "pauseObjects": 17,
+      "newlyUpdated": true,
+      "originalGameDataUnchanged": true
+    },
+    {
+      "scene": "Assets/Scenes/Nivel 2 - escenas/3 - Felipe.unity",
+      "pause": true,
+      "documents": 468,
+      "pauseObjects": 17,
+      "newlyUpdated": true,
+      "originalGameDataUnchanged": true
+    },
+    {
+      "scene": "Assets/Scenes/Nivel 2 - escenas/4- Santiago.unity",
+      "pause": true,
+      "documents": 463,
+      "pauseObjects": 17,
+      "newlyUpdated": true,
+      "originalGameDataUnchanged": true
+    },
+    {
+      "scene": "Assets/Scenes/Nivel 2 - escenas/5- Camila.unity",
+      "pause": true,
+      "documents": 401,
+      "pauseObjects": 17,
+      "newlyUpdated": true,
+      "originalGameDataUnchanged": true
+    },
+    {
+      "scene": "Assets/Scenes/Nivel 3 - escenas/N3 - 1Angeles.unity",
+      "pause": true,
+      "documents": 388,
+      "pauseObjects": 17,
+      "newlyUpdated": true,
+      "originalGameDataUnchanged": true
+    },
+    {
+      "scene": "Assets/Scenes/Nivel 3 - escenas/N3 - 2Santiago.unity",
+      "pause": true,
+      "documents": 305,
+      "pauseObjects": 17,
+      "newlyUpdated": false,
+      "originalGameDataUnchanged": true
+    },
+    {
+      "scene": "Assets/Scenes/Nivel 3 - escenas/N3 - 3Alejandro.unity",
+      "pause": true,
+      "documents": 336,
+      "pauseObjects": 17,
+      "newlyUpdated": true,
+      "originalGameDataUnchanged": true
+    },
+    {
+      "scene": "Assets/Scenes/Nivel 3 - escenas/N3 - 4Juanfe.unity",
+      "pause": true,
+      "documents": 198,
+      "pauseObjects": 17,
+      "newlyUpdated": true,
+      "originalGameDataUnchanged": true
+    },
+    {
+      "scene": "Assets/Scenes/Nivel 3 - escenas/N3 - 5Camila.unity",
+      "pause": true,
+      "documents": 372,
+      "pauseObjects": 17,
+      "newlyUpdated": true,
+      "originalGameDataUnchanged": true
+    },
+    {
+      "scene": "Assets/Scenes/Puntuacion.unity",
+      "pause": false,
+      "documents": 141,
+      "pauseObjects": 0,
+      "newlyUpdated": false,
+      "originalGameDataUnchanged": true
+    },
+    {
+      "scene": "Assets/Scenes/SampleScene.unity",
+      "pause": true,
+      "documents": 84,
+      "pauseObjects": 17,
+      "newlyUpdated": true,
+      "originalGameDataUnchanged": true
+    }
+  ],
+  "updatedScenes": 18,
+  "pauseScenes": 19,
+  "protectedFiles": 2177,
+  "unchangedOriginalGameDocuments": 5212
+}
