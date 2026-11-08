@@ -52,6 +52,9 @@ public class Tijeras : MonoBehaviour, IPointerClickHandler
     private RectTransform rect;
     private Canvas canvas;
     private Vector3 escalaNormal;
+    private Vector2 posicionInicial;
+    private Quaternion rotacionInicial;
+    private int indiceHermanoInicial;
     private Coroutine rutina;
     private Coroutine rutinaCorte;
     private bool inicializado;
@@ -72,6 +75,9 @@ public class Tijeras : MonoBehaviour, IPointerClickHandler
         rect = GetComponent<RectTransform>();
         canvas = GetComponentInParent<Canvas>();
         escalaNormal = transform.localScale;
+        posicionInicial = rect.anchoredPosition;
+        rotacionInicial = rect.localRotation;
+        indiceHermanoInicial = transform.GetSiblingIndex();
         if (imagenAbierta == null) imagenAbierta = imagen.sprite;
         inicializado = true;
     }
@@ -79,9 +85,16 @@ public class Tijeras : MonoBehaviour, IPointerClickHandler
     public void Mostrar()
     {
         Inicializar();
+        StopAllCoroutines();
+        rutina = rutinaCorte = null;
         mostrando = true;
         Tomadas = false;
+        Disponibles = false;
         habilitadas = false;
+        rect.anchoredPosition = posicionInicial;
+        rect.localRotation = rotacionInicial;
+        transform.localScale = escalaNormal;
+        transform.SetSiblingIndex(indiceHermanoInicial);
         gameObject.SetActive(true);
         imagen.sprite = imagenAbierta;
         imagen.raycastTarget = true;

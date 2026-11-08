@@ -31,13 +31,44 @@ public class YatulCortable : MonoBehaviour, IPointerClickHandler
     private Image imagen;
     private RectTransform rect;
     private Coroutine sacudida;
+    private Sprite spriteOriginal;
+    private Color colorOriginal;
+    private Quaternion rotacionOriginal;
+    private bool imagenHabilitadaOriginal, raycastOriginal, inicializado;
+    private GameObject piezaCortada;
 
-    private void Awake()
+    private void Awake() => Inicializar();
+
+    private void Inicializar()
     {
+        if (inicializado) return;
         imagen = GetComponent<Image>();
         rect = GetComponent<RectTransform>();
+        spriteOriginal = imagen.sprite;
+        colorOriginal = imagen.color;
+        imagenHabilitadaOriginal = imagen.enabled;
+        raycastOriginal = imagen.raycastTarget;
+        rotacionOriginal = rect.localRotation;
         if (corteManager == null) corteManager = GetComponentInParent<CorteManager>();
         if (lineaCorte == null) lineaCorte = GetComponentInChildren<LineaCorte>(true);
+        inicializado = true;
+    }
+
+    public void Reiniciar()
+    {
+        Inicializar();
+        StopAllCoroutines();
+        sacudida = null;
+        if (piezaCortada != null) Destroy(piezaCortada);
+        piezaCortada = null;
+        Cortado = false;
+        Marcado = false;
+        if (lineaCorte != null) lineaCorte.Ocultar();
+        imagen.sprite = spriteOriginal;
+        imagen.color = colorOriginal;
+        imagen.enabled = imagenHabilitadaOriginal;
+        imagen.raycastTarget = raycastOriginal;
+        rect.localRotation = rotacionOriginal;
     }
 
     public void OnPointerClick(PointerEventData eventData)
@@ -64,6 +95,7 @@ public class YatulCortable : MonoBehaviour, IPointerClickHandler
 
         // Copia de la planta que se cae
         GameObject pieza = new GameObject("PiezaCortada", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+        piezaCortada = pieza;
         RectTransform r = pieza.GetComponent<RectTransform>();
         r.SetParent(rect.parent, false);
         r.anchorMin = rect.anchorMin;
@@ -120,6 +152,7 @@ public class YatulCortable : MonoBehaviour, IPointerClickHandler
         }
 
         Destroy(pieza.gameObject);
+        piezaCortada = null;
     }
 
     private IEnumerator Sacudir()

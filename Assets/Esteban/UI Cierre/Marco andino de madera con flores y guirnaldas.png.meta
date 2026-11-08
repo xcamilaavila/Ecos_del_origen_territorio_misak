@@ -1,0 +1,1170 @@
+fileFormatVersion: 2
+guid: 6e3245a1d6a292d48ab4e074b3c02301
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1412308521939383646
+    second: Marco andino de madera con flores y guirnaldas_0
+  - first:
+      213: 2793359278479038055
+    second: Marco andino de madera con flores y guirnaldas_1
+  - first:
+      213: 7258649024144598654
+    second: Marco andino de madera con flores y guirnaldas_2
+  - first:
+      213: 7381591964414193955
+    second: Marco andino de madera con flores y guirnaldas_3
+  - first:
+      213: 1895401197686554618
+    second: Marco andino de madera con flores y guirnaldas_4
+  - first:
+      213: -5538718393306275410
+    second: Marco andino de madera con flores y guirnaldas_5
+  - first:
+      213: 1796136476535591331
+    second: Marco andino de madera con flores y guirnaldas_6
+  - first:
+      213: -5335013250310895467
+    second: Marco andino de madera con flores y guirnaldas_7
+  - first:
+      213: 3725906455133897404
+    second: Marco andino de madera con flores y guirnaldas_8
+  - first:
+      213: 6491948861661067960
+    second: Marco andino de madera con flores y guirnaldas_9
+  - first:
+      213: -4189284891843276904
+    second: Marco andino de madera con flores y guirnaldas_10
+  - first:
+      213: -9051850307482996732
+    second: Marco andino de madera con flores y guirnaldas_11
+  - first:
+      213: -2606790047421840700
+    second: Marco andino de madera con flores y guirnaldas_12
+  - first:
+      213: -5977752788703711426
+    second: Marco andino de madera con flores y guirnaldas_13
+  - first:
+      213: 1057174973177730420
+    second: Marco andino de madera con flores y guirnaldas_14
+  - first:
+      213: -519968177272239863
+    second: Marco andino de madera con flores y guirnaldas_15
+  - first:
+      213: -1910635458742613852
+    second: Marco andino de madera con flores y guirnaldas_16
+  - first:
+      213: 1337771544002566472
+    second: Marco andino de madera con flores y guirnaldas_17
+  - first:
+      213: 4799684379394794489
+    second: Marco andino de madera con flores y guirnaldas_18
+  - first:
+      213: 7273584315760745382
+    second: Marco andino de madera con flores y guirnaldas_19
+  - first:
+      213: 4741056726306170726
+    second: Marco andino de madera con flores y guirnaldas_20
+  - first:
+      213: -1726786437891604952
+    second: Marco andino de madera con flores y guirnaldas_21
+  - first:
+      213: -6165533317105799632
+    second: Marco andino de madera con flores y guirnaldas_22
+  - first:
+      213: 8203118236243896724
+    second: Marco andino de madera con flores y guirnaldas_23
+  - first:
+      213: 5093121654733312151
+    second: Marco andino de madera con flores y guirnaldas_24
+  - first:
+      213: 5391629344878765866
+    second: Marco andino de madera con flores y guirnaldas_25
+  - first:
+      213: 6918782829429471321
+    second: Marco andino de madera con flores y guirnaldas_26
+  - first:
+      213: -5357365181259510334
+    second: Marco andino de madera con flores y guirnaldas_27
+  - first:
+      213: 5478673817863820033
+    second: Marco andino de madera con flores y guirnaldas_28
+  - first:
+      213: -1817009132299528821
+    second: Marco andino de madera con flores y guirnaldas_29
+  - first:
+      213: 4533294786064815470
+    second: Marco andino de madera con flores y guirnaldas_30
+  - first:
+      213: 1145954432780155950
+    second: Marco andino de madera con flores y guirnaldas_31
+  - first:
+      213: -2622380390531272881
+    second: Marco andino de madera con flores y guirnaldas_32
+  - first:
+      213: -5803667572845021681
+    second: Marco andino de madera con flores y guirnaldas_33
+  - first:
+      213: 6852810328602255739
+    second: Marco andino de madera con flores y guirnaldas_34
+  - first:
+      213: 8572122846409544144
+    second: Marco andino de madera con flores y guirnaldas_35
+  - first:
+      213: 2721987525948205469
+    second: Marco andino de madera con flores y guirnaldas_36
+  - first:
+      213: -2557245708887927967
+    second: Marco andino de madera con flores y guirnaldas_37
+  - first:
+      213: -5329758467972827049
+    second: Marco andino de madera con flores y guirnaldas_38
+  - first:
+      213: -3630571452140468065
+    second: Marco andino de madera con flores y guirnaldas_39
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Marco andino de madera con flores y guirnaldas_0
+      rect:
+        serializedVersion: 2
+        x: 374
+        y: 1053
+        width: 47
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2aacb8cc1e8766ce0800000000000000
+      internalID: -1412308521939383646
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Marco andino de madera con flores y guirnaldas_1
+      rect:
+        serializedVersion: 2
+        x: 541
+        y: 1038
+        width: 23
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 766d8c3c67104c620800000000000000
+      internalID: 2793359278479038055
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Marco andino de madera con flores y guirnaldas_2
+      rect:
+        serializedVersion: 2
+        x: 563
+        y: 943
+        width: 273
+        height: 127
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e76ef5954d6ebb460800000000000000
+      internalID: 7258649024144598654
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Marco andino de madera con flores y guirnaldas_3
+      rect:
+        serializedVersion: 2
+        x: 641
+        y: 1050
+        width: 20
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32139c348cea07660800000000000000
+      internalID: 7381591964414193955
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Marco andino de madera con flores y guirnaldas_4
+      rect:
+        serializedVersion: 2
+        x: 752
+        y: 1052
+        width: 11
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: afff4f6d851dd4a10800000000000000
+      internalID: 1895401197686554618
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Marco andino de madera con flores y guirnaldas_5
+      rect:
+        serializedVersion: 2
+        x: 772
+        y: 1059
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea1ae0877f48223b0800000000000000
+      internalID: -5538718393306275410
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Marco andino de madera con flores y guirnaldas_6
+      rect:
+        serializedVersion: 2
+        x: 780
+        y: 1056
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a1960ceb982de810800000000000000
+      internalID: 1796136476535591331
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Marco andino de madera con flores y guirnaldas_7
+      rect:
+        serializedVersion: 2
+        x: 786
+        y: 1050
+        width: 22
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 598873707b936f5b0800000000000000
+      internalID: -5335013250310895467
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Marco andino de madera con flores y guirnaldas_8
+      rect:
+        serializedVersion: 2
+        x: 824
+        y: 945
+        width: 108
+        height: 134
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb247942e2415b330800000000000000
+      internalID: 3725906455133897404
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Marco andino de madera con flores y guirnaldas_9
+      rect:
+        serializedVersion: 2
+        x: 931
+        y: 1060
+        width: 13
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ba3f470819081a50800000000000000
+      internalID: 6491948861661067960
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Marco andino de madera con flores y guirnaldas_10
+      rect:
+        serializedVersion: 2
+        x: 957
+        y: 1039
+        width: 50
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89f45ce269bacd5c0800000000000000
+      internalID: -4189284891843276904
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Marco andino de madera con flores y guirnaldas_11
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 15
+        width: 1448
+        height: 1024
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4003776aa1e516280800000000000000
+      internalID: -9051850307482996732
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Marco andino de madera con flores y guirnaldas_12
+      rect:
+        serializedVersion: 2
+        x: 263
+        y: 1014
+        width: 10
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c2c5636342d2dbd0800000000000000
+      internalID: -2606790047421840700
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Marco andino de madera con flores y guirnaldas_13
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 1018
+        width: 6
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3fe63a9281ca0da0800000000000000
+      internalID: -5977752788703711426
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Marco andino de madera con flores y guirnaldas_14
+      rect:
+        serializedVersion: 2
+        x: 463
+        y: 1010
+        width: 21
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47511b57907dbae00800000000000000
+      internalID: 1057174973177730420
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Marco andino de madera con flores y guirnaldas_15
+      rect:
+        serializedVersion: 2
+        x: 533
+        y: 1004
+        width: 31
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9094e2b92b3b8c8f0800000000000000
+      internalID: -519968177272239863
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Marco andino de madera con flores y guirnaldas_16
+      rect:
+        serializedVersion: 2
+        x: 941
+        y: 1014
+        width: 7
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a8816a5c2f0c75e0800000000000000
+      internalID: -1910635458742613852
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Marco andino de madera con flores y guirnaldas_17
+      rect:
+        serializedVersion: 2
+        x: 967
+        y: 1016
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84916e6a128b09210800000000000000
+      internalID: 1337771544002566472
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Marco andino de madera con flores y guirnaldas_18
+      rect:
+        serializedVersion: 2
+        x: 971
+        y: 988
+        width: 46
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f361d36387eb9240800000000000000
+      internalID: 4799684379394794489
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Marco andino de madera con flores y guirnaldas_19
+      rect:
+        serializedVersion: 2
+        x: 440
+        y: 1010
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ab95c8e566f0f460800000000000000
+      internalID: 7273584315760745382
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Marco andino de madera con flores y guirnaldas_20
+      rect:
+        serializedVersion: 2
+        x: 450
+        y: 1006
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 667a47f29fd9bc140800000000000000
+      internalID: 4741056726306170726
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Marco andino de madera con flores y guirnaldas_21
+      rect:
+        serializedVersion: 2
+        x: 412
+        y: 1000
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82e328632e83908e0800000000000000
+      internalID: -1726786437891604952
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Marco andino de madera con flores y guirnaldas_22
+      rect:
+        serializedVersion: 2
+        x: 418
+        y: 996
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03ea21f4d10af6aa0800000000000000
+      internalID: -6165533317105799632
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Marco andino de madera con flores y guirnaldas_23
+      rect:
+        serializedVersion: 2
+        x: 425
+        y: 998
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 499a8d9e29457d170800000000000000
+      internalID: 8203118236243896724
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Marco andino de madera con flores y guirnaldas_24
+      rect:
+        serializedVersion: 2
+        x: 935
+        y: 1000
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7909a3419276ea640800000000000000
+      internalID: 5093121654733312151
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Marco andino de madera con flores y guirnaldas_25
+      rect:
+        serializedVersion: 2
+        x: 1000
+        y: 971
+        width: 53
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a272216b25ae2da40800000000000000
+      internalID: 5391629344878765866
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Marco andino de madera con flores y guirnaldas_26
+      rect:
+        serializedVersion: 2
+        x: 1162
+        y: 992
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 958373a7354740060800000000000000
+      internalID: 6918782829429471321
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Marco andino de madera con flores y guirnaldas_27
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 50
+        width: 19
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2cd0bfe80c0d6a5b0800000000000000
+      internalID: -5357365181259510334
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Marco andino de madera con flores y guirnaldas_28
+      rect:
+        serializedVersion: 2
+        x: 113
+        y: 66
+        width: 21
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10391026fc8280c40800000000000000
+      internalID: 5478673817863820033
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Marco andino de madera con flores y guirnaldas_29
+      rect:
+        serializedVersion: 2
+        x: 165
+        y: 50
+        width: 27
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8555a332dfa8c6e0800000000000000
+      internalID: -1817009132299528821
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Marco andino de madera con flores y guirnaldas_30
+      rect:
+        serializedVersion: 2
+        x: 356
+        y: 48
+        width: 16
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e651689e69f79ee30800000000000000
+      internalID: 4533294786064815470
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Marco andino de madera con flores y guirnaldas_31
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 54
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2c35ae2c7f37ef00800000000000000
+      internalID: 1145954432780155950
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Marco andino de madera con flores y guirnaldas_32
+      rect:
+        serializedVersion: 2
+        x: 979
+        y: 54
+        width: 14
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4fee64cdee6b9bd0800000000000000
+      internalID: -2622380390531272881
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Marco andino de madera con flores y guirnaldas_33
+      rect:
+        serializedVersion: 2
+        x: 1096
+        y: 52
+        width: 13
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f067e16771b357fa0800000000000000
+      internalID: -5803667572845021681
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Marco andino de madera con flores y guirnaldas_34
+      rect:
+        serializedVersion: 2
+        x: 190
+        y: 48
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b712775afa21a1f50800000000000000
+      internalID: 6852810328602255739
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Marco andino de madera con flores y guirnaldas_35
+      rect:
+        serializedVersion: 2
+        x: 249
+        y: 35
+        width: 22
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d1504fcf4c46f670800000000000000
+      internalID: 8572122846409544144
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Marco andino de madera con flores y guirnaldas_36
+      rect:
+        serializedVersion: 2
+        x: 370
+        y: 50
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d99ef2fab3176c520800000000000000
+      internalID: 2721987525948205469
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Marco andino de madera con flores y guirnaldas_37
+      rect:
+        serializedVersion: 2
+        x: 392
+        y: 56
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 163d75e9396d28cd0800000000000000
+      internalID: -2557245708887927967
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Marco andino de madera con flores y guirnaldas_38
+      rect:
+        serializedVersion: 2
+        x: 1084
+        y: 46
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75879d169e4e806b0800000000000000
+      internalID: -5329758467972827049
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Marco andino de madera con flores y guirnaldas_39
+      rect:
+        serializedVersion: 2
+        x: 985
+        y: 35
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f984e77ff7e9d9dc0800000000000000
+      internalID: -3630571452140468065
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Marco andino de madera con flores y guirnaldas_0: -1412308521939383646
+      Marco andino de madera con flores y guirnaldas_1: 2793359278479038055
+      Marco andino de madera con flores y guirnaldas_10: -4189284891843276904
+      Marco andino de madera con flores y guirnaldas_11: -9051850307482996732
+      Marco andino de madera con flores y guirnaldas_12: -2606790047421840700
+      Marco andino de madera con flores y guirnaldas_13: -5977752788703711426
+      Marco andino de madera con flores y guirnaldas_14: 1057174973177730420
+      Marco andino de madera con flores y guirnaldas_15: -519968177272239863
+      Marco andino de madera con flores y guirnaldas_16: -1910635458742613852
+      Marco andino de madera con flores y guirnaldas_17: 1337771544002566472
+      Marco andino de madera con flores y guirnaldas_18: 4799684379394794489
+      Marco andino de madera con flores y guirnaldas_19: 7273584315760745382
+      Marco andino de madera con flores y guirnaldas_2: 7258649024144598654
+      Marco andino de madera con flores y guirnaldas_20: 4741056726306170726
+      Marco andino de madera con flores y guirnaldas_21: -1726786437891604952
+      Marco andino de madera con flores y guirnaldas_22: -6165533317105799632
+      Marco andino de madera con flores y guirnaldas_23: 8203118236243896724
+      Marco andino de madera con flores y guirnaldas_24: 5093121654733312151
+      Marco andino de madera con flores y guirnaldas_25: 5391629344878765866
+      Marco andino de madera con flores y guirnaldas_26: 6918782829429471321
+      Marco andino de madera con flores y guirnaldas_27: -5357365181259510334
+      Marco andino de madera con flores y guirnaldas_28: 5478673817863820033
+      Marco andino de madera con flores y guirnaldas_29: -1817009132299528821
+      Marco andino de madera con flores y guirnaldas_3: 7381591964414193955
+      Marco andino de madera con flores y guirnaldas_30: 4533294786064815470
+      Marco andino de madera con flores y guirnaldas_31: 1145954432780155950
+      Marco andino de madera con flores y guirnaldas_32: -2622380390531272881
+      Marco andino de madera con flores y guirnaldas_33: -5803667572845021681
+      Marco andino de madera con flores y guirnaldas_34: 6852810328602255739
+      Marco andino de madera con flores y guirnaldas_35: 8572122846409544144
+      Marco andino de madera con flores y guirnaldas_36: 2721987525948205469
+      Marco andino de madera con flores y guirnaldas_37: -2557245708887927967
+      Marco andino de madera con flores y guirnaldas_38: -5329758467972827049
+      Marco andino de madera con flores y guirnaldas_39: -3630571452140468065
+      Marco andino de madera con flores y guirnaldas_4: 1895401197686554618
+      Marco andino de madera con flores y guirnaldas_5: -5538718393306275410
+      Marco andino de madera con flores y guirnaldas_6: 1796136476535591331
+      Marco andino de madera con flores y guirnaldas_7: -5335013250310895467
+      Marco andino de madera con flores y guirnaldas_8: 3725906455133897404
+      Marco andino de madera con flores y guirnaldas_9: 6491948861661067960
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -114,6 +114,25 @@ public class SonidosNivel : MonoBehaviour
         instancia.StartCoroutine(instancia.Fundir(instancia.fuenteAmbiente, 0f, segundos));
     }
 
+    public static void ReanudarFondoNoche()
+    {
+        if (instancia == null) return;
+        // Cancela también los fundidos de la derrota que todavía no hayan terminado.
+        instancia.StopAllCoroutines();
+        if (instancia.musicaFondo != null)
+        {
+            instancia.fuenteMusica.clip = instancia.musicaFondo;
+            instancia.fuenteMusica.volume = instancia.volumenMusica;
+            if (!instancia.fuenteMusica.isPlaying) instancia.fuenteMusica.Play();
+        }
+        if (instancia.ambienteNoche != null)
+        {
+            instancia.fuenteAmbiente.clip = instancia.ambienteNoche;
+            instancia.fuenteAmbiente.volume = instancia.volumenAmbiente;
+            if (!instancia.fuenteAmbiente.isPlaying) instancia.fuenteAmbiente.Play();
+        }
+    }
+
     // ---------- Interno ----------
 
     private AudioClip Clip(Sonido s)

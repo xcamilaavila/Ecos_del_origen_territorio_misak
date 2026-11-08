@@ -96,6 +96,17 @@ public class CorteManager : MonoBehaviour
         rutinaMarcas = null;
     }
 
+    public void Reiniciar()
+    {
+        Desactivar();
+        foreach (YatulCortable yatul in GetComponentsInChildren<YatulCortable>(true))
+            yatul.Reiniciar();
+        Cortados = 0;
+        HuboCorteIncorrecto = false;
+        marcadas = 0;
+        ElegirObjetivos();
+    }
+
     public IEnumerator EsperarTodos()
     {
         while (global::Santiago.Pausa.PausaGlobal.Suspendido) yield return null;

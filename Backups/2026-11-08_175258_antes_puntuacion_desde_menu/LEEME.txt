@@ -1,0 +1,13 @@
+Puntuacion desde menu - 8 de noviembre de 2026
+
+Solicitud: usar el boton que antes se llamaba Button_Salir, cuyo sprite actual dice Puntuacion, para abrir directamente la tabla de los seis mejores registros. No debe permitir introducir nombre ni guardar una partida durante la consulta. Volver al inicio regresa a N1 - 1Juanfe. Al acabar el videojuego se conserva el flujo normal de registro.
+
+Cambios:
+- Nuevo Assets/Santiago/Scripts/BotonPuntuacionMenu.cs y su .meta. Conecta el evento del Button existente y solicita el modo de consulta. Se asigna Puntuacion como escena destino.
+- N1 - 1Juanfe.unity: se agrega solamente ese componente al objeto existente Button_Salir, sin modificar sprite ni RectTransform. Su evento OnClick estaba vacio; no se conserva ninguna accion de salir porque no habia una conectada.
+- CierreExperiencia.cs: solicitud temporal que se consume al cargar la escena; abre clasificacion directamente en modo de consulta. Continuar, Registrar y Mostrar no abren el registro ni guardan datos durante ese modo. Al cargar normalmente Puntuacion sigue activo el cierre final y su registro de nombre. La tabla conserva el limite de seis y orden de menor tiempo.
+- Puntuacion.unity se conserva byte por byte.
+
+Pruebas: 80 comprobaciones correctas en Play Mode de Unity 6000.5.10f1, sin errores del juego. Se verifica raycast y clic real del Button del menu; solo tabla visible; no se detiene el cronometro por consultar; intentos de abrir registro/registrar no alteran los datos; vuelta al menu y consulta repetida; posterior entrada normal que permite registrar una nueva partida; ranking ordenado con seis puestos; consulta sin registros y retorno. PlayerPrefs pertenece a la copia temporal VerificacionRanking / PruebaRankingSeis: no se borran ni alteran registros del proyecto original.
+
+Respaldo: las rutas relativas guardadas aqui contienen las versiones previas del menu, de la escena Puntuacion y de CierreExperiencia.cs. Para revertir solo este cambio, restaurar menu y controlador previos; retirar unicamente el nuevo BotonPuntuacionMenu.cs y su .meta. No reemplazar la escena Puntuacion si posteriormente se editaron sus elementos: en esta intervencion no se modifico.

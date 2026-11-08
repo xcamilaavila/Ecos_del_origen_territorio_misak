@@ -173,7 +173,7 @@ public static class ConstruirPantallasCierre
         so.FindProperty("contenedorFilas").objectReferenceValue = contenido;
         so.FindProperty("plantillaFila").objectReferenceValue = filaComp;
         so.FindProperty("botonMenu").objectReferenceValue = botonMenu;
-        so.FindProperty("puestosVisibles").intValue = 10;
+        so.FindProperty("puestosVisibles").intValue = 6;
         if (string.IsNullOrEmpty(so.FindProperty("escenaMenu").stringValue))
             so.FindProperty("escenaMenu").stringValue = "N1 - 1Juanfe";
         so.ApplyModifiedPropertiesWithoutUndo();

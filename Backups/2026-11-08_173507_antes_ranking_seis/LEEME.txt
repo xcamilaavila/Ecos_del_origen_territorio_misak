@@ -1,0 +1,12 @@
+Ranking de seis mejores tiempos - 8 de noviembre de 2026
+
+Archivos modificados:
+- Assets/Scenes/Puntuacion.unity: solamente puestosVisibles cambia de 10 a 6. Se verifica que todos los demas contenidos del archivo permanecen iguales, incluidos sprites, textos y RectTransform reorganizados por el usuario.
+- Assets/Esteban/Scripts esteban/Cierre/CierreExperiencia.cs: valor predeterminado 6; se retira la fila adicional del jugador que quedaba fuera del grupo visible, tanto en la UI real como en la interfaz de prueba. Se elimina el metodo de posicion que quedo sin uso.
+- Assets/Esteban/Scripts esteban/Cierre/Editor/ConstruirPantallasCierre.cs: su valor predeterminado tambien queda en 6 para no reintroducir el limite de 10 al regenerar pantallas. No se ejecuta el generador ni se redibuja la escena.
+
+RegistroRanking.cs no cambia: ya ordena numericamente por segundos ascendentes y desempata por fecha (anterior primero). Todos los registros se conservan en PlayerPrefs; solo se limita la presentacion a los seis mejores. Un registro fuera de ese grupo no produce una septima fila.
+
+Verificacion: 123 comprobaciones correctas en Play Mode de Unity 6000.5.10f1 con la escena actual, sus plantillas y textos. Se prueban 0, 3, 8, 9 y 10 registros; orden de tiempos; empate; registro nuevo que queda fuera; registro nuevo mas rapido que llega al primer lugar; recarga de escena y persistencia. Sin errores del juego. Los datos de prueba se guardan bajo companyName VerificacionRanking y productName PruebaRankingSeis, en la copia temporal; no se leen ni se borran las puntuaciones del proyecto original.
+
+Las rutas relativas de esta carpeta guardan las versiones previas de los tres archivos para restaurar este cambio si fuera necesario.

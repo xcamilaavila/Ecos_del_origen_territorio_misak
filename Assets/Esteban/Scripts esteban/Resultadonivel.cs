@@ -12,6 +12,9 @@ using UnityEngine.UI;
 // y al mismo tiempo suena la voz del guía (si está asignada).
 public class ResultadoNivel : MonoBehaviour
 {
+    [Header("Reinicio de la mecánica")]
+    [SerializeField] private DiaNochePrueba flujoNivel;
+
     [Header("Panel Ganaste")]
     [SerializeField] private GameObject panelGanaste;
     [Tooltip("Texto del globo del guía dentro del panel de ganaste.")]
@@ -63,7 +66,7 @@ public class ResultadoNivel : MonoBehaviour
         if (panelPerdiste != null) panelPerdiste.SetActive(false);
 
         if (botonReintentar != null) botonReintentar.onClick.AddListener(Reintentar);
-        if (botonRepetir != null) botonRepetir.onClick.AddListener(Reintentar);
+        if (botonRepetir != null && botonRepetir != botonReintentar) botonRepetir.onClick.AddListener(Reintentar);
         if (botonContinuar != null) botonContinuar.onClick.AddListener(Continuar);
     }
 
@@ -99,9 +102,24 @@ public class ResultadoNivel : MonoBehaviour
 
     public void Reintentar()
     {
-        DetenerVoz();
+        if (global::Santiago.Pausa.PausaGlobal.Suspendido) return;
+        if ((panelPerdiste == null || !panelPerdiste.activeSelf) &&
+            (panelGanaste == null || !panelGanaste.activeSelf)) return;
+        if (flujoNivel == null)
+        {
+            Debug.LogError("Reintentar: asigna el flujo DiaNochePrueba del nivel.", this);
+            return;
+        }
         SonidosNivel.Reproducir(SonidosNivel.Sonido.Boton);
-        StartCoroutine(CargarEscena(SceneManager.GetActiveScene().name));
+        flujoNivel.ReiniciarMinijuego();
+    }
+
+    public void OcultarResultados()
+    {
+        StopAllCoroutines();
+        DetenerVoz();
+        if (panelGanaste != null) panelGanaste.SetActive(false);
+        if (panelPerdiste != null) panelPerdiste.SetActive(false);
     }
 
     public void Continuar()

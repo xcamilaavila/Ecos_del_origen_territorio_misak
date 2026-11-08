@@ -96,6 +96,12 @@ public class DiaNochePrueba : MonoBehaviour
             yield break;
         }
 
+        yield return global::Santiago.Pausa.PausaGlobal.Esperar(JugarMinijuego());
+    }
+
+    // El primer intento y los reintentos comparten el mismo cartel y la misma mecánica.
+    private IEnumerator JugarMinijuego()
+    {
         // ---------- JUEGO ----------
         if (cartelComienza != null)
         {
@@ -145,6 +151,30 @@ public class DiaNochePrueba : MonoBehaviour
                 if (resultado != null) resultado.MostrarPerdiste(false);
                 break;
         }
+    }
+
+    public void ReiniciarMinijuego()
+    {
+        if (tijeras == null || corteManager == null || lunaRecorrido == null) return;
+
+        StopAllCoroutines();
+        rutinaIntro = null;
+        introTerminada = true;
+        if (resultado != null) resultado.OcultarResultados();
+        if (dialogo != null) dialogo.Cerrar();
+        if (botonSaltar != null) botonSaltar.gameObject.SetActive(false);
+
+        corteManager.Reiniciar();
+        lunaRecorrido.Preparar();
+        diaNoche.PonerNoche();
+        if (luna != null) luna.MostrarYa();
+        cultivo.CrecerTodasYa();
+        tijeras.Ocultar();
+        herramientasMostradas = false;
+        MostrarHerramientas();
+        SonidosNivel.ReanudarFondoNoche();
+
+        StartCoroutine(JugarMinijuego());
     }
 
     private IEnumerator Intro()

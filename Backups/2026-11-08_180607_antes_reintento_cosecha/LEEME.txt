@@ -1,0 +1,17 @@
+Reintento de cosecha desde Comienza - 8 de noviembre de 2026
+
+Escena: Assets/Scenes/Nivel 1 - escenas/N1 - 4Esteban.unity
+
+El boton Reintentar ya no recarga la escena. ResultadoNivel llama a DiaNochePrueba.ReiniciarMinijuego; el primer intento y los reintentos comparten JugarMinijuego, que muestra el cartel configurado, espera su duracion y activa tijeras, cortes y recorrido lunar.
+
+Se restablecen las plantas originales (sprite, color, Image habilitada y raycasts), se eliminan fragmentos que aun esten cayendo, se cancelan sacudidas/corutinas anteriores, se limpian contadores y errores, se eligen objetivos y se muestra la primera marca. La luna vuelve al punto A, se restaura la noche, las plantas quedan crecidas y las tijeras regresan a su posicion original, sin estar tomadas ni habilitadas hasta terminar Comienza.
+
+Los resultados y sus voces/corutinas se cancelan, y el ambiente/musica vuelve a los volumenes configurados. Se cancelan los fundidos de la derrota para evitar que apaguen de nuevo el sonido. Se evita registrar dos veces el mismo listener cuando botonRepetir y botonReintentar son el mismo objeto, como ocurre en esta escena.
+
+La introduccion inicial, los dialogos y voces, la duracion guardada del cartel (1.5 segundos), la dificultad, los volumenes configurados, el cronometro general y la transicion de Continuar a N1 - 5 Camila-Santiago se conservan. No se cambian sprites, posiciones ni tamanos de la escena. Solo cambian dos documentos de la escena: referencia de ResultadoNivel al flujo y retirada de un evento persistente antiguo con destino nulo (PlantingGameManager.RetryRound).
+
+Scripts modificados: DiaNochePrueba.cs, Resultadonivel.cs, Cortemanager.cs, Yatulcortable.cs, Tijeras.cs y Sonidosnivel.cs, todos bajo Assets/Esteban/Scripts esteban. Las versiones anteriores estan guardadas aqui junto a la escena, con sus rutas relativas.
+
+Prueba: 116 comprobaciones correctas en Play Mode de Unity, sin errores del juego. Se prueban: primera entrada con intro; saltar la intro existente; corte correcto y derrota por corte incorrecto; Reintentar durante la narracion; limpieza de fragmentos aun animados; pausa y reanudacion durante Comienza; derrota por tiempo; reintento con fundido/animacion de derrota aun pendientes; restauracion de musica, marcas, plantas, luna y herramientas; y victoria posterior sin recargar la escena. El cronometro general no se reinicia. Las duraciones se acortan solo en memoria en la copia temporal para agilizar la prueba y se prolonga la caida de fragmentos para comprobar su limpieza; al probar la victoria se marcan los objetivos desde el helper para comprobar su corte y finalizacion sin esperar cada intervalo. No se guardan esos cambios en la escena real.
+
+El primer lanzamiento del helper temporal encontro APIs de identificacion obsoletas en Unity; se adapto solo el helper y la ejecucion posterior paso. No se incorporan helpers ni codigo de pruebas a Assets del proyecto original.

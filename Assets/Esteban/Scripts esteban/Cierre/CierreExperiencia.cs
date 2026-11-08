@@ -43,13 +43,15 @@ public class CierreExperiencia : MonoBehaviour
     [SerializeField] private Transform contenedorFilas;
     [Tooltip("Fila de plantilla, desactivada en la escena.")]
     [SerializeField] private FilaClasificacion plantillaFila;
-    [SerializeField] private int puestosVisibles = 10;
+    [SerializeField] private int puestosVisibles = 6;
     [SerializeField] private Button botonMenu;
     [Tooltip("Escena del menú principal. Si está vacío, carga la primera escena del Build Settings.")]
     [SerializeField] private string escenaMenu = "";
 
     private string idPartidaActual;
     private float tiempoPartida;
+    private static bool consultaPendiente;
+    private bool soloConsulta;
     private readonly List<GameObject> filasCreadas = new List<GameObject>();
 
     // Interfaz de prueba (solo si no hay paneles asignados)
@@ -60,8 +62,35 @@ public class CierreExperiencia : MonoBehaviour
 
     private bool UsaInterfazDePrueba => panelFinal == null && panelRegistro == null && panelClasificacion == null;
 
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ReiniciarConsulta() => consultaPendiente = false;
+
+    // Consulta desde el menú: no termina una partida ni permite guardar tiempos nuevos.
+    public static bool AbrirClasificacionDesdeMenu(string escena)
+    {
+        if (string.IsNullOrWhiteSpace(escena) || !Application.CanStreamedLevelBeLoaded(escena.Trim()))
+        {
+            Debug.LogError("Puntuación: asigna una escena válida y habilitada en la build.");
+            return false;
+        }
+
+        consultaPendiente = true;
+        try
+        {
+            SceneManager.LoadScene(escena.Trim());
+            return true;
+        }
+        catch
+        {
+            consultaPendiente = false;
+            throw;
+        }
+    }
+
     private void Awake()
     {
+        soloConsulta = consultaPendiente;
+        consultaPendiente = false;
         Ocultar(panelFinal);
         Ocultar(panelRegistro);
         Ocultar(panelClasificacion);
@@ -81,7 +110,8 @@ public class CierreExperiencia : MonoBehaviour
 
     private void Start()
     {
-        if (mostrarAlIniciar) Mostrar();
+        if (soloConsulta) MostrarClasificacion();
+        else if (mostrarAlIniciar) Mostrar();
     }
 
     // ------------------------------------------------------------
@@ -91,6 +121,11 @@ public class CierreExperiencia : MonoBehaviour
     // Llamar cuando termina la experiencia
     public void Mostrar()
     {
+        if (soloConsulta)
+        {
+            MostrarClasificacion();
+            return;
+        }
         CronometroPartida.Detener();
         tiempoPartida = CronometroPartida.Segundos;
         idPartidaActual = null;
@@ -108,6 +143,7 @@ public class CierreExperiencia : MonoBehaviour
     // Botón "Continuar": pasa al registro del nombre
     public void Continuar()
     {
+        if (soloConsulta) return;
         Ocultar(panelFinal);
         Mostrar(panelRegistro);
         paso = Paso.Registro;
@@ -127,7 +163,7 @@ public class CierreExperiencia : MonoBehaviour
     // Botón "Registrar mi progreso"
     public void Registrar()
     {
-        if (idPartidaActual != null) return; // ya se registró esta partida
+        if (soloConsulta || idPartidaActual != null) return; // consulta o partida ya registrada
 
         string texto = UsaInterfazDePrueba ? nombrePrueba : (campoNombre != null ? campoNombre.text : "");
         if (!ValidarNombre(texto, out string nombre, out string error))
@@ -192,6 +228,8 @@ public class CierreExperiencia : MonoBehaviour
 
     public void MostrarClasificacion()
     {
+        Ocultar(panelFinal);
+        Ocultar(panelRegistro);
         Mostrar(panelClasificacion);
         paso = Paso.Clasificacion;
         ConstruirTabla();
@@ -204,15 +242,9 @@ public class CierreExperiencia : MonoBehaviour
         if (plantillaFila == null || contenedorFilas == null) return;
 
         List<RegistroRanking.Registro> lista = RegistroRanking.ObtenerOrdenados();
-        int posicionJugador = PosicionDe(lista, idPartidaActual);
-
         int visibles = Mathf.Min(puestosVisibles, lista.Count);
         for (int i = 0; i < visibles; i++)
             CrearFila(i + 1, lista[i], lista[i].id == idPartidaActual);
-
-        // Si el jugador quedó fuera del top, se agrega al final con su posición real
-        if (posicionJugador > puestosVisibles)
-            CrearFila(posicionJugador, lista[posicionJugador - 1], true);
     }
 
     private void CrearFila(int posicion, RegistroRanking.Registro r, bool esJugador)
@@ -221,14 +253,6 @@ public class CierreExperiencia : MonoBehaviour
         fila.gameObject.SetActive(true);
         fila.Configurar(posicion, r.nombre, r.segundos, esJugador);
         filasCreadas.Add(fila.gameObject);
-    }
-
-    private static int PosicionDe(List<RegistroRanking.Registro> lista, string id)
-    {
-        if (string.IsNullOrEmpty(id)) return -1;
-        for (int i = 0; i < lista.Count; i++)
-            if (lista[i].id == id) return i + 1;
-        return -1;
     }
 
     // Botón "Volver al menú principal"
@@ -293,14 +317,8 @@ public class CierreExperiencia : MonoBehaviour
             case Paso.Clasificacion:
                 GUILayout.Label("[PRUEBA] Clasificación");
                 List<RegistroRanking.Registro> lista = RegistroRanking.ObtenerOrdenados();
-                int posJugador = PosicionDe(lista, idPartidaActual);
                 for (int i = 0; i < Mathf.Min(puestosVisibles, lista.Count); i++)
                     GUILayout.Label(FilaTexto(i + 1, lista[i]));
-                if (posJugador > puestosVisibles)
-                {
-                    GUILayout.Label("...");
-                    GUILayout.Label(FilaTexto(posJugador, lista[posJugador - 1]));
-                }
                 if (GUILayout.Button("Volver al menú principal", GUILayout.Height(40))) VolverAlMenu();
                 if (GUILayout.Button("Borrar registros (pruebas)")) BorrarRegistros();
                 break;

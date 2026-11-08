@@ -480,6 +480,7 @@ GameObject:
   - component: {fileID: 383398594}
   - component: {fileID: 383398593}
   - component: {fileID: 383398592}
+  - component: {fileID: 2400000010}
   m_Layer: 5
   m_Name: Button_Salir
   m_TagString: Untagged
@@ -570,7 +571,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 7775217849055549384, guid: 1d2aef7f4b1eb1340b2dd57cdb608754, type: 3}
+  m_Sprite: {fileID: 6746379531569260113, guid: 422995507d5875d4cbf069dda7cb32fd, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -4120,6 +4121,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 29d439c278c34d2ba529a1b7849448d7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &2400000010
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 383398590}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 64a2c1855e1048358071f72e3127834a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  escenaPuntuacion: Puntuacion
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
