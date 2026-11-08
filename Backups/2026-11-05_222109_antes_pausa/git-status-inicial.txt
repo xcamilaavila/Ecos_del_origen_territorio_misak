@@ -1,2 +1,0 @@
-?? Assets/Sprites/Objetos/Pausa.png
-?? Assets/Sprites/Objetos/Pausa.png.meta
