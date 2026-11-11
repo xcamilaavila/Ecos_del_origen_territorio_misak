@@ -7,7 +7,7 @@ using UnityEngine.UI;
 //   1. De día: el guía explica que hay que esperar a que la cosecha florezca con la noche.
 //   2. Se hace de noche, aparece la luna (en el Punto A) y crecen las plantas.
 //   3. El guía: los yatules crecieron, pero hay que esperar la luna menguante.
-//   4. (Aquí irá el cambio de la luna a menguante)
+//   4. La luna cambia de llena a menguante.
 //   5. El guía explica por qué se cosecha en luna menguante.
 //   6. Aparecen las tijeras y la primera marca de ejemplo; el guía explica el corte, el tiempo y dice "¡Vamos!".
 //  JUEGO:
@@ -167,7 +167,7 @@ public class DiaNochePrueba : MonoBehaviour
         corteManager.Reiniciar();
         lunaRecorrido.Preparar();
         diaNoche.PonerNoche();
-        if (luna != null) luna.MostrarYa();
+        if (luna != null) { luna.MostrarYa(); luna.PonerMenguanteYa(); }
         cultivo.CrecerTodasYa();
         tijeras.Ocultar();
         herramientasMostradas = false;
@@ -204,7 +204,12 @@ public class DiaNochePrueba : MonoBehaviour
         yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSeconds(pausaEntrePasos));
         yield return global::Santiago.Pausa.PausaGlobal.Esperar(Hablar(dialogoCrecieron));
 
-        // 4. Cambio de la luna a menguante (pendiente)
+        // 4. La luna pasa de llena a menguante
+        if (luna != null)
+        {
+            SonidosNivel.Reproducir(SonidosNivel.Sonido.Luna);
+            yield return global::Santiago.Pausa.PausaGlobal.Esperar(luna.CambiarAMenguante());
+        }
         yield return global::Santiago.Pausa.PausaGlobal.Esperar(new WaitForSeconds(pausaCambioLuna));
 
         // 5. Por qué en luna menguante
@@ -247,7 +252,7 @@ public class DiaNochePrueba : MonoBehaviour
 
         if (dialogo != null) dialogo.Cerrar();
         diaNoche.PonerNoche();
-        if (luna != null) luna.MostrarYa();
+        if (luna != null) { luna.MostrarYa(); luna.PonerMenguanteYa(); }
         cultivo.CrecerTodasYa();
         MostrarHerramientas();
 

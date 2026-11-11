@@ -9021,6 +9021,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LunaAparicion
   duracion: 1.2
+  spriteMenguante: {fileID: 2916426008262769119, guid: d56b7e2359928734ba3939868f3ac60f, type: 3}
+  duracionCambio: 1.6
 --- !u!114 &1930345859
 MonoBehaviour:
   m_ObjectHideFlags: 0
