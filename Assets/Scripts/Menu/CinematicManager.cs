@@ -17,7 +17,7 @@ public class DialogueLine
 
     [Header("Voz del Guía")]
     [Tooltip("Arrastra aquí el audio de la voz para esta línea. Si está vacío, solo se mostrará el texto.")]
-    public AudioClip audioVoz; // <-- NUEVO CAMPO
+    public AudioClip audioVoz;
 
     [Header("Fondo y música")]
     public Sprite fondoEscena;
@@ -31,6 +31,10 @@ public class CinematicManager : MonoBehaviour
     [Tooltip("Opcional. Dejar vacío si la escena no tiene menú")]
     [SerializeField] private GameObject panelMenu;
     [SerializeField] private GameObject panelCinematica;
+
+    [Header("Botón de Saltar Diálogo")]
+    [Tooltip("Botón para avanzar los diálogos manualmente. Se oculta al terminar la cinemática.")]
+    public GameObject botonSaltarDialogo; // <-- NUEVO CAMPO
 
     [Header("Fondo")]
     [SerializeField] private Image imagenFondo;
@@ -61,7 +65,7 @@ public class CinematicManager : MonoBehaviour
 
     [Header("Voz de los Diálogos")]
     [Tooltip("AudioSource exclusivo para las voces. No poner en Loop.")]
-    public AudioSource audioVozSource; // <-- NUEVO AUDIO SOURCE
+    public AudioSource audioVozSource;
 
     [Header("Diálogos")]
     [SerializeField] private DialogueLine[] dialogos;
@@ -100,6 +104,7 @@ public class CinematicManager : MonoBehaviour
         if (panelCinematica != null) panelCinematica.SetActive(true);
         if (panelUsuario != null) panelUsuario.SetActive(false);
         if (panelGuia != null) panelGuia.SetActive(false);
+        if (botonSaltarDialogo != null) botonSaltarDialogo.SetActive(true); // Mostrar botón
 
         IniciarMusica();
 
@@ -108,7 +113,7 @@ public class CinematicManager : MonoBehaviour
         SiguienteDialogo();
     }
 
-    // ----- Update (input tap/click) -----
+    // ----- Update (solo para Pausa) -----
     void Update()
     {
         // Manejo de Pausa Global
@@ -123,43 +128,23 @@ public class CinematicManager : MonoBehaviour
             if (audioVozSource != null && audioReproduciendo && !audioVozSource.isPlaying) audioVozSource.UnPause();
         }
 
-        if (!activa) return;
-        if (enTransicionFondo) return;
-
-        bool tap =
-            Input.GetMouseButtonDown(0) ||
-            (Input.touchCount > 0 && Input.GetTouch(0).phase == TouchPhase.Began);
-
-        if (!tap) return;
-
-        // LÓGICA DE SALTAR (TOUCH)
-        if (estaEscribiendo)
-        {
-            // Toque 1: Completar texto, detener voz e iniciar la espera
-            CompletarTipeo();
-            DetenerVoz();
-
-            if (!esperandoAvanceAuto) IniciarEsperaAuto();
-        }
-        else if (audioReproduciendo)
-        {
-            // Texto ya terminó, pero la voz sigue: Detener voz y avanzar inmediatamente
-            DetenerVoz();
-            CancelarEsperaAuto();
-            SiguienteDialogo();
-        }
-        else if (esperandoAvanceAuto)
-        {
-            // Toque 2: Avanzar inmediatamente saltándose los 2 segundos
-            CancelarEsperaAuto();
-            SiguienteDialogo();
-        }
-        else
-        {
-            // Avance normal por toque
-            SiguienteDialogo();
-        }
+        // Ya no hay detección de clics aquí, todo se maneja con el botón o de forma automática.
     }
+
+    // ----- MÉTODO PARA EL BOTÓN DE SALTAR -----
+    public void BotonSaltarDialogo()
+    {
+        if (!activa) return;
+
+        // Detenemos tipeo, voz y esperas
+        CompletarTipeo();
+        DetenerVoz();
+        CancelarEsperaAuto();
+
+        // Avanzamos al siguiente diálogo
+        SiguienteDialogo();
+    }
+    // ------------------------------------------
 
     // ----- Avanzar diálogo -----
     void SiguienteDialogo()
@@ -185,7 +170,7 @@ public class CinematicManager : MonoBehaviour
     void MostrarLinea(DialogueLine linea)
     {
         DetenerTipeo();
-        DetenerVoz(); // Asegura que no se superpongan voces
+        DetenerVoz();
         CancelarEsperaAuto();
 
         // 1) Fondo
@@ -299,8 +284,10 @@ public class CinematicManager : MonoBehaviour
 
     IEnumerator EsperarFinVozYTexto()
     {
-        // El bucle se ejecuta mientras el texto se esté escribiendo O el audio esté sonando
-        while (estaEscribiendo || audioReproduciendo)
+        float tiempoSeguridad = 30f;
+        float tiempoTranscurrido = 0f;
+
+        while ((estaEscribiendo || audioReproduciendo) && tiempoTranscurrido < tiempoSeguridad)
         {
             if (global::Santiago.Pausa.PausaGlobal.Suspendido)
             {
@@ -308,16 +295,21 @@ public class CinematicManager : MonoBehaviour
                 continue;
             }
 
-            // Si el audio terminó de forma natural (no fue interrumpido)
-            if (audioReproduciendo && audioVozSource != null && !audioVozSource.isPlaying)
+            if (audioReproduciendo)
             {
-                audioReproduciendo = false;
+                if (audioVozSource == null || !audioVozSource.isPlaying)
+                {
+                    audioReproduciendo = false;
+                }
             }
 
+            tiempoTranscurrido += Time.deltaTime;
             yield return global::Santiago.Pausa.PausaGlobal.Esperar(null);
         }
 
-        // Si no se ha iniciado la espera por un toque del jugador, la iniciamos
+        audioReproduciendo = false;
+        estaEscribiendo = false;
+
         if (!esperandoAvanceAuto && activa)
         {
             IniciarEsperaAuto();
@@ -547,6 +539,8 @@ public class CinematicManager : MonoBehaviour
     {
         activa = false;
         DetenerVoz();
+
+        if (botonSaltarDialogo != null) botonSaltarDialogo.SetActive(false); // Ocultar botón al terminar
 
         if (!string.IsNullOrEmpty(nombreEscenaJuego))
             SceneManager.LoadScene(nombreEscenaJuego);

@@ -72,6 +72,7 @@ public class GameManagerOveja : MonoBehaviour
 
     [Header("Tutorial - Panel")]
     public GameObject panelTutorial;
+    public GameObject botonSaltarDialogo;
 
     [Header("Tutorial - Guía")]
     public Image imagenGuiaTutorial;
@@ -153,17 +154,21 @@ public class GameManagerOveja : MonoBehaviour
             audioVozSource.playOnAwake = false;
         }
 
-        // --- ¡AQUÍ ESTÁ LA SOLUCIÓN! ---
-        // Iniciamos la música siempre, sin importar si hay tutorial o no
         IniciarMusicaTutorial();
 
         if (tutorialYaVisto)
             ejecutarTutorial = false;
 
         if (ejecutarTutorial && dialogosTutorial != null && dialogosTutorial.Length > 0)
+        {
             IniciarTutorial();
+        }
         else
+        {
+            // Si saltamos el tutorial, nos aseguramos de apagar el botón de saltar
+            if (botonSaltarDialogo != null) botonSaltarDialogo.SetActive(false);
             IniciarJuego();
+        }
     }
 
     void OcultarObjetosGameplay()
@@ -195,8 +200,8 @@ public class GameManagerOveja : MonoBehaviour
 
         if (panelTutorial != null) panelTutorial.SetActive(true);
         if (ovejaTutorialRenderer != null) ovejaTutorialRenderer.gameObject.SetActive(false);
+        if (botonSaltarDialogo != null) botonSaltarDialogo.SetActive(true);
 
-        // Eliminamos la llamada a IniciarMusicaTutorial() de aquí porque ya se llama en el Start()
         SiguienteDialogoTutorial();
     }
 
@@ -271,21 +276,17 @@ public class GameManagerOveja : MonoBehaviour
 
     void Update()
     {
-        if (tutorialActivo)
+        if (global::Santiago.Pausa.PausaGlobal.Suspendido)
         {
-            if (global::Santiago.Pausa.PausaGlobal.Suspendido)
-            {
-                if (audioVozSource != null && audioVozSource.isPlaying) audioVozSource.Pause();
-                return;
-            }
-            else
-            {
-                if (audioVozSource != null && audioReproduciendo && !audioVozSource.isPlaying) audioVozSource.UnPause();
-            }
-
-            ActualizarTutorial();
+            if (audioVozSource != null && audioVozSource.isPlaying) audioVozSource.Pause();
+            return;
         }
-        else if (terminado && panelVictoria != null && panelVictoria.activeSelf)
+        else
+        {
+            if (audioVozSource != null && audioReproduciendo && !audioVozSource.isPlaying) audioVozSource.UnPause();
+        }
+
+        if (terminado && panelVictoria != null && panelVictoria.activeSelf)
         {
             bool tap = Input.GetMouseButtonDown(0) || (Input.touchCount > 0 && Input.GetTouch(0).phase == TouchPhase.Began);
 
@@ -297,33 +298,15 @@ public class GameManagerOveja : MonoBehaviour
         }
     }
 
-    void ActualizarTutorial()
+    public void BotonSaltarDialogo()
     {
-        if (enTransicionFondo) return;
-        bool tap = Input.GetMouseButtonDown(0) || (Input.touchCount > 0 && Input.GetTouch(0).phase == TouchPhase.Began);
-        if (!tap) return;
+        if (!tutorialActivo) return;
 
-        if (estaEscribiendo)
-        {
-            CompletarTipeo();
-            DetenerVoz();
-            if (!esperandoAvanceAuto) IniciarEsperaAuto();
-        }
-        else if (audioReproduciendo)
-        {
-            DetenerVoz();
-            CancelarEsperaAuto();
-            SiguienteDialogoTutorial();
-        }
-        else if (esperandoAvanceAuto)
-        {
-            CancelarEsperaAuto();
-            SiguienteDialogoTutorial();
-        }
-        else
-        {
-            SiguienteDialogoTutorial();
-        }
+        CompletarTipeo();
+        DetenerVoz();
+        CancelarEsperaAuto();
+
+        SiguienteDialogoTutorial();
     }
 
     // ==================== LÓGICA DE VOZ Y ESPERA ====================
@@ -545,6 +528,7 @@ public class GameManagerOveja : MonoBehaviour
         DetenerVoz();
         if (panelTutorial != null) panelTutorial.SetActive(false);
         if (ovejaTutorialRenderer != null) ovejaTutorialRenderer.gameObject.SetActive(false);
+        if (botonSaltarDialogo != null) botonSaltarDialogo.SetActive(false);
 
         tutorialYaVisto = true;
 
@@ -571,6 +555,10 @@ public class GameManagerOveja : MonoBehaviour
         if (panelTutorial != null) panelTutorial.SetActive(false);
         if (panelDerrota != null) panelDerrota.SetActive(false);
         if (panelVictoria != null) panelVictoria.SetActive(false);
+
+        // --- MEDIDA DE SEGURIDAD EXTRA ---
+        // Asegurarnos de que el botón esté apagado cuando arranque el juego
+        if (botonSaltarDialogo != null) botonSaltarDialogo.SetActive(false);
 
         MostrarObjetosGameplay();
 
