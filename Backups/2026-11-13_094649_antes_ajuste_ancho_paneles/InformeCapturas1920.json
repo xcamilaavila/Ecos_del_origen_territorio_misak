@@ -1,0 +1,152 @@
+{
+    "unity": "6000.5.10f1",
+    "fatal": "",
+    "checks": 26,
+    "cases": [
+        {
+            "scene": "4- Santiago",
+            "panel": "CanvasRemedios/PanelComienzaHilado/CartelComienzaHilado",
+            "error": "",
+            "width": 1920,
+            "height": 1080,
+            "vertices": 0,
+            "beforeLeft": 0.0,
+            "beforeRight": 0.0,
+            "afterLeft": 0.0,
+            "afterRight": 0.0
+        },
+        {
+            "scene": "4- Santiago",
+            "panel": "CanvasRemedios/PanelComienzaHiladoCafe/CartelComienzaHilado",
+            "error": "",
+            "width": 1920,
+            "height": 1080,
+            "vertices": 0,
+            "beforeLeft": 0.0,
+            "beforeRight": 0.0,
+            "afterLeft": 0.0,
+            "afterRight": 0.0
+        },
+        {
+            "scene": "4- Santiago",
+            "panel": "CanvasRemedios/PanelGanasteHiladoBlanca/Barra",
+            "error": "",
+            "width": 1920,
+            "height": 1080,
+            "vertices": 0,
+            "beforeLeft": 0.0,
+            "beforeRight": 0.0,
+            "afterLeft": 0.0,
+            "afterRight": 0.0
+        },
+        {
+            "scene": "4- Santiago",
+            "panel": "CanvasRemedios/PanelGanasteHiladoCafe/Barra",
+            "error": "",
+            "width": 1920,
+            "height": 1080,
+            "vertices": 0,
+            "beforeLeft": 0.0,
+            "beforeRight": 0.0,
+            "afterLeft": 0.0,
+            "afterRight": 0.0
+        },
+        {
+            "scene": "4- Santiago",
+            "panel": "CanvasRemedios/PanelPerdisteHilado/Barra",
+            "error": "",
+            "width": 1920,
+            "height": 1080,
+            "vertices": 0,
+            "beforeLeft": 0.0,
+            "beforeRight": 0.0,
+            "afterLeft": 0.0,
+            "afterRight": 0.0
+        },
+        {
+            "scene": "4- Santiago",
+            "panel": "CanvasRemedios/PanelPerdisteHiladoCafe/Barra",
+            "error": "",
+            "width": 1920,
+            "height": 1080,
+            "vertices": 0,
+            "beforeLeft": 0.0,
+            "beforeRight": 0.0,
+            "afterLeft": 0.0,
+            "afterRight": 0.0
+        },
+        {
+            "scene": "5- Camila",
+            "panel": "Canvas/Mecanica/PanelComenzar",
+            "error": "",
+            "width": 1920,
+            "height": 1080,
+            "vertices": 0,
+            "beforeLeft": 0.0,
+            "beforeRight": 0.0,
+            "afterLeft": 0.0,
+            "afterRight": 0.0
+        },
+        {
+            "scene": "5- Camila",
+            "panel": "Canvas/Mecanica/PanelGanar",
+            "error": "",
+            "width": 1920,
+            "height": 1080,
+            "vertices": 0,
+            "beforeLeft": 0.0,
+            "beforeRight": 0.0,
+            "afterLeft": 0.0,
+            "afterRight": 0.0
+        },
+        {
+            "scene": "5- Camila",
+            "panel": "Canvas/Mecanica/PanelPerder",
+            "error": "",
+            "width": 1920,
+            "height": 1080,
+            "vertices": 0,
+            "beforeLeft": 0.0,
+            "beforeRight": 0.0,
+            "afterLeft": 0.0,
+            "afterRight": 0.0
+        },
+        {
+            "scene": "N3 - 2Santiago",
+            "panel": "CanvasEnsartadoRitmico/PanelComienzaEnsartado/CartelComienzaHilado",
+            "error": "",
+            "width": 1920,
+            "height": 1080,
+            "vertices": 0,
+            "beforeLeft": 0.0,
+            "beforeRight": 0.0,
+            "afterLeft": 0.0,
+            "afterRight": 0.0
+        },
+        {
+            "scene": "N3 - 2Santiago",
+            "panel": "CanvasEnsartadoRitmico/PanelGanasteEnsartado/Barra",
+            "error": "",
+            "width": 1920,
+            "height": 1080,
+            "vertices": 0,
+            "beforeLeft": 0.0,
+            "beforeRight": 0.0,
+            "afterLeft": 0.0,
+            "afterRight": 0.0
+        },
+        {
+            "scene": "N3 - 2Santiago",
+            "panel": "CanvasEnsartadoRitmico/PanelPerdisteEnsartado/Barra",
+            "error": "",
+            "width": 1920,
+            "height": 1080,
+            "vertices": 0,
+            "beforeLeft": 0.0,
+            "beforeRight": 0.0,
+            "afterLeft": 0.0,
+            "afterRight": 0.0
+        }
+    ],
+    "runtimeErrors": []
+}

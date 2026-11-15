@@ -1,0 +1,266 @@
+[
+  {
+    "scene": "Assets/Scenes/Nivel 1 - escenas/N1 - 3Alejo.unity",
+    "path": "CanvasGeneral/PanelDerrota",
+    "imageId": "410041347",
+    "gameObjectId": "410041345",
+    "sprite": "Assets/Sprites/Dialogo-Botones/Panel derrota.png",
+    "effectId": "2501000000"
+  },
+  {
+    "scene": "Assets/Scenes/Nivel 1 - escenas/N1 - 3Alejo.unity",
+    "path": "CanvasGeneral/PanelVictoria",
+    "imageId": "547740297",
+    "gameObjectId": "547740295",
+    "sprite": "Assets/Sprites/Dialogo-Botones/Panel victoria.png",
+    "effectId": "2501000001"
+  },
+  {
+    "scene": "Assets/Scenes/Nivel 1 - escenas/N1 - 3Alejo.unity",
+    "path": "CanvasGeneral/PanelComenzar",
+    "imageId": "1681548609",
+    "gameObjectId": "1681548607",
+    "sprite": "Assets/Sprites/Dialogo-Botones/Panel comenzar.png",
+    "effectId": "2501000002"
+  },
+  {
+    "scene": "Assets/Scenes/Nivel 1 - escenas/N1 - 4Esteban.unity",
+    "path": "CanvasGeneral/PanelVictoria",
+    "imageId": "55609540",
+    "gameObjectId": "55609538",
+    "sprite": "Assets/Sprites/Dialogo-Botones/Panel victoria.png",
+    "effectId": "2501000000"
+  },
+  {
+    "scene": "Assets/Scenes/Nivel 1 - escenas/N1 - 4Esteban.unity",
+    "path": "CanvasGeneral/PanelDerrota",
+    "imageId": "115049768",
+    "gameObjectId": "115049767",
+    "sprite": "Assets/Sprites/Dialogo-Botones/Panel derrota.png",
+    "effectId": "2501000001"
+  },
+  {
+    "scene": "Assets/Scenes/Nivel 1 - escenas/N1 - 4Esteban.unity",
+    "path": "CanvasGeneral/Comienza",
+    "imageId": "2112018867",
+    "gameObjectId": "2112018865",
+    "sprite": "Assets/Sprites/Dialogo-Botones/Panel comenzar.png",
+    "effectId": "2501000002"
+  },
+  {
+    "scene": "Assets/Scenes/Nivel 1 - escenas/N1 - 5 Camila-Santiago.unity",
+    "path": "CanvasRemedios/Momento 5 batirCalendula/BannerPerder/Barra",
+    "imageId": "43575244",
+    "gameObjectId": "43575242",
+    "sprite": "Assets/Sprites/Dialogo-Botones/Panel derrota.png",
+    "effectId": "2501000000"
+  },
+  {
+    "scene": "Assets/Scenes/Nivel 1 - escenas/N1 - 5 Camila-Santiago.unity",
+    "path": "CanvasRemedios/Momento 5 batirCalendula/BannerGanaste/Barra",
+    "imageId": "901021185",
+    "gameObjectId": "901021183",
+    "sprite": "Assets/Sprites/Dialogo-Botones/Panel victoria.png",
+    "effectId": "2501000001"
+  },
+  {
+    "scene": "Assets/Scenes/Nivel 1 - escenas/N1 - 5 Camila-Santiago.unity",
+    "path": "CanvasRemedios/Momento 5 batirCalendula/BannerComienza/Barra",
+    "imageId": "2102066238",
+    "gameObjectId": "2102066236",
+    "sprite": "Assets/Sprites/Dialogo-Botones/Panel comenzar.png",
+    "effectId": "2501000002"
+  },
+  {
+    "scene": "Assets/Scenes/Nivel 2 - escenas/2-Alejandro.unity",
+    "path": "CanvasGeneral/PanelDerrota",
+    "imageId": "1297643694",
+    "gameObjectId": "1297643692",
+    "sprite": "Assets/Sprites/Dialogo-Botones/Panel derrota.png",
+    "effectId": "2501000000"
+  },
+  {
+    "scene": "Assets/Scenes/Nivel 2 - escenas/2-Alejandro.unity",
+    "path": "CanvasGeneral/PanelComenzar",
+    "imageId": "1776703659",
+    "gameObjectId": "1776703657",
+    "sprite": "Assets/Sprites/Dialogo-Botones/Panel comenzar.png",
+    "effectId": "2501000001"
+  },
+  {
+    "scene": "Assets/Scenes/Nivel 2 - escenas/2-Alejandro.unity",
+    "path": "CanvasGeneral/PanelVictoria",
+    "imageId": "2100418075",
+    "gameObjectId": "2100418073",
+    "sprite": "Assets/Sprites/Dialogo-Botones/Panel victoria.png",
+    "effectId": "2501000002"
+  },
+  {
+    "scene": "Assets/Scenes/Nivel 2 - escenas/3 - Felipe.unity",
+    "path": "Canvas/PanelDerrota",
+    "imageId": "410662777",
+    "gameObjectId": "410662775",
+    "sprite": "Assets/Sprites/Dialogo-Botones/Panel derrota.png",
+    "effectId": "2501000000"
+  },
+  {
+    "scene": "Assets/Scenes/Nivel 2 - escenas/3 - Felipe.unity",
+    "path": "Canvas/PanelVictoria",
+    "imageId": "1622558074",
+    "gameObjectId": "1622558073",
+    "sprite": "Assets/Sprites/Dialogo-Botones/Panel victoria.png",
+    "effectId": "2501000001"
+  },
+  {
+    "scene": "Assets/Scenes/Nivel 2 - escenas/4- Santiago.unity",
+    "path": "CanvasRemedios/PanelComienzaHilado/CartelComienzaHilado",
+    "imageId": "2101000113",
+    "gameObjectId": "2101000110",
+    "sprite": "Assets/Sprites/Dialogo-Botones/Panel comenzar.png",
+    "effectId": "2501000000"
+  },
+  {
+    "scene": "Assets/Scenes/Nivel 2 - escenas/4- Santiago.unity",
+    "path": "CanvasRemedios/PanelPerdisteHilado/Barra",
+    "imageId": "2102000007",
+    "gameObjectId": "2102000004",
+    "sprite": "Assets/Sprites/Dialogo-Botones/Panel derrota.png",
+    "effectId": "2501000001"
+  },
+  {
+    "scene": "Assets/Scenes/Nivel 2 - escenas/4- Santiago.unity",
+    "path": "CanvasRemedios/PanelComienzaHiladoCafe/CartelComienzaHilado",
+    "imageId": "2103000052",
+    "gameObjectId": "2103000049",
+    "sprite": "Assets/Sprites/Dialogo-Botones/Panel comenzar.png",
+    "effectId": "2501000002"
+  },
+  {
+    "scene": "Assets/Scenes/Nivel 2 - escenas/4- Santiago.unity",
+    "path": "CanvasRemedios/PanelPerdisteHiladoCafe/Barra",
+    "imageId": "2103000056",
+    "gameObjectId": "2103000053",
+    "sprite": "Assets/Sprites/Dialogo-Botones/Panel derrota.png",
+    "effectId": "2501000003"
+  },
+  {
+    "scene": "Assets/Scenes/Nivel 2 - escenas/4- Santiago.unity",
+    "path": "CanvasRemedios/PanelGanasteHiladoBlanca/Barra",
+    "imageId": "2104000007",
+    "gameObjectId": "2104000004",
+    "sprite": "Assets/Sprites/Dialogo-Botones/Panel victoria.png",
+    "effectId": "2501000004"
+  },
+  {
+    "scene": "Assets/Scenes/Nivel 2 - escenas/4- Santiago.unity",
+    "path": "CanvasRemedios/PanelGanasteHiladoCafe/Barra",
+    "imageId": "2104000107",
+    "gameObjectId": "2104000104",
+    "sprite": "Assets/Sprites/Dialogo-Botones/Panel victoria.png",
+    "effectId": "2501000005"
+  },
+  {
+    "scene": "Assets/Scenes/Nivel 2 - escenas/5- Camila.unity",
+    "path": "Canvas/Mecanica/PanelPerder",
+    "imageId": "455768929",
+    "gameObjectId": "455768927",
+    "sprite": "Assets/Sprites/Dialogo-Botones/Panel derrota.png",
+    "effectId": "2501000000"
+  },
+  {
+    "scene": "Assets/Scenes/Nivel 2 - escenas/5- Camila.unity",
+    "path": "Canvas/Mecanica/PanelGanar",
+    "imageId": "1241737769",
+    "gameObjectId": "1241737767",
+    "sprite": "Assets/Sprites/Dialogo-Botones/Panel victoria.png",
+    "effectId": "2501000001"
+  },
+  {
+    "scene": "Assets/Scenes/Nivel 2 - escenas/5- Camila.unity",
+    "path": "Canvas/Mecanica/PanelComenzar",
+    "imageId": "1696167536",
+    "gameObjectId": "1696167535",
+    "sprite": "Assets/Sprites/Dialogo-Botones/Panel comenzar.png",
+    "effectId": "2501000002"
+  },
+  {
+    "scene": "Assets/Scenes/Nivel 3 - escenas/N3 - 1Angeles.unity",
+    "path": "Canvas/Intro incorrecto/tira roja",
+    "imageId": "432438480",
+    "gameObjectId": "432438478",
+    "sprite": "Assets/Sprites/Dialogo-Botones/Panel derrota.png",
+    "effectId": "2501000000"
+  },
+  {
+    "scene": "Assets/Scenes/Nivel 3 - escenas/N3 - 1Angeles.unity",
+    "path": "Canvas/Intro correcto/tira verde",
+    "imageId": "1966012243",
+    "gameObjectId": "1966012241",
+    "sprite": "Assets/Sprites/Dialogo-Botones/Panel victoria.png",
+    "effectId": "2501000001"
+  },
+  {
+    "scene": "Assets/Scenes/Nivel 3 - escenas/N3 - 2Santiago.unity",
+    "path": "CanvasEnsartadoRitmico/PanelComienzaEnsartado/CartelComienzaHilado",
+    "imageId": "2050000008",
+    "gameObjectId": "2050000005",
+    "sprite": "Assets/Sprites/Dialogo-Botones/Panel comenzar.png",
+    "effectId": "2501000000"
+  },
+  {
+    "scene": "Assets/Scenes/Nivel 3 - escenas/N3 - 2Santiago.unity",
+    "path": "CanvasEnsartadoRitmico/PanelPerdisteEnsartado/Barra",
+    "imageId": "2050000020",
+    "gameObjectId": "2050000017",
+    "sprite": "Assets/Sprites/Dialogo-Botones/Panel derrota.png",
+    "effectId": "2501000001"
+  },
+  {
+    "scene": "Assets/Scenes/Nivel 3 - escenas/N3 - 2Santiago.unity",
+    "path": "CanvasEnsartadoRitmico/PanelGanasteEnsartado/Barra",
+    "imageId": "2050000053",
+    "gameObjectId": "2050000050",
+    "sprite": "Assets/Sprites/Dialogo-Botones/Panel victoria.png",
+    "effectId": "2501000002"
+  },
+  {
+    "scene": "Assets/Scenes/Nivel 3 - escenas/N3 - 3Alejandro.unity",
+    "path": "CanvasGeneral/PanelDerrota",
+    "imageId": "30839161",
+    "gameObjectId": "30839159",
+    "sprite": "Assets/Sprites/Dialogo-Botones/Panel derrota.png",
+    "effectId": "2501000000"
+  },
+  {
+    "scene": "Assets/Scenes/Nivel 3 - escenas/N3 - 3Alejandro.unity",
+    "path": "CanvasGeneral/PanelVictoria",
+    "imageId": "443254337",
+    "gameObjectId": "443254335",
+    "sprite": "Assets/Sprites/Dialogo-Botones/Panel victoria.png",
+    "effectId": "2501000001"
+  },
+  {
+    "scene": "Assets/Scenes/Nivel 3 - escenas/N3 - 3Alejandro.unity",
+    "path": "CanvasGeneral/PanelComenzar",
+    "imageId": "2128155472",
+    "gameObjectId": "2128155470",
+    "sprite": "Assets/Sprites/Dialogo-Botones/Panel comenzar.png",
+    "effectId": "2501000002"
+  },
+  {
+    "scene": "Assets/Scenes/Nivel 3 - escenas/N3 - 4Juanfe.unity",
+    "path": "Canvas/PanelVictoria",
+    "imageId": "402334665",
+    "gameObjectId": "402334663",
+    "sprite": "Assets/Sprites/Dialogo-Botones/Panel victoria.png",
+    "effectId": "2501000000"
+  },
+  {
+    "scene": "Assets/Scenes/Nivel 3 - escenas/N3 - 4Juanfe.unity",
+    "path": "Canvas/PanelDerrota",
+    "imageId": "672151725",
+    "gameObjectId": "672151723",
+    "sprite": "Assets/Sprites/Dialogo-Botones/Panel derrota.png",
+    "effectId": "2501000001"
+  }
+]

@@ -1,0 +1,8 @@
+ M "Assets/Scenes/Nivel 1 - escenas/N1 - 2Angeles.unity"
+ M "Assets/Scenes/Nivel 1 - escenas/N1 - 3Alejo.unity"
+ M "Assets/Scenes/Nivel 1 - escenas/N1 - 4Esteban.unity"
+ M "Assets/Scenes/Nivel 3 - escenas/N3 - 2Santiago.unity"
+ M Assets/Scenes/SampleScene.unity
+ M "Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF - Fallback.asset"
+?? Backups/2026-11-07_230435_respaldo_completo_antes_cambios/ProyectoCompleto.zip
+?? Backups/2026-11-13_094649_antes_ajuste_ancho_paneles/

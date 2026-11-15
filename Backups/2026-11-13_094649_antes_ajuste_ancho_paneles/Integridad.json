@@ -1,0 +1,19 @@
+{
+  "scenes": 11,
+  "images": 33,
+  "unchangedTransforms": 1655,
+  "unrelatedChanges": [],
+  "changedFiles": [
+    "Assets/Scenes/Nivel 1 - escenas/N1 - 3Alejo.unity",
+    "Assets/Scenes/Nivel 1 - escenas/N1 - 4Esteban.unity",
+    "Assets/Scenes/Nivel 1 - escenas/N1 - 5 Camila-Santiago.unity",
+    "Assets/Scenes/Nivel 2 - escenas/2-Alejandro.unity",
+    "Assets/Scenes/Nivel 2 - escenas/3 - Felipe.unity",
+    "Assets/Scenes/Nivel 2 - escenas/4- Santiago.unity",
+    "Assets/Scenes/Nivel 2 - escenas/5- Camila.unity",
+    "Assets/Scenes/Nivel 3 - escenas/N3 - 1Angeles.unity",
+    "Assets/Scenes/Nivel 3 - escenas/N3 - 2Santiago.unity",
+    "Assets/Scenes/Nivel 3 - escenas/N3 - 3Alejandro.unity",
+    "Assets/Scenes/Nivel 3 - escenas/N3 - 4Juanfe.unity"
+  ]
+}

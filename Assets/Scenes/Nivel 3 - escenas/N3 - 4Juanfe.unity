@@ -955,6 +955,7 @@ GameObject:
   - component: {fileID: 402334664}
   - component: {fileID: 402334666}
   - component: {fileID: 402334665}
+  - component: {fileID: 2501000000}
   m_Layer: 5
   m_Name: PanelVictoria
   m_TagString: Untagged
@@ -1766,6 +1767,7 @@ GameObject:
   - component: {fileID: 672151724}
   - component: {fileID: 672151726}
   - component: {fileID: 672151725}
+  - component: {fileID: 2501000001}
   m_Layer: 5
   m_Name: PanelDerrota
   m_TagString: Untagged
@@ -2904,7 +2906,7 @@ Camera:
   m_Enabled: 1
   serializedVersion: 2
   m_ClearFlags: 1
-  m_BackGroundColor: {r: 0.19215687, g: 0.3019608, b: 0.4745098, a: 0}
+  m_BackGroundColor: {r: 0, g: 0, b: 0, a: 0}
   m_projectionMatrixMode: 1
   m_GateFitMode: 2
   m_FOVAxisMode: 0
@@ -4882,6 +4884,30 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 29d439c278c34d2ba529a1b7849448d7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &2501000000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 402334663}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bdc040df8b1d44329fc03761b7b04485, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Santiago.Pantalla.PanelAnchoPantalla
+--- !u!114 &2501000001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 672151723}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bdc040df8b1d44329fc03761b7b04485, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Santiago.Pantalla.PanelAnchoPantalla
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
