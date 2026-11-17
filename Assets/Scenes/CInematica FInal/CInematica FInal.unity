@@ -797,19 +797,23 @@ MonoBehaviour:
     fin: 7.5
     texto: "Al terminar la cosecha, la comunidad Misak se re\xFAne en la plaza para
       agradecer a la tierra y a la pil (luna) por los alimentos recibidos."
+    voz: {fileID: 8300000, guid: 9280d37b31334e60a31ec2cbe404e0ff, type: 3}
   - inicio: 10
     fin: 17
     texto: Alrededor del fuego se comparten la palabra, los tejidos y los alimentos.
       El encuentro une a la comunidad y mantiene viva la memoria de los mayores.
+    voz: {fileID: 8300000, guid: 5e3ad87b998848eca96561333247310d, type: 3}
   - inicio: 20
     fin: 28
     texto: "El mayor ofrece un trueque, una pr\xE1ctica tradicional basada en la
       reciprocidad: dar y recibir para mantener el equilibrio entre las personas
       y con el territorio."
-  - inicio: 29
+    voz: {fileID: 8300000, guid: 7b28830f2d2340cda12bdba1f9532c7c, type: 3}
+  - inicio: 29.5
     fin: 37
     texto: "Con este regalo termina tu recorrido por el territorio Misak. Lo que
       aprendiste aqu\xED ahora tambi\xE9n hace parte de ti."
+    voz: {fileID: 8300000, guid: 94a57af2b7b542b79190cfe8509613d3, type: 3}
 --- !u!4 &1822571658
 Transform:
   m_ObjectHideFlags: 0

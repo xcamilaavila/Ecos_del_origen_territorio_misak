@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using System.Text.RegularExpressions;
 using TMPro;
@@ -48,6 +49,20 @@ public class CierreExperiencia : MonoBehaviour
     [Tooltip("Escena del menú principal. Si está vacío, carga la primera escena del Build Settings.")]
     [SerializeField] private string escenaMenu = "";
 
+    [Header("Audio de la pantalla final")]
+    [Tooltip("Música de fondo que suena en bucle mientras están los paneles finales.")]
+    [SerializeField] private AudioClip musicaFondo;
+    [SerializeField, Range(0f, 1f)] private float volumenMusica = 0.35f;
+    [Tooltip("Segundos que tarda la música en subir al entrar y en bajar al salir.")]
+    [SerializeField] private float fundidoMusica = 1.5f;
+    [Tooltip("Sonido al tocar cualquier botón de los paneles finales.")]
+    [SerializeField] private AudioClip sonidoBoton;
+    [SerializeField, Range(0f, 1f)] private float volumenBoton = 0.8f;
+
+    private AudioSource fuenteMusica;
+    private AudioSource fuenteEfectos;
+    private bool saliendo;
+
     private string idPartidaActual;
     private float tiempoPartida;
     private static bool consultaPendiente;
@@ -97,6 +112,10 @@ public class CierreExperiencia : MonoBehaviour
         if (plantillaFila != null) plantillaFila.gameObject.SetActive(false);
         if (textoError != null) textoError.text = "";
 
+        // El sonido se conecta primero para que suene antes de que el botón cambie de panel
+        PrepararAudio();
+        ConectarSonidoBotones();
+
         if (botonContinuar != null) botonContinuar.onClick.AddListener(Continuar);
         if (botonRegistrar != null) botonRegistrar.onClick.AddListener(Registrar);
         if (botonMenu != null) botonMenu.onClick.AddListener(VolverAlMenu);
@@ -110,6 +129,7 @@ public class CierreExperiencia : MonoBehaviour
 
     private void Start()
     {
+        IniciarMusica();
         if (soloConsulta) MostrarClasificacion();
         else if (mostrarAlIniciar) Mostrar();
     }
@@ -258,9 +278,110 @@ public class CierreExperiencia : MonoBehaviour
     // Botón "Volver al menú principal"
     public void VolverAlMenu()
     {
+        if (saliendo) return;
+        saliendo = true;
         CronometroPartida.Reiniciar();
+        StartCoroutine(SalirAlMenu());
+    }
+
+    // Deja sonar el clic y baja la música antes de cambiar de escena
+    private IEnumerator SalirAlMenu()
+    {
+        float espera = sonidoBoton != null ? Mathf.Min(sonidoBoton.length, 0.6f) : 0f;
+        espera = Mathf.Max(espera, Mathf.Min(fundidoMusica, 0.6f));
+        float volumenInicial = fuenteMusica != null ? fuenteMusica.volume : 0f;
+        float t = 0f;
+        while (t < espera)
+        {
+            t += Time.unscaledDeltaTime;
+            if (fuenteMusica != null) fuenteMusica.volume = Mathf.Lerp(volumenInicial, 0f, t / espera);
+            yield return null;
+        }
+
         if (!string.IsNullOrEmpty(escenaMenu)) SceneManager.LoadScene(escenaMenu);
         else SceneManager.LoadScene(0);
+    }
+
+    // ------------------------------------------------------------
+    // Audio: música de fondo y sonido de los botones
+    // ------------------------------------------------------------
+
+#if UNITY_EDITOR
+    // Si los audios quedan vacíos en la escena, se asignan solos en el editor
+    private const string RutaMusica = "Assets/OST/MUSICA/Himno Pueblo Misak.mp3";
+    private const string RutaBoton = "Assets/OST/SONIDOS/sonidoBoton.mp3";
+
+    private void Reset() => AsignarAudiosPorDefecto();
+    private void OnValidate() => AsignarAudiosPorDefecto();
+
+    private void AsignarAudiosPorDefecto()
+    {
+        if (musicaFondo == null) musicaFondo = UnityEditor.AssetDatabase.LoadAssetAtPath<AudioClip>(RutaMusica);
+        if (sonidoBoton == null) sonidoBoton = UnityEditor.AssetDatabase.LoadAssetAtPath<AudioClip>(RutaBoton);
+    }
+#endif
+
+    private void PrepararAudio()
+    {
+        if (musicaFondo == null) Debug.LogWarning("[Cierre] No hay música asignada en CierreExperiencia.", this);
+        if (sonidoBoton == null) Debug.LogWarning("[Cierre] No hay sonido de botón asignado en CierreExperiencia.", this);
+
+        fuenteMusica = gameObject.AddComponent<AudioSource>();
+        fuenteMusica.playOnAwake = false;
+        fuenteMusica.loop = true;
+        fuenteMusica.spatialBlend = 0f;
+        fuenteMusica.volume = 0f;
+
+        fuenteEfectos = gameObject.AddComponent<AudioSource>();
+        fuenteEfectos.playOnAwake = false;
+        fuenteEfectos.loop = false;
+        fuenteEfectos.spatialBlend = 0f;
+    }
+
+    private void IniciarMusica()
+    {
+        if (musicaFondo == null || fuenteMusica == null) return;
+        fuenteMusica.clip = musicaFondo;
+        fuenteMusica.Play();
+        StartCoroutine(SubirMusica());
+    }
+
+    private IEnumerator SubirMusica()
+    {
+        float t = 0f;
+        while (t < fundidoMusica && !saliendo)
+        {
+            t += Time.unscaledDeltaTime;
+            fuenteMusica.volume = Mathf.Lerp(0f, volumenMusica, t / fundidoMusica);
+            yield return null;
+        }
+        if (!saliendo) fuenteMusica.volume = volumenMusica;
+    }
+
+    // Todos los botones de los tres paneles suenan, incluidos los que se agreguen después
+    private void ConectarSonidoBotones()
+    {
+        var conectados = new HashSet<Button>();
+        void Conectar(Button b)
+        {
+            if (b == null || !conectados.Add(b)) return;
+            b.onClick.AddListener(SonarBoton);
+        }
+
+        Conectar(botonContinuar);
+        Conectar(botonRegistrar);
+        Conectar(botonMenu);
+        foreach (GameObject panel in new[] { panelFinal, panelRegistro, panelClasificacion })
+        {
+            if (panel == null) continue;
+            foreach (Button b in panel.GetComponentsInChildren<Button>(true)) Conectar(b);
+        }
+    }
+
+    public void SonarBoton()
+    {
+        if (sonidoBoton == null || fuenteEfectos == null) return;
+        fuenteEfectos.PlayOneShot(sonidoBoton, volumenBoton);
     }
 
     // ------------------------------------------------------------

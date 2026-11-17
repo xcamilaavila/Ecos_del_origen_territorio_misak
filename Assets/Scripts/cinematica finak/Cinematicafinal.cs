@@ -5,9 +5,11 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.Video;
 
-// HU7.1.2 y HU7.1.3: cinemática final (un solo video) con textos explicativos.
+// HU7.1.2 y HU7.1.3: cinemática final (un solo video) con textos explicativos y voz del guía.
 // Reproduce el video y, en los segundos definidos, muestra un panel en la parte inferior
 // con el texto explicativo (aparece suave, se escribe letra por letra y se oculta solo).
+// Cada texto puede tener su propia voz: suena cuando aparece el texto y el panel sigue
+// visible hasta que la voz termina, aunque eso pase del segundo "fin".
 // Al terminar, el video se queda quieto en su último cuadro (el letrero FIN).
 public class CinematicaFinal : MonoBehaviour
 {
@@ -16,13 +18,20 @@ public class CinematicaFinal : MonoBehaviour
     {
         [Tooltip("Segundo del video en que aparece el texto.")]
         public float inicio;
-        [Tooltip("Segundo del video en que se oculta.")]
+        [Tooltip("Segundo del video en que se oculta (si la voz dura más, se espera a que termine).")]
         public float fin;
         [TextArea(2, 5)] public string texto;
+        [Tooltip("Voz del guía que lee este texto. Puede quedar vacía.")]
+        public AudioClip voz;
     }
 
     [Header("Video")]
     [SerializeField] private VideoPlayer reproductor;
+
+    [Header("Voz del guía")]
+    [Tooltip("Si se deja vacío, se crea un AudioSource en este mismo objeto.")]
+    [SerializeField] private AudioSource fuenteVoz;
+    [SerializeField, Range(0f, 1f)] private float volumenVoz = 1f;
 
     [Header("Panel de texto explicativo")]
     [SerializeField] private CanvasGroup panelTexto;
@@ -45,6 +54,7 @@ public class CinematicaFinal : MonoBehaviour
 
     private TextoExplicativo textoActual;
     private Coroutine rutinaTexto;
+    private bool vozPausadaPorPausa;
 
     private void Awake()
     {
@@ -54,6 +64,19 @@ public class CinematicaFinal : MonoBehaviour
             reproductor.playOnAwake = false;
             reproductor.isLooping = false;
         }
+
+        if (fuenteVoz == null) fuenteVoz = GetComponent<AudioSource>();
+        if (fuenteVoz == null) fuenteVoz = gameObject.AddComponent<AudioSource>();
+        fuenteVoz.playOnAwake = false;
+        fuenteVoz.loop = false;
+        fuenteVoz.spatialBlend = 0f;
+        fuenteVoz.ignoreListenerPause = false;
+        fuenteVoz.volume = volumenVoz;
+        fuenteVoz.Stop();
+
+        // Cargar las voces antes de que empiece el video para que no haya retraso al hablar
+        foreach (TextoExplicativo t in textos)
+            if (t != null && t.voz != null) t.voz.LoadAudioData();
     }
 
     private IEnumerator Start()
@@ -79,16 +102,44 @@ public class CinematicaFinal : MonoBehaviour
 
         // Fin: se queda quieto en el último cuadro (FIN)
         reproductor.Pause();
+        textoActual = null;
         OcultarTexto();
         Debug.Log("[Cinemática] Terminó");
     }
 
+    // La voz se detiene con la pausa global y continúa donde iba al reanudar.
+    private void Update()
+    {
+        if (fuenteVoz == null) return;
+        bool suspendido = global::Santiago.Pausa.PausaGlobal.Suspendido;
+        if (suspendido && fuenteVoz.isPlaying)
+        {
+            fuenteVoz.Pause();
+            vozPausadaPorPausa = true;
+        }
+        else if (!suspendido && vozPausadaPorPausa)
+        {
+            fuenteVoz.UnPause();
+            vozPausadaPorPausa = false;
+        }
+    }
+
+    // Si la voz dura más que la ventana del texto, el texto espera a que termine.
+    private static float FinEfectivo(TextoExplicativo t)
+    {
+        if (t.voz == null) return t.fin;
+        return Mathf.Max(t.fin, t.inicio + t.voz.length + 0.3f);
+    }
+
     private void ActualizarTexto(float tiempo)
     {
+        // Se recorre desde el último: si dos ventanas se cruzan, manda el texto más reciente
         TextoExplicativo activo = null;
-        foreach (TextoExplicativo t in textos)
+        for (int i = textos.Count - 1; i >= 0; i--)
         {
-            if (tiempo >= t.inicio && tiempo < t.fin)
+            TextoExplicativo t = textos[i];
+            if (t == null) continue;
+            if (tiempo >= t.inicio && tiempo < FinEfectivo(t))
             {
                 activo = t;
                 break;
@@ -99,7 +150,22 @@ public class CinematicaFinal : MonoBehaviour
         textoActual = activo;
 
         if (activo == null) OcultarTexto();
-        else MostrarTexto(activo.texto);
+        else
+        {
+            MostrarTexto(activo.texto);
+            ReproducirVoz(activo.voz);
+        }
+    }
+
+    private void ReproducirVoz(AudioClip clip)
+    {
+        if (fuenteVoz == null) return;
+        fuenteVoz.Stop();
+        vozPausadaPorPausa = false;
+        if (clip == null) return;
+        fuenteVoz.clip = clip;
+        fuenteVoz.volume = volumenVoz;
+        fuenteVoz.Play();
     }
 
     private void MostrarTexto(string texto)
@@ -111,6 +177,11 @@ public class CinematicaFinal : MonoBehaviour
 
     private void OcultarTexto()
     {
+        if (fuenteVoz != null)
+        {
+            fuenteVoz.Stop();
+            vozPausadaPorPausa = false;
+        }
         if (panelTexto == null) return;
         if (rutinaTexto != null) StopCoroutine(rutinaTexto);
         rutinaTexto = StartCoroutine(Fundir(0f));

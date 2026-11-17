@@ -1788,6 +1788,11 @@ MonoBehaviour:
   puestosVisibles: 6
   botonMenu: {fileID: 2031968658}
   escenaMenu: N1 - 1Juanfe
+  musicaFondo: {fileID: 8300000, guid: 36492d77f7bfd664b9f39332704549a6, type: 3}
+  volumenMusica: 0.35
+  fundidoMusica: 1.5
+  sonidoBoton: {fileID: 8300000, guid: a4a9fda34e79b014aa315a05e9e0fead, type: 3}
+  volumenBoton: 0.8
 --- !u!1 &839662840
 GameObject:
   m_ObjectHideFlags: 0
