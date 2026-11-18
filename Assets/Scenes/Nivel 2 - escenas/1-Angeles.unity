@@ -1325,16 +1325,16 @@ MonoBehaviour:
   nombreEscenaSiguiente: 2-Alejandro
   panelesQueEsperanClic: 01000000
   audiosPaneles:
-  - {fileID: 8300000, guid: 8a33659d9bd08ce249ff5a69177250a3, type: 3}
+  - {fileID: 8300000, guid: 7277408bd11a4897b13e790f2e244e75, type: 3}
   - {fileID: 0}
-  - {fileID: 8300000, guid: b4df1def734cb054c91878aac8f701ac, type: 3}
-  - {fileID: 8300000, guid: 3aaee5987dd817a40bfd26fde68b1efe, type: 3}
-  - {fileID: 8300000, guid: 79f900b8eeb5fae44b5836b66b5b6277, type: 3}
-  - {fileID: 8300000, guid: 1db0ccb3fcc7a844c9b860d37f108e7c, type: 3}
+  - {fileID: 8300000, guid: 14934e47562846f3939dead2ca22ba01, type: 3}
+  - {fileID: 8300000, guid: 6f5f994cd31d45ea89ef5fad1567484e, type: 3}
+  - {fileID: 8300000, guid: 0e5c45c85b2a49b3bbefafd05c4f0976, type: 3}
+  - {fileID: 8300000, guid: 94dd58c8b5a544f7828867e9557259fe, type: 3}
   audioSourceVoz: {fileID: 547401852}
   sincronizarTextoConAudio: 1
   panelConSegundoAudio: 4
-  segundoAudio: {fileID: 8300000, guid: 820ca04800c53074b88282ef39207c0a, type: 3}
+  segundoAudio: {fileID: 8300000, guid: 3fb35ca4db5b4d4d82e1b11ab87c7412, type: 3}
 --- !u!4 &547401849
 Transform:
   m_ObjectHideFlags: 0

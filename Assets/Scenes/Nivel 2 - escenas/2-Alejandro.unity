@@ -4261,10 +4261,10 @@ MonoBehaviour:
   bagStoreSound: {fileID: 8300000, guid: 9a0775364cd59f74c94d711265f030be, type: 3}
   skipButtonSound: {fileID: 8300000, guid: a4a9fda34e79b014aa315a05e9e0fead, type: 3}
   startPanelSound: {fileID: 8300000, guid: 8b8ac4511ae0806aa9015fc535018695, type: 3}
-  firstInstructionVoice: {fileID: 8300000, guid: ed67d3ef22de05e42864c929e262244d, type: 3}
-  secondInstructionVoice: {fileID: 8300000, guid: 73fb654253a0d7a4abdad5b2e5d5d8d6, type: 3}
-  victoryDialogueVoice: {fileID: 8300000, guid: ded02b86023437f48a6c1181a5171718, type: 3}
-  defeatDialogueVoice: {fileID: 8300000, guid: cea7b335c9da18241b04a696561d96bc, type: 3}
+  firstInstructionVoice: {fileID: 8300000, guid: dbb49478a52e45b59503cee84cd11407, type: 3}
+  secondInstructionVoice: {fileID: 8300000, guid: f837cb7603e348f6b86e14fe784d07ee, type: 3}
+  victoryDialogueVoice: {fileID: 8300000, guid: 8d21f83a57984728b68b56c90ec02a0f, type: 3}
+  defeatDialogueVoice: {fileID: 8300000, guid: 48119baefcc241df98a6fc629bb122ee, type: 3}
   sheepSound1: {fileID: 8300000, guid: 52430ac212ebe9840ba183758d3431b0, type: 3}
   sheepSound2: {fileID: 8300000, guid: 2733657a507f53547a3f3b18e1784f1b, type: 3}
   minimumSheepDelay: 1
